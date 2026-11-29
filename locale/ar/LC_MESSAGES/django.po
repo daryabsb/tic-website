@@ -3033,3 +3033,16 @@ msgstr "خدمات هذا القطاع"
 
 msgid "The offices that serve this industry, in order."
 msgstr "المكاتب التي تخدم هذا القطاع، بالترتيب."
+
+msgid "What each one means"
+msgstr "ماذا يعني كل منها"
+
+msgid "What it means"
+msgstr "ماذا يعني"
+
+msgid "What TIC holds"
+msgstr "ما تحمله TIC"
+
+#, python-format
+msgid "Check it at %(body)s"
+msgstr "تحقّق منه لدى %(body)s"

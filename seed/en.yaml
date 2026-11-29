@@ -614,6 +614,8 @@ trust:
       certificate_label: "Scope PDF"
       show_mark: true
       mark_line: "ISO/IEC 17020 · AI-3314"
+      symbol: {file: "anab-iso-iec-17020.png", title: "ANAB accredited symbol, ISO/IEC 17020 inspection body"}
+      about: "ANAB is an accreditation body in the USA. It checks inspection bodies against ISO/IEC 17020, the international standard for the competence and impartiality of inspection bodies. As a Type A inspection body, TIC is independent of the buyer, the seller and every other party to the goods it inspects."
     - body: "GOEIC"
       body_name: "Egypt General Organization for Export and Import Control"
       standard_or_scheme: "Pre-shipment inspection register"
@@ -623,6 +625,7 @@ trust:
       register_url: "https://www.goeic.gov.eg/ar/company-guide/registered-inspection-and-audit-companies/73"
       show_mark: true
       mark_line: "Register record 73"
+      about: "GOEIC is the Egyptian government body that controls the quality of goods imported into and exported from Egypt. It keeps the register of inspection companies whose pre-shipment inspections it accepts. TIC is on that register as record 73."
     - body: "COSQC"
       body_name: "Iraq Central Organization for Standardization and Quality Control"
       standard_or_scheme: "Iraq Certificate of Conformity program"
@@ -630,6 +633,7 @@ trust:
       number: "Contract of 22 May 2024, three-year term"
       status: "appointed"
       register_note: "No public list"
+      about: "COSQC is the Iraqi government body for standards and quality control. It appoints the companies that run the Iraq Certificate of Conformity program for goods shipped to Iraq. TIC runs the program in partnership with LOX under a COSQC contract; COSQC publishes no public list of its contractors."
     - body: "TIC Council"
       standard_or_scheme: "Full member"
       entity_and_sites: "TIC Quality Control UAE"
@@ -638,16 +642,19 @@ trust:
       register_label: "Directory"
       show_mark: true
       mark_line: "Full member"
+      symbol: {file: "tic-council.png", title: "TIC Council logo"}
+      about: "TIC Council is the international association of independent testing, inspection and certification companies. Its members agree to work to its Compliance Code on integrity and impartiality. TIC Quality Control UAE is a full member, listed in the members directory."
     - body: "GAFTA"
       standard_or_scheme: "Approved superintendent"
       entity_and_sites: "TIC Quality Control Private Limited, India"
       number: "[number]"
       status: "approved"
       register_url: "https://www.gafta.com/membership/approved-registers/?category=SUPR"
+      about: "GAFTA is the international trade association for grain, feed and other agricultural goods. Its approved superintendents may sample, weigh and supervise goods traded on GAFTA contracts. The approval belongs to TIC Quality Control Private Limited, India."
   accreditations_page:
     slug: "accreditations"
     title: "Accreditations and approvals"
-    intro: "For every mark we show, you can see the certificate number, the entity and sites it covers, its status and validity, a link to the register that issued it, the certificate itself, and the date we last checked. A table, not a row of logos."
+    intro: "For every mark we show, you can see the certificate number, the entity and sites it covers, its status and validity, a link to the register that issued it, the certificate itself, and the date we last checked. Each mark first says, in a few words, what it means for you."
     table_note: "A mark that has no number and no register link is not shown anywhere on this site."
     rules: |-
       A mark appears only with its number and a link to the register that issued it.

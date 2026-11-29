@@ -341,10 +341,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .foot__bottom { position: relative; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-top: 24px; padding-bottom: 32px; }
 /* the rule spans the content, not the gutter */
 .foot__bottom::before { content: ""; position: absolute; top: 0; inset-inline: var(--gutter); border-top: 1px solid var(--tic-charcoal); }
-.marks { display: flex; flex-wrap: wrap; gap: 16px; }
-.mark { border: 1px solid var(--tic-body-grey); padding: 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.mark b { font-family: var(--font-display); font-weight: 700; font-size: 14px; text-transform: uppercase; }
-.mark span { font-size: 11px; color: var(--tic-hairline); }
+.marks { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.mark { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 152px; }
+.mark__plate { background: var(--tic-white); width: 100%; height: 88px; padding: 10px 14px; display: flex; align-items: center; justify-content: center; }
+.mark__plate img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.mark__plate b { font-family: var(--font-display); font-weight: 700; font-size: 18px; text-transform: uppercase; color: var(--tic-charcoal); }
+.mark__line { font-size: 11px; color: var(--tic-hairline); text-align: center; }
+.mark:hover .mark__line, .mark:focus-visible .mark__line { color: var(--tic-white); }
 .foot__line { font-size: 13px; color: var(--tic-hairline); }
 /* The tagline band (brand book: the letterhead's bottom band; D35). HTML and CSS, not
    a picture, so it stays sharp at every width. Black block with "T I C", then the red
@@ -354,7 +357,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tagline > span { display: flex; align-items: center; justify-content: center; height: max(40px, 7.5cqw); color: var(--tic-white); font-family: "Saira", Arial, sans-serif; line-height: 1; white-space: nowrap; }
 .tagline__tic { font-weight: 700; font-size: max(18px, 5.2cqw); letter-spacing: .5em; padding-inline-start: .5em; }
 .tagline__words { font-weight: 600; font-size: max(13px, 4.8cqw); letter-spacing: .01em; background: radial-gradient(ellipse at center, var(--tic-red) 0%, var(--tic-red) 35%, var(--tic-red-edge) 100%); }
-:lang(ar) .foot__h, :lang(ar) .mark b { letter-spacing: 0; text-transform: none; }
+:lang(ar) .foot__h { letter-spacing: 0; text-transform: none; }
 
 /* ---------- forms ---------- */
 .inp { min-height: 48px; border: 2px solid var(--tic-ink); background: var(--tic-white); padding: 0 14px; font-family: var(--font-body); font-size: 16px; color: var(--tic-ink); width: 100%; }
@@ -546,6 +549,23 @@ textarea.inp { padding: 12px 14px; min-height: 120px; }
 .accr-mark__lg { height: 64px; width: 100%; display: flex; align-items: center; justify-content: center; background: var(--tic-light); font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--tic-charcoal); text-transform: uppercase; }
 .accr-mark span { font-size: 12px; color: var(--tic-charcoal); text-align: center; }
 a.mark { text-decoration: none; color: inherit; }
+.accr-bodies { padding-block: 40px 8px; gap: 20px; }
+.accr-bodies__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+.accr-body { border: 1px solid var(--tic-hairline); padding: 20px; display: flex; gap: 20px; align-items: flex-start; scroll-margin-top: 96px; }
+.accr-body:target { border-color: var(--tic-charcoal); }
+.accr-body__plate { flex: 0 0 136px; height: 112px; display: flex; align-items: center; justify-content: center; background: var(--tic-white); border: 1px solid var(--tic-light); padding: 8px; }
+.accr-body__plate img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.accr-body__plate b { font-family: var(--font-display); font-weight: 700; font-size: 20px; text-transform: uppercase; color: var(--tic-charcoal); text-align: center; }
+.accr-body__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.accr-body__text p { margin: 0; color: var(--tic-charcoal); }
+.accr-body__h { margin: 0; font-family: var(--font-display); font-size: 20px; text-transform: uppercase; }
+.accr-body__name { display: block; font-family: var(--font-body); font-size: 13px; font-weight: 400; text-transform: none; color: var(--tic-body-grey); }
+.accr-body__facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+.accr-body__facts dt { font-weight: 700; }
+.accr-body__facts dd { margin: 0; }
+.accr-body__links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+@media (max-width: 560px) { .accr-body { flex-direction: column; } .accr-body__plate { flex-basis: auto; width: 100%; } }
+:lang(ar) .accr-body__h, :lang(ar) .mark__plate b, :lang(ar) .accr-body__plate b { letter-spacing: 0; text-transform: none; }
 .policy { gap: 64px; align-items: flex-start; padding-block: 48px 64px; }
 .policy__side { flex: 0 1 300px; gap: 24px; }
 .policy__label { padding-bottom: 10px; }

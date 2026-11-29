@@ -154,7 +154,7 @@ def test_home_proof_strip_is_the_facts_bar_with_links(client, seeded_home):
     html = _get(client, "/en/")
 
     assert '<section class="fb fb--proof"' in html
-    assert '<a class="fb__f" href="https://anab.ansi.org/"' in html
+    assert '<a class="fb__f" href="/en/about/accreditations/#anab"' in html  # T44, D87
     assert "proof-strip" not in html
 
 

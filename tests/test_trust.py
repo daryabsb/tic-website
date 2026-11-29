@@ -39,8 +39,43 @@ def test_footer_marks_match_the_permitted_marks(client, seeded):
     html = client.get("/en/").content.decode()
     footer = html[html.index("<footer") :]
     for mark in Accreditation.objects.marks():
-        assert f'href="{mark.register_url}"' in footer and mark.mark_line in footer
-    assert "<b>GAFTA</b>" not in footer and "<b>COSQC</b>" not in footer
+        # T44, D87: the mark links to its block on our page, not to the body's site.
+        assert f'href="{ACCR_URL}#{mark.anchor}"' in footer and mark.mark_line in footer
+        assert f'href="{mark.register_url}"' not in footer
+    assert "GAFTA" not in footer and "COSQC" not in footer
+    # The symbols TIC showed on ticqc.ae; GOEIC has none and keeps its name.
+    assert 'alt="ANAB"' in footer and 'alt="TIC Council"' in footer
+    assert "<b>GOEIC</b>" in footer
+
+
+def test_each_public_row_has_a_block_with_its_meaning_and_register_link(client, seeded):
+    html = client.get(ACCR_URL).content.decode()
+    for row in Accreditation.objects.public():
+        assert f'id="{row.anchor}"' in html
+        assert row.about and row.about[:40] in html
+        if row.register_url:
+            assert f'href="{row.register_url}"' in html
+    assert [r.anchor for r in Accreditation.objects.public()] == [
+        "anab",
+        "goeic",
+        "cosqc",
+        "tic-council",
+        "gafta",
+    ]
+    assert Accreditation.objects.get(body="ANAB").symbol_image is not None
+    assert Accreditation.objects.get(body="GOEIC").symbol_image is None
+
+
+def test_the_home_proof_strip_links_to_our_page(client, seeded):
+    html = client.get("/en/").content.decode()
+    strip = html[
+        html.index('class="fb fb--proof"') : html.index("</section>", html.index("fb--proof"))
+    ]
+    for body in ("ANAB", "GOEIC", "COSQC", "TIC Council"):
+        row = Accreditation.objects.get(body=body)
+        assert f'href="{ACCR_URL}#{row.anchor}"' in strip
+    assert "anab.ansi.org" not in strip and "tic-council.org" not in strip
+    assert "What it means" in strip
 
 
 def test_a_mark_needs_a_register_link():
