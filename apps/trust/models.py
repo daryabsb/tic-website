@@ -1,14 +1,18 @@
-"""Trust pages (master plan 03; T22, T23): the ``Accreditation`` snippet, the
+"""Trust pages (master plan 03; T22, T23, T44): the ``Accreditation`` snippet, the
 Accreditations page, ``ContentPage`` for the policy pages (Impartiality, Subcontracting,
 Certificate and logo use, Privacy, Terms) and ``ComplaintsPage``.
 
 The rule of proposal 01 §5.6: a mark appears only with its number and a link to the
 register that issued it. The table shows every ``is_public`` row; the footer and the
 "marks we are permitted to show" list show the ``is_public`` rows with ``show_mark``.
+T44 (D87): each public row also has a block on the Accreditations page (its symbol, what
+it means, the register link); the footer marks and the home proof strip link to that
+block, not to the body's own site.
 """
 
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from wagtail import blocks
 from wagtail.admin.forms import WagtailAdminPageForm
@@ -117,6 +121,15 @@ class Accreditation(models.Model):
         related_name="+",
         help_text=_("As supplied by the body. Blank shows the body's name."),
     )
+    about = models.TextField(
+        _("what it means"),
+        max_length=600,
+        blank=True,
+        help_text=_(
+            "Two or three sentences for the Accreditations page: who the body is and what "
+            "this approval means for a client. The footer and home marks link here."
+        ),
+    )
     sort_order = models.PositiveSmallIntegerField(_("order"), default=0)
 
     objects = AccreditationQuerySet.as_manager()
@@ -127,6 +140,7 @@ class Accreditation(models.Model):
             heading=_("Body"),
         ),
         FieldPanel("standard_or_scheme"),
+        FieldPanel("about"),
         FieldPanel("entity_and_sites"),
         FieldPanel("number"),
         FieldPanel("status"),
@@ -169,6 +183,11 @@ class Accreditation(models.Model):
             raise ValidationError({"show_mark": _("A mark needs a register link.")})
         if self.show_mark and not self.is_public:
             raise ValidationError({"show_mark": _("A mark needs a row shown on the site.")})
+
+    @property
+    def anchor(self) -> str:
+        """The id of this row's block on the Accreditations page (e.g. ``tic-council``)."""
+        return slugify(self.body)
 
     @property
     def certificate_href(self):

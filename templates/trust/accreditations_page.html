@@ -1,8 +1,23 @@
 {% extends "base.html" %}{% load i18n wagtailimages_tags %}
-{% comment %}Accreditations and approvals (master plan 03; design B-Accreditations): every public Accreditation row in one table, the rule list, the marks we may show. A blank fact shows a dash or [date], never an invented value.{% endcomment %}
+{% comment %}Accreditations and approvals (master plan 03; design B-Accreditations): one block per public Accreditation row (its symbol, what it means, the register link; the footer and home marks link to its anchor, T44, D87), every public row in one table, the rule list, the marks we may show. A blank fact shows a dash or [date], never an invented value.{% endcomment %}
 {% block body_class %}page-accreditations{% endblock %}
 {% block content %}
 {% include "includes/page_head.html" with intro=page.intro %}
+{% if rows %}<section class="wrap stack accr-bodies" aria-labelledby="accr-bodies-h">
+  <div><h2 class="h2 h2--sm" id="accr-bodies-h">{% translate "What each one means" %}</h2><div class="rule"></div></div>
+  <div class="accr-bodies__grid">{% for row in rows %}<article class="accr-body" id="{{ row.anchor }}">
+    <div class="accr-body__plate">{% if row.symbol_image %}{% image row.symbol_image max-320x160 as sym %}<img src="{{ sym.url }}" alt="{{ row.body }}" width="{{ sym.width }}" height="{{ sym.height }}" loading="lazy">{% else %}<b>{{ row.body }}</b>{% endif %}</div>
+    <div class="accr-body__text">
+      <h3 class="accr-body__h">{{ row.body }}{% if row.body_name %}<span class="accr-body__name">{{ row.body_name }}</span>{% endif %}</h3>
+      {% if row.about %}<p>{{ row.about }}</p>{% endif %}
+      <dl class="accr-body__facts">
+        <dt>{% translate "What TIC holds" %}</dt><dd>{{ row.standard_or_scheme }}{% if row.number %} · <bdi>{{ row.number }}</bdi>{% endif %}</dd>
+        <dt>{% translate "Status" %}</dt><dd>{{ row.get_status_display }}{% if row.valid_until %} · {% translate "Valid until" %} {{ row.valid_until|date:"j M Y" }}{% endif %}</dd>
+      </dl>
+      <p class="accr-body__links">{% if row.register_url %}<a class="tri" href="{{ row.register_url }}" rel="noopener">{% blocktranslate with body=row.body %}Check it at {{ body }}{% endblocktranslate %}</a>{% elif row.register_note %}<span>{{ row.register_note }}</span>{% endif %}{% if row.certificate_href %}<a class="tri" href="{{ row.certificate_href }}" rel="noopener">{{ row.certificate_label }}</a>{% endif %}</p>
+    </div>
+  </article>{% endfor %}</div>
+</section>{% endif %}
 <div class="wrap stack accr">
   <div><h2 class="h2 h2--sm">{{ page.table_heading }}</h2><div class="rule"></div></div>
   <div class="accr__scroll"><table class="tbl">

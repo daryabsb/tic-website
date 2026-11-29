@@ -1,4 +1,4 @@
-{% load i18n static wagtailcore_tags zeneon tic %}{% site_nav as nav %}{# Footer (brand book 19; design Footer.dc.html): dark band with the tile pattern, the logo on a white plate, link columns from the live site tree, the marks we may show with their numbers, the countries line, and the tagline band as the last element on every page. Link columns fill up as the sections arrive (gates 1 to 3). #}
+{% load i18n static wagtailcore_tags wagtailimages_tags zeneon tic %}{% site_nav as nav %}{# Footer (brand book 19; design Footer.dc.html): dark band with the tile pattern, the logo on a white plate, link columns from the live site tree, the marks we may show as their symbols (a white plate each) with their numbers, linked to their block on the Accreditations page (T44, D87), the countries line, and the tagline band as the last element on every page. Link columns fill up as the sections arrive (gates 1 to 3). #}
 <footer class="foot band">
   <div class="wrap foot__in">
     <div class="foot__brand">
@@ -12,7 +12,7 @@
     </div>
   </div>
   <div class="wrap foot__bottom">
-    {% public_marks as marks %}{% if marks %}<div class="marks">{% for mark in marks %}<a class="mark" href="{{ mark.register_url }}" rel="noopener"><b>{{ mark.body }}</b><span>{{ mark.mark_line }}</span></a>{% endfor %}</div>{% endif %}
+    {% public_marks as marks %}{% if marks %}<div class="marks">{% for mark in marks %}{% accreditation_href mark.body as href %}<a class="mark" href="{{ href|default:mark.register_url }}"><span class="mark__plate">{% if mark.symbol_image %}{% image mark.symbol_image max-240x112 as sym %}<img src="{{ sym.url }}" alt="{{ mark.body }}" width="{{ sym.width }}" height="{{ sym.height }}" loading="lazy">{% else %}<b>{{ mark.body }}</b>{% endif %}</span><span class="mark__line">{{ mark.mark_line }}</span></a>{% endfor %}</div>{% endif %}
     <p class="foot__line">{% translate "Offices in UAE, Iraq, Jordan, Saudi Arabia, Egypt, India, Pakistan, China, Sri Lanka, Thailand, Malaysia and Brazil" %} · © {% now "Y" %} {{ settings.zeneon_core.SiteSettings.organisation_name|default:"TIC Quality Control L.L.C." }}{% if settings.zeneon_core.SiteSettings.umami_website_id %} · <a class="foot__consent" href="#" data-consent-open>{% translate "Analytics choice" %}</a>{% endif %}</p>
   </div>
   <div class="tagline" role="img" aria-label="{% translate 'TIC — Testing | Inspection | Certification' %}" lang="en" dir="ltr"><span class="tagline__tic" aria-hidden="true">TIC</span><span class="tagline__words" aria-hidden="true">Testing | Inspection | Certification</span></div>

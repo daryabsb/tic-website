@@ -12,6 +12,9 @@
 - `{% request_office submission as office %}`: the office that received a request (T17).
 - `{% latest_articles 3 as articles %}`: newest live articles of the active language.
 - `{% public_marks as marks %}`: the accreditation marks we may show (T22; footer).
+- `{% accreditation_href "ANAB" as href %}`: the link to that body's block on the
+  Accreditations page of the active language ("" when there is no such public row or
+  page). The footer marks and the home proof strip link there (T44, D87).
 - `{{ number|isolate }}`: the number in a left-to-right isolate, for a sentence in Arabic.
 - `{{ page|is_within:item }}`: True when ``page`` is ``item`` or one of its descendants.
 - `{{ cards|all_photos:"image" }}`: True when every card has that photo (R3 rule 4.1:
@@ -200,6 +203,27 @@ def public_marks():
     from apps.trust.models import Accreditation
 
     return list(Accreditation.objects.marks())
+
+
+def _accreditations_url():
+    from apps.trust.models import AccreditationsPage
+
+    pages = AccreditationsPage.objects.live().public()
+    page = (
+        pages.filter(locale__language_code=get_language()).first()
+        or pages.filter(locale__language_code=settings.LANGUAGE_CODE).first()
+    )
+    return page.url if page else ""
+
+
+@register.simple_tag
+def accreditation_href(body):
+    """The Accreditations page link with the anchor of the public row named ``body``."""
+    from apps.trust.models import Accreditation
+
+    row = Accreditation.objects.public().filter(body=body).first()
+    url = _accreditations_url() if row else ""
+    return f"{url}#{row.anchor}" if url else ""
 
 
 @register.simple_tag

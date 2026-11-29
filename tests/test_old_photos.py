@@ -51,7 +51,8 @@ def test_an_empty_hero_gets_the_photo_alt_and_caption_and_stays_live(seeded_home
     assert home.live and not home.has_unpublished_changes
     from wagtail.images import get_image_model
 
-    assert get_image_model().objects.count() == 1
+    # One photo from the two runs; the seed's accreditation symbols (T44) are not in "Pages".
+    assert get_image_model().objects.filter(collection__name="Pages").count() == 1
 
 
 def test_a_photo_an_editor_chose_stays(seeded_home, tmp_path):

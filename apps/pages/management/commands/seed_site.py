@@ -31,6 +31,7 @@ from django.core.validators import validate_email
 from django.db import models, transaction
 from wagtail.contrib.redirects.models import Redirect
 from wagtail.documents import get_document_model
+from wagtail.images import get_image_model
 from wagtail.models import Locale, Page
 from zeneon_cms.core.locales import ensure_locales, seed_page_translation
 from zeneon_cms.core.models import SiteSettings
@@ -936,12 +937,16 @@ class Command(BaseCommand):
             page.save_revision().publish()
 
     def accreditation(self, order: int, row: dict) -> None:
-        """One public row, matched by body and scheme; blank fields are filled."""
+        """One public row, matched by body and scheme; blank fields are filled. A
+        ``symbol`` is a file in ``seed/marks/`` (the body's own symbol as TIC showed it on
+        ticqc.ae, D32; T44, D87)."""
+        symbol = row.pop("symbol", None)
         row = {
             **row,
             "valid_until": datetime.date.fromisoformat(row["valid_until"])
             if row.get("valid_until")
             else None,
+            "symbol_image": self.mark_image(symbol) if symbol else None,
         }
         item = Accreditation.objects.filter(
             body=row["body"], standard_or_scheme=row["standard_or_scheme"]
@@ -956,6 +961,18 @@ class Command(BaseCommand):
         if any(changed):
             item.full_clean()
             item.save()
+
+    def mark_image(self, row: dict):
+        """The seed symbol ``seed/marks/<file>`` as a Wagtail image, made once."""
+        Image = get_image_model()
+        image = Image.objects.filter(title=row["title"]).first()
+        if image is None:
+            with (SEED_DIR / "marks" / row["file"]).open("rb") as handle:
+                image = Image(title=row["title"])
+                image.file.save(row["file"], File(handle), save=False)
+                image.save()
+            self.changes += 1
+        return image
 
     def document(self, row: dict):
         """The seed PDF ``seed/documents/<file>`` as a Wagtail document, made once."""
