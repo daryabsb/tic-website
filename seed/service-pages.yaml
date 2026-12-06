@@ -20,7 +20,7 @@ groups:
     - "Electrical and electronic products: physical, mechanical, and electrical testing."
   certification:
     # T46 (D89): intro and the first two points are Mikin Shah's text (Country Director,
-    # India & Sri Lanka, Dec 2026), "TIC QC" written "TIC"; the other points are the
+    # India & Sri Lanka, Dec 2026), with the house name "TIC"; the other points are the
     # current site's.
     intro: "In today’s competitive and highly regulated marketplace, product certification is more than a compliance requirement. It is a powerful demonstration of quality, safety, performance, and reliability. At TIC, we provide independent product certification services that help manufacturers, importers, exporters, and brand owners gain market acceptance, meet regulatory requirements, and strengthen customer confidence."
     how_heading: "How certification is done at TIC"
