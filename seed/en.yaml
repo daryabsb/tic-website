@@ -564,7 +564,7 @@ about:
   people:
     # key: title, office slug (optional), bio
     ceo: {title: "Chief Executive Officer", office: "dubai"}
-    programs_director: {title: "Director, Government & Trade Programs", bio: "[Two sentences: what they are responsible for and how long they have done it.]"}
+    programs_director: {title: "Director, Certificate of Conformity (CoC) Programs", bio: "[Two sentences: what they are responsible for and how long they have done it.]"}
     inspection_director: {title: "Director, Inspection Services", bio: "[Two sentences.]"}
     quality_manager: {title: "Quality / Accreditation Manager", bio: "[Two sentences. Owns the accreditations page and the impartiality committee.]"}
     manager_baghdad: {title: "Office manager", office: "baghdad"}
