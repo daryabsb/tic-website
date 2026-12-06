@@ -117,7 +117,7 @@ def test_about_page_bar_reads_offices_accreditations_and_programs(client, seeded
     cells = _cells(html)
 
     assert [c[0] for c in cells] == ["Founded", "Addresses", "Accredited", "Programs"]
-    assert cells[0][1:] == ("[2020]", "Dubai, United Arab Emirates")
+    assert cells[0][1:] == ("2021", "Dubai, United Arab Emirates")
     assert cells[1][1] == "14" and cells[1][2] == "In 12 countries"
     assert "ANAB" in cells[2][2]
 
