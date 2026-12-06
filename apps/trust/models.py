@@ -8,6 +8,9 @@ register that issued it. The table shows every ``is_public`` row; the footer and
 T44 (D87): each public row also has a block on the Accreditations page (its symbol, what
 it means, the register link); the footer marks and the home proof strip link to that
 block, not to the body's own site.
+T46 (D89): the page shows the blocks only (no table, no rule list, no marks list; the
+rule stays in ``clean()``). A certificate from a certification body (ISO 9001) has the
+status "Certified" and may name who keeps the register (``register_name``).
 """
 
 from django.core.exceptions import ValidationError
@@ -28,6 +31,7 @@ from apps.pages.models import _translatable
 
 STATUSES = [
     ("active", _("Active")),
+    ("certified", _("Certified")),
     ("registered", _("Registered")),
     ("appointed", _("Appointed")),
     ("member", _("Member")),
@@ -74,6 +78,15 @@ class Accreditation(models.Model):
     valid_until = models.DateField(_("valid until"), null=True, blank=True)
     register_url = models.URLField(_("register link"), blank=True)
     register_label = models.CharField(_("register link label"), max_length=40, default="Register")
+    register_name = models.CharField(
+        _("who keeps the register"),
+        max_length=40,
+        blank=True,
+        help_text=_(
+            "Blank: the body. For example KVQA, when the certification body keeps the "
+            "register of an ISO 9001 certificate."
+        ),
+    )
     register_note = models.CharField(
         _("note when there is no register"),
         max_length=60,
@@ -148,6 +161,7 @@ class Accreditation(models.Model):
         MultiFieldPanel(
             [
                 FieldPanel("register_url"),
+                FieldPanel("register_name"),
                 FieldPanel("register_label"),
                 FieldPanel("register_note"),
                 FieldPanel("certificate_url"),
@@ -200,8 +214,8 @@ register_snippet(Accreditation)
 
 
 class AccreditationsPage(DescribedPage, ScriptNormalisationMixin, Page):
-    """Accreditations and approvals (B-Accreditations): the table of every public row,
-    the rule list, the marks we may show."""
+    """Accreditations and approvals (B-Accreditations): one block per public row. The
+    table, rule and marks fields stay in the database but are not shown (T46, D89)."""
 
     intro = models.TextField(_("intro"), max_length=600, blank=True)
     table_heading = models.CharField(
@@ -234,9 +248,6 @@ class AccreditationsPage(DescribedPage, ScriptNormalisationMixin, Page):
     content_panels = [
         *Page.content_panels,
         FieldPanel("intro"),
-        MultiFieldPanel([FieldPanel("table_heading"), FieldPanel("table_note")], _("Table")),
-        MultiFieldPanel([FieldPanel("rules_heading"), FieldPanel("rules")], _("Rules")),
-        MultiFieldPanel([FieldPanel("marks_heading"), FieldPanel("marks_note")], _("Marks")),
     ]
     search_fields = [*Page.search_fields, index.SearchField("intro")]
 
@@ -246,8 +257,6 @@ class AccreditationsPage(DescribedPage, ScriptNormalisationMixin, Page):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         context["rows"] = Accreditation.objects.public().select_related("certificate_file")
-        context["marks"] = Accreditation.objects.marks()
-        context["rule_lines"] = [line.strip() for line in self.rules.splitlines() if line.strip()]
         return context
 
 

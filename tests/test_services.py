@@ -85,7 +85,7 @@ def test_seed_is_idempotent_with_services(seeded_home):
 def test_hub_lists_groups_and_live_services_only(client, seeded_home):
     html = client.get("/en/services/").content.decode()
 
-    assert "Inspection" in html and "Government &amp; Trade Programs" in html
+    assert "Inspection" in html and "Certificate of Conformity (CoC) Programs" in html
     assert 'href="/en/services/inspection/pre-shipment-inspection/"' in html
     assert "Loading and discharge supervision" in html  # live with the current site's text
     assert "GAFTA superintendence" not in html  # a draft: the current site has no text

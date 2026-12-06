@@ -222,9 +222,7 @@ class AboutPage(DescribedPage, ScriptNormalisationMixin, Page):
             cells.append(Fact(str(_("Accredited")), row.standard_or_scheme, note))
         programs = ProgramPage.objects.live().public().filter(locale=self.locale).count()
         if programs:
-            cells.append(
-                Fact(str(_("Programs")), str(programs), str(_("Government and trade programs")))
-            )
+            cells.append(Fact(str(_("Programs")), str(programs), str(_("CoC programs"))))
         return cells
 
 

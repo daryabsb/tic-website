@@ -1353,8 +1353,8 @@ msgstr "الاختبار"
 msgid "Certification"
 msgstr "إصدار الشهادات"
 
-msgid "Government & Trade Programs"
-msgstr "البرامج الحكومية والتجارية"
+msgid "Certificate of Conformity (CoC) Programs"
+msgstr "برامج شهادات المطابقة (CoC)"
 
 msgid "Audits"
 msgstr "التدقيق"
@@ -2948,8 +2948,8 @@ msgstr "اتصال · واتساب"
 msgid "WeChat: %(id)s"
 msgstr "WeChat: %(id)s"
 
-msgid "Government and trade programs"
-msgstr "برامج حكومية وتجارية"
+msgid "CoC programs"
+msgstr "برامج شهادات المطابقة"
 
 msgid "days on site"
 msgstr "أيام العمل في الموقع"
@@ -3042,6 +3042,12 @@ msgstr "ماذا يعني"
 
 msgid "What TIC holds"
 msgstr "ما تحمله TIC"
+
+msgid "Covers"
+msgstr "يشمل"
+
+msgid "Certified"
+msgstr "حاصلة على الشهادة"
 
 #, python-format
 msgid "Check it at %(body)s"

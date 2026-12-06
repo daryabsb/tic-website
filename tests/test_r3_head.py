@@ -172,9 +172,26 @@ def test_the_phone_top_bar_hides_client_area_and_never_breaks_a_text():
     from pathlib import Path
 
     css = Path("static/css/site.css").read_text(encoding="utf-8")
-    phone = css.split("@media (max-width: 1180px) {", 1)[1].split("\n}\n", 1)[0]
+    phone = css.split("@media (max-width: 1279px) {", 1)[1].split("\n}\n", 1)[0]
 
     assert ".util .util__hide-sm, .util .util__label { display: none; }" in phone
     assert ".menu .menu__util { display: flex;" in phone  # Client area is in the menu
     bar_link = next(line for line in css.splitlines() if line.startswith(".util a {"))
     assert "white-space: nowrap" in bar_link
+
+
+def test_the_header_row_keeps_request_a_quote_on_one_line():
+    """T46 (D90): with "Certificate of Conformity (CoC) Programs" in the menu the row is
+    1109 px at a 24 px nav gap, so the menu folds under 1280 px and the button never
+    breaks into two lines (it did at 1180 px and 26 px)."""
+    from pathlib import Path
+
+    css = Path("static/css/site.css").read_text(encoding="utf-8")
+
+    def line(start):
+        return next(x for x in css.splitlines() if x.startswith(start))
+
+    assert "white-space: nowrap" in line(".hdr__cta {")
+    assert "gap: clamp(14px, 2vw, 24px)" in line(".hdr__nav {")
+    assert "@media (max-width: 1279px) {" + chr(10) + "  .hdr__in" in css
+    assert "@media (max-width: 1180px)" not in css

@@ -9,7 +9,7 @@ The reusable Wagtail package `zeneon-cms` that every Zeneon client site installs
 TIC Quality Control L.L.C., Dubai: a testing, inspection and certification company with fourteen addresses in twelve countries. Written "TIC Quality Control" on first use, then "TIC"; never "TICQC". The group also holds Seacorr (NDT and technical inspection) and LOX (partner in the Iraq program).
 
 ## Service
-One thing TIC sells, in one of seven groups: Inspection, Testing, Certification, Government & Trade Programs, Audits, Training, Sustainability. A `ServicePage` under a `ServiceGroupPage`; adding one is content work, not a deploy. Every service page has the eleven parts of proposal 01 §6.
+One thing TIC sells, in one of seven groups: Inspection, Testing, Certification, Certificate of Conformity (CoC) Programs (until T46: Government & Trade Programs), Audits, Training, Sustainability. A `ServicePage` under a `ServiceGroupPage`; adding one is content work, not a deploy. Every service page has the eleven parts of proposal 01 §6.
 
 ## Industry
 One of eight sectors (Agriculture & Food, Oil & Gas, Marine, Consumer Products, Vehicles, Industrial Equipment, Construction, Government). A second door into the same service pages. An `IndustryPage`.

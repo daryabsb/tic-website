@@ -68,7 +68,7 @@ GROUPS = [
     ("inspection", _("Inspection")),
     ("testing", _("Testing")),
     ("certification", _("Certification")),
-    ("programs", _("Government & Trade Programs")),
+    ("programs", _("Certificate of Conformity (CoC) Programs")),
     ("audits", _("Audits")),
     ("training", _("Training")),
     ("sustainability", _("Sustainability")),
@@ -161,7 +161,7 @@ class ServiceGroupPage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: 
         help_text=_("e.g. 'How inspection is done at TIC'."),
     )
     how_points = StreamField(
-        [("point", blocks.CharBlock(label=_("point"), max_length=240))],
+        [("point", blocks.CharBlock(label=_("point"), max_length=300))],  # 300: T46, D89
         blank=True,
         verbose_name=_("'how it is done' points"),
     )
