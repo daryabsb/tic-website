@@ -65,3 +65,16 @@ def test_core_configuration_follows_the_plan():
 
 def test_review_requires_reapproval_after_an_edit():
     assert settings.WAGTAIL_WORKFLOW_REQUIRE_REAPPROVAL_ON_EDIT is True
+
+
+def test_arabic_is_not_public_on_staging_or_production_until_after_launch():
+    """T47 (D91, Darya, Dec 6, 2026): nobody reaches Arabic before the launch. Staging
+    keeps production's SITE_PUBLIC_LANGUAGES (default "en") and does not open every
+    language; the example env file says "en"."""
+    staging = Path("tic/settings/environments/staging.py").read_text(encoding="utf-8")
+    production = Path("tic/settings/environments/production.py").read_text(encoding="utf-8")
+    example = Path("deploy/.env.example").read_text(encoding="utf-8")
+
+    assert 'ZENEON_CMS["i18n"]["public_languages"]' not in staging
+    assert '"SITE_PUBLIC_LANGUAGES", default="en"' in production
+    assert "SITE_PUBLIC_LANGUAGES=en\n" in example

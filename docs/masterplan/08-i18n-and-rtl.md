@@ -21,7 +21,7 @@ English is the base and the only required language. Arabic is the first full sec
 
 **Workflow** (03 §5.4): English page marked ready → machine draft in Arabic through the core translation sheet → the Translator for Arabic corrects it → the requesting office's Reviewer signs off → publish. The English page shows which translations are current and which are behind (wagtail-localize sync status surfaced in the admin list).
 
-**Terms:** before any Arabic program page is written, Baghdad and Cairo supply the Arabic terms their clients and regulators use (P-5). Until then `seed/ar.yaml` carries drafts marked `draft: true`, rendered with no visible mark on staging but listed in the admin's "drafts awaiting review" report.
+**Terms:** before any Arabic program page is written, Baghdad and Cairo supply the Arabic terms their clients and regulators use (P-5). Until then `seed/ar.yaml` carries drafts marked `draft: true`, rendered with no visible mark (not public anywhere until after the launch, T47, D91) but listed in the admin's "drafts awaiting review" report.
 
 **Company name in Arabic:** تي آي سي لمراقبة الجودة, as in the Arabic home mockup, until the brand owner says otherwise; the Latin "TIC" stays Latin inside Arabic text where it is a mark (the proof strip, the logo).
 
