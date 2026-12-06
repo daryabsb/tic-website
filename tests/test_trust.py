@@ -68,7 +68,7 @@ def test_the_saac_and_iso_certificates(client, seeded):
 
 def test_footer_marks_match_the_permitted_marks(client, seeded):
     marks = list(Accreditation.objects.marks().values_list("body", flat=True))
-    assert marks == ["ANAB", "GOEIC", "TIC Council", "SAAC", "ISO 9001"]
+    assert marks == ["ANAB", "GOEIC", "TIC Council", "ISO 9001"]
     html = client.get("/en/").content.decode()
     footer = html[html.index("<footer") :]
     for mark in Accreditation.objects.marks():
@@ -76,9 +76,10 @@ def test_footer_marks_match_the_permitted_marks(client, seeded):
         assert f'href="{ACCR_URL}#{mark.anchor}"' in footer and mark.mark_line in footer
         assert f'href="{mark.register_url}"' not in footer
     assert "GAFTA" not in footer and "COSQC" not in footer
-    # The symbols TIC showed on ticqc.ae; GOEIC, SAAC and ISO have none and keep a name.
+    assert "SAAC" not in footer  # SAAC A-02-11 §6.2: waits for the ISO officer (D89)
+    # The symbols TIC showed on ticqc.ae; GOEIC and ISO have none and keep a name.
     assert 'alt="ANAB"' in footer and 'alt="TIC Council"' in footer
-    assert "<b>GOEIC</b>" in footer and "<b>SAAC</b>" in footer
+    assert "<b>GOEIC</b>" in footer
     assert "ISO 9001 · 14001 · 45001" in footer  # one ISO plate (T46, Darya 1A)
 
 

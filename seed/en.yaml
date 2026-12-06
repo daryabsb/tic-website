@@ -667,7 +667,8 @@ trust:
       register_url: "https://saac.gov.sa/en/accredited-bodies/?appid=n-p-00129"
       certificate: {file: "TIC-SAAC-ISO-IEC-17065-N-P-00129.pdf", title: "SAAC accreditation certificate N-P-00129, ISO/IEC 17065"}
       certificate_label: "Certificate PDF"
-      show_mark: true
+      # Not in the footer until the ISO officer answers (SAAC A-02-11 §6.2: no SAAC mark
+      # beside another body's mark, none by a related company; D89).
       mark_line: "ISO/IEC 17065 · N-P-00129"
       about: "SAAC is the national accreditation body of Saudi Arabia. It checks product certification bodies against ISO/IEC 17065, the international standard for the competence and impartiality of bodies that certify products. Our Riyadh company is accredited to certify products under the SFDA cosmetics scheme and the SFDA food scheme."
     - body: "ISO 9001"
