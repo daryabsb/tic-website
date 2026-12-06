@@ -64,6 +64,12 @@ def test_the_saac_and_iso_certificates(client, seeded):
         assert f"cid={number}" in row.register_url and row.register_url in html
     assert "Check it at KVQA" in html and "Check it at SAAC" in html
     assert html.count("Certified ·") == 3
+    # T49 (D93): the register link and the PDF open in a new tab; TIC stays open.
+    assert (
+        'href="https://saac.gov.sa/en/accredited-bodies/?appid=n-p-00129" '
+        'rel="noopener" target="_blank"' in html
+    )
+    assert f'href="{saac.certificate_href}" rel="noopener" target="_blank"' in html
 
 
 def test_footer_marks_match_the_permitted_marks(client, seeded):

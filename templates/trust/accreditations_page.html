@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load i18n wagtailimages_tags %}
-{% comment %}Accreditations and approvals (master plan 03; design B-Accreditations): one block per public Accreditation row (its symbol, what it means, the facts, the register link; the footer and home marks link to its anchor, T44, D87). No table, rule list or marks list (T46, D89, Mikin Shah): each block carries every fact. A blank fact is not drawn, never invented.{% endcomment %}
+{% comment %}Accreditations and approvals (master plan 03; design B-Accreditations): one block per public Accreditation row (its symbol, what it means, the facts, the register link; the footer and home marks link to its anchor, T44, D87). No table, rule list or marks list (T46, D89, Mikin Shah): each block carries every fact. The register link and the certificate PDF open in a new tab, so the TIC page stays open (T49, D93, Darya). A blank fact is not drawn, never invented.{% endcomment %}
 {% block body_class %}page-accreditations{% endblock %}
 {% block content %}
 {% include "includes/page_head.html" with intro=page.intro %}
@@ -15,7 +15,7 @@
         {% if row.entity_and_sites %}<dt>{% translate "Covers" %}</dt><dd>{{ row.entity_and_sites }}</dd>{% endif %}
         <dt>{% translate "Status" %}</dt><dd>{{ row.get_status_display }}{% if row.valid_until %} · {% translate "Valid until" %} {{ row.valid_until|date:"j M Y" }}{% endif %}</dd>
       </dl>
-      <p class="accr-body__links">{% if row.register_url %}<a class="tri" href="{{ row.register_url }}" rel="noopener">{% blocktranslate with body=row.register_name|default:row.body %}Check it at {{ body }}{% endblocktranslate %}</a>{% elif row.register_note %}<span>{{ row.register_note }}</span>{% endif %}{% if row.certificate_href %}<a class="tri" href="{{ row.certificate_href }}" rel="noopener">{{ row.certificate_label }}</a>{% endif %}</p>
+      <p class="accr-body__links">{% if row.register_url %}<a class="tri" href="{{ row.register_url }}" rel="noopener" target="_blank">{% blocktranslate with body=row.register_name|default:row.body %}Check it at {{ body }}{% endblocktranslate %}</a>{% elif row.register_note %}<span>{{ row.register_note }}</span>{% endif %}{% if row.certificate_href %}<a class="tri" href="{{ row.certificate_href }}" rel="noopener" target="_blank">{{ row.certificate_label }}</a>{% endif %}</p>
     </div>
   </article>{% endfor %}</div>
 </section>{% endif %}
