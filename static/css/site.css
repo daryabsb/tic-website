@@ -529,27 +529,12 @@ textarea.inp { padding: 12px 14px; min-height: 120px; }
 :lang(ar) .quote__who b, :lang(ar) .leader__body b, :lang(ar) .company__body > b, :lang(ar) .company__lp { text-transform: none; letter-spacing: 0; }
 
 /* Accreditations and policy pages (T22; B-Accreditations, B-Impartiality). */
-.accr { gap: 24px; padding-block: 56px 24px; }
-.accr__scroll { overflow-x: auto; }
-.accr .tbl { min-width: 1100px; }
-.accr .tbl th { white-space: nowrap; }
 .tbl td a { text-decoration: none; }
 .tbl b { font-family: var(--font-display); font-weight: 700; font-size: 16px; text-transform: uppercase; }
-.tbl__sub { display: block; font-size: 13px; color: var(--tic-body-grey); }
 .tbl .tri { min-height: 0; }
-.st { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-.st::before { content: ""; width: 10px; height: 10px; background: var(--tic-black); }
-.st--pending::before { background: var(--tic-red); }
 .note { margin: 0; font-size: 14px; color: var(--tic-body-grey); }
-.accr__foot { gap: 48px; align-items: flex-start; padding-block: 40px 64px; }
-.accr__col { flex: 1 1 420px; gap: 20px; }
-.accr__col .dia { padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; color: var(--tic-charcoal); }
-.accr__marks { gap: 12px; }
-.accr-mark { border: 1px solid var(--tic-hairline); padding: 16px 18px; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1 1 180px; min-width: 0; }
-.accr-mark__lg { height: 64px; width: 100%; display: flex; align-items: center; justify-content: center; background: var(--tic-light); font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--tic-charcoal); text-transform: uppercase; }
-.accr-mark span { font-size: 12px; color: var(--tic-charcoal); text-align: center; }
 a.mark { text-decoration: none; color: inherit; }
-.accr-bodies { padding-block: 40px 8px; gap: 20px; }
+.accr-bodies { padding-block: 40px 64px; gap: 20px; }
 .accr-bodies__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px; }
 .accr-body { border: 1px solid var(--tic-hairline); padding: 20px; display: flex; gap: 20px; align-items: flex-start; scroll-margin-top: 96px; }
 .accr-body:target { border-color: var(--tic-charcoal); }

@@ -852,15 +852,7 @@ class Command(BaseCommand):
 
     # -- Accreditations and policy pages (T22) ----------------------------------------
 
-    ACCREDITATIONS_FIELDS = (
-        "intro",
-        "table_heading",
-        "table_note",
-        "rules_heading",
-        "rules",
-        "marks_heading",
-        "marks_note",
-    )
+    ACCREDITATIONS_FIELDS = ("intro",)  # T46, D89: no table, rules or marks list
     POLICY_FIELDS = ("intro", "document_code", "version", "issuing_entity", "other_pdf_label")
 
     def seed_trust(self, locale: Locale, home, about, data: dict) -> None:
@@ -939,8 +931,12 @@ class Command(BaseCommand):
     def accreditation(self, order: int, row: dict) -> None:
         """One public row, matched by body and scheme; blank fields are filled. A
         ``symbol`` is a file in ``seed/marks/`` (the body's own symbol as TIC showed it on
-        ticqc.ae, D32; T44, D87)."""
+        ticqc.ae, D32; T44, D87); a ``certificate`` is a PDF in ``seed/documents/``, the
+        copy TIC holds (T46, D89)."""
         symbol = row.pop("symbol", None)
+        certificate = row.pop("certificate", None)
+        if certificate:
+            row["certificate_file"] = self.document(certificate)
         row = {
             **row,
             "valid_until": datetime.date.fromisoformat(row["valid_until"])

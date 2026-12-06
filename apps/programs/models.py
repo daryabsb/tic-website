@@ -1,5 +1,6 @@
-"""Government & Trade Programs (master plan 03, 05; proposal 01 §5.5; design
-B-Programs, B-Program-Iraq, B-Regulatory-Updates).
+"""Certificate of Conformity (CoC) Programs, until T46 (D89) "Government & Trade
+Programs" (master plan 03, 05; proposal 01 §5.5; design B-Programs, B-Program-Iraq,
+B-Regulatory-Updates).
 
 - ``ProgramIndexPage``: one per language under Home. Every live program as a card
   (status word, regulator, "last updated · office"), the programs still in progress as

@@ -19,9 +19,14 @@ groups:
     - "Gases: we perform extensive specification testing based on various standards, including international, national, trade, or company-specific ones."
     - "Electrical and electronic products: physical, mechanical, and electrical testing."
   certification:
-    intro: "HALAL Certification is an internationally recognized assurance that products, processes, and services strictly comply with Shariah (Islamic law) requirements. Once a conformity assessment is complete, we issue the mandatory certificate required by the authorities of the importing country. In India, we are currently undergoing the QCI approval process to become a UAS Certification Body."
+    # T46 (D89): intro and the first two points are Mikin Shah's text (Country Director,
+    # India & Sri Lanka, Dec 2026), "TIC QC" written "TIC"; the other points are the
+    # current site's.
+    intro: "In today’s competitive and highly regulated marketplace, product certification is more than a compliance requirement. It is a powerful demonstration of quality, safety, performance, and reliability. At TIC, we provide independent product certification services that help manufacturers, importers, exporters, and brand owners gain market acceptance, meet regulatory requirements, and strengthen customer confidence."
     how_heading: "How certification is done at TIC"
     how_points:
+    - "At TIC, product certification is conducted through a systematic and impartial conformity assessment process to verify that a product consistently meets the requirements of applicable standards, regulations, and certification schemes."
+    - "Our certification programs verify that products conform to applicable national, international, and customer-specific standards through a rigorous assessment process involving product testing, factory evaluations, technical reviews, and ongoing surveillance."
     - "HALAL certification: an independent Certification Decision Committee conducts an impartial review of all audit reports and Shariah findings before issuing the HALAL Certificate."
     - "HALAL certification: regular surveillance audits ensure continued compliance throughout the certification period."
     - "Certificates of conformity: we carry out conformity evaluations before goods are shipped, reviewing and verifying the documents, gathering samples for lab testing when required, and inspecting goods physically."

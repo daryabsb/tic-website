@@ -24,7 +24,7 @@ home:
           - {caption: "Inspection", title: "Inspection", page: "services/inspection", text: "Pre-shipment, loading and discharge, container loading, marine and cargo surveys, vehicles, GAFTA."}
           - {caption: "Testing", title: "Testing", page: "services/testing", text: "Food and agricultural, consumer products, oil and gas, minerals and metals — through named partner laboratories."}
           - {caption: "Certification", title: "Certification", page: "services/certification", text: "Product conformity, halal and scheme certification for the markets you sell into."}
-          - {caption: "Programs", title: "Government & Trade Programs", page: "services/programs", text: "Certificates of Conformity and Inspection for Iraq, the Kurdistan Region, Egypt, Botswana and Libya."}
+          - {caption: "Programs", title: "Certificate of Conformity (CoC) Programs", page: "services/programs", text: "Certificates of Conformity and Inspection for Iraq, the Kurdistan Region, Egypt, Botswana and Libya."}
           - {caption: "Training", title: "Training", page: "services/training", text: "Courses for exporters, inspectors and quality teams, by our offices and online."}
           - {caption: "Audits", title: "Audits", page: "services/audits", text: "Factory and supplier audits before you commit to a shipment or a contract."}
     - type: dark_band
@@ -36,7 +36,7 @@ home:
         figures:
           - {value: "[2020]", label: "Founded in Dubai", owner: "Proposal 01 §5.6 (to be confirmed)"}
           - {value: "12", label: "Countries with a staffed office", owner: "Proposal 01 §5.2, Q-26"}
-          - {value: "5", label: "Government & trade programs", owner: "Proposal 01 §5.5"}
+          - {value: "5", label: "CoC programs", owner: "Proposal 01 §5.5"}
           - {value: "17020", label: "ISO/IEC accredited since [year]", owner: "ANAB register, AI-3314", highlight: true}
     - type: link_list
       value:
@@ -123,7 +123,7 @@ services:
     - slug: "certification"
       title: "Certification"
       group: "certification"
-      summary: "Certificates that say a product or a process meets a named standard or scheme."
+      summary: "Certification by TIC signifies independent verification that a product, process, or management system conforms to specified standards and certification requirements, providing confidence in quality, compliance, safety, and reliability."  # Mikin Shah, T46
       link_label: "All certification services"
       services:
         - {slug: "product-conformity-certification", title: "Product conformity certification"}
@@ -131,7 +131,7 @@ services:
         - {slug: "halal-certification", title: "Halal certification"}
         - {slug: "csuas-drone-certification", title: "CSUAS drone certification, India [approval pending]"}
     - slug: "programs"
-      title: "Government & Trade Programs"
+      title: "Certificate of Conformity (CoC) Programs"
       group: "programs"
       summary: "Certificates of Conformity and Inspection required by importing countries — our largest line, with its own section."
       link_label: "All programs"
@@ -282,7 +282,7 @@ industries:
     - {slug: "construction-and-infrastructure", title: "Construction & Infrastructure", card_caption: "Construction", summary: "Construction materials conformity — a regulated group in the Iraq program."}
     - {slug: "government-and-public-sector", title: "Government & Public Sector", card_caption: "Government", summary: "Regulators and ministries as clients: inspection programs, e-waste control, advisory."}
 
-# Government & Trade Programs (T18, master plan 05, D44). Facts from TIC's own material
+# Certificate of Conformity (CoC) Programs (T18, master plan 05, D44). Facts from TIC's own material
 # only: the COSQC approval letter (contract no. 5 of 22 May 2024), the old Iraq pages
 # /iraq-coc/, /iraq-verification-of-conformity-program/ and /iraq-coc-gujarat/, and
 # TIC's posts. What Baghdad has not confirmed stays [bracketed]. The questions and
@@ -290,7 +290,7 @@ industries:
 # Baghdad office reviews each before launch.
 programs:
   slug: "programs"
-  title: "Government & Trade Programs"
+  title: "Certificate of Conformity (CoC) Programs"
   intro: "The Certificates of Conformity and Inspection that importing countries require before customs clearance. Each program page sets out the regulator and our appointment, who must comply, the route, the steps, the documents, the fees, the questions exporters ask and the office that answers."
   header_caption: "Baghdad · Customs"
   heading: "Programs we run"
@@ -399,7 +399,7 @@ programs:
           value:
             heading: "What it costs"
             mode: "on_request"
-            note: "[Fee table or fee-structure download, where the regulator permits: the Government & Trade Programs director decides (P-13)]"
+            note: "[Fee table or fee-structure download, where the regulator permits: the CoC Programs director decides (P-13)]"
         - type: qa
           value:
             heading: "Questions exporters ask"
@@ -547,7 +547,7 @@ about:
           - {value: "[2020]", label: "Founded", owner: "Proposal 01 §5.6 (to be confirmed)"}
           - {value: "14", label: "Addresses", owner: "Proposal 01 §5.6, P-12"}
           - {value: "12", label: "Countries", owner: "Proposal 01 §5.6, P-12"}
-          - {value: "5", label: "Government & trade programs", owner: "Proposal 01 §5.5"}
+          - {value: "5", label: "CoC programs", owner: "Proposal 01 §5.5"}
           - {value: "[n]", label: "Certificates issued in 2025", owner: "Quality Manager (to be confirmed)", highlight: true}
     - type: section_links
       value:
@@ -586,7 +586,7 @@ about:
     title: "Our group"
     intro: "Three companies, one owner, one rule: shared ownership never influences an inspection or certification decision. When TIC engages a group company for part of an inspection, we tell the client in advance and TIC remains responsible for the result."
     companies:
-      - {name: "TIC Quality Control", is_tic: true, legal_name: "TIC Quality Control L.L.C., Dubai", founded: "[2020]", does: "Testing, inspection, certification; Government & Trade Programs", accreditation: "ISO/IEC 17020 Type A, ANAB AI-3314", link_label: "This site"}
+      - {name: "TIC Quality Control", is_tic: true, legal_name: "TIC Quality Control L.L.C., Dubai", founded: "[2020]", does: "Testing, inspection, certification; Certificate of Conformity (CoC) Programs", accreditation: "ISO/IEC 17020 Type A, ANAB AI-3314", link_label: "This site"}
       # Seacorr facts from seacorr.com (about-us; ANAB news post of 1 Nov 2024), Nov 13, 2026.
       # Seacorr approvals from its "Certificates" slide (seacorr.com deck; Darya, Nov 29, 2026, T45).
       - {name: "Seacorr", legal_name: "[to be supplied]", founded: "2007", does: "Inspection and testing services, Dubai: non-destructive testing and technical inspection", accreditation: "ISO/IEC 17020; ISO 9001, 14001 and 45001; DNV, ABS and Indian Register approvals; TIC Council member", link_label: "seacorr.com", link_url: "https://seacorr.com/"}
@@ -599,9 +599,12 @@ about:
     independence: "Shared ownership does not influence any inspection or certification decision. When TIC engages a group company for part of an inspection, we tell the client in advance, and TIC remains responsible for the result."
 
 # Accreditations and policy pages (T22; proposal 01 §5.6; designs B-Accreditations,
-# B-Impartiality). The five rows the public registers support (P-15 default); a mark
-# shows only with a register link. Policy text from TIC's own signed PDFs on the old
-# site (Darya, Nov 13, 2026: D51); a page without its four document facts stays a draft.
+# B-Impartiality). The rows the public registers support (P-15 default); a mark
+# shows only with a register link. T46 (D89): SAAC and the three KVQA certificates
+# from the copies the ISO officer sent (Dec 6, 2026), each "Active" on its register
+# that day; EIAC is withdrawn (the officer) and is not shown. Policy text from TIC's
+# own signed PDFs on the old site (Darya, Nov 13, 2026: D51); a page without its four
+# document facts stays a draft.
 trust:
   owner: "Quality / Accreditation Manager"  # the Person title from about.people
   accreditations:
@@ -654,17 +657,61 @@ trust:
       status: "approved"
       register_url: "https://www.gafta.com/membership/approved-registers/?category=SUPR"
       about: "GAFTA is the international trade association for grain, feed and other agricultural goods. Its approved superintendents may sample, weigh and supervise goods traded on GAFTA contracts. The approval belongs to TIC Quality Control Private Limited, India."
+    - body: "SAAC"
+      body_name: "Saudi Accreditation Center"
+      standard_or_scheme: "ISO/IEC 17065 · Product certification body, SFDA cosmetics and food schemes"
+      entity_and_sites: "TIC Quality Control Company for Inspections, Riyadh"
+      number: "N-P-00129"
+      status: "active"
+      valid_until: "2029-08-11"
+      register_url: "https://saac.gov.sa/en/accredited-bodies/?appid=n-p-00129"
+      certificate: {file: "TIC-SAAC-ISO-IEC-17065-N-P-00129.pdf", title: "SAAC accreditation certificate N-P-00129, ISO/IEC 17065"}
+      certificate_label: "Certificate PDF"
+      show_mark: true
+      mark_line: "ISO/IEC 17065 · N-P-00129"
+      about: "SAAC is the national accreditation body of Saudi Arabia. It checks product certification bodies against ISO/IEC 17065, the international standard for the competence and impartiality of bodies that certify products. Our Riyadh company is accredited to certify products under the SFDA cosmetics scheme and the SFDA food scheme."
+    - body: "ISO 9001"
+      body_name: "Certified by KVQA Assessment Pvt. Ltd."
+      standard_or_scheme: "ISO 9001:2015 · Quality management system"
+      entity_and_sites: "TIC Quality Control, Dubai"
+      number: "KAQM202409114"
+      status: "certified"
+      valid_until: "2027-09-24"
+      register_url: "https://www.iso-registration.com/varification.php?cid=KAQM202409114"
+      register_name: "KVQA"
+      certificate: {file: "TIC-ISO-9001-KAQM202409114.pdf", title: "ISO 9001 certificate KAQM202409114"}
+      certificate_label: "Certificate PDF"
+      show_mark: true
+      mark_line: "ISO 9001 · 14001 · 45001"
+      about: "ISO 9001 is the international standard for quality management systems. KVQA Assessment, a certification body accredited by the United Accreditation Foundation (UAF), audits our Dubai company against it every year. The certificate covers our inspection, testing and certificate issuing services."
+    - body: "ISO 14001"
+      body_name: "Certified by KVQA Assessment Pvt. Ltd."
+      standard_or_scheme: "ISO 14001:2015 · Environmental management system"
+      entity_and_sites: "TIC Quality Control, Dubai"
+      number: "KAEM202409080"
+      status: "certified"
+      valid_until: "2027-09-24"
+      register_url: "https://www.iso-registration.com/varification.php?cid=KAEM202409080"
+      register_name: "KVQA"
+      certificate: {file: "TIC-ISO-14001-KAEM202409080.pdf", title: "ISO 14001 certificate KAEM202409080"}
+      certificate_label: "Certificate PDF"
+      about: "ISO 14001 is the international standard for environmental management systems. KVQA Assessment audits our Dubai company against it every year, for the same services as ISO 9001."
+    - body: "ISO 45001"
+      body_name: "Certified by KVQA Assessment Pvt. Ltd."
+      standard_or_scheme: "ISO 45001:2018 · Occupational health and safety management system"
+      entity_and_sites: "TIC Quality Control, Dubai"
+      number: "KAOH202409083"
+      status: "certified"
+      valid_until: "2027-09-24"
+      register_url: "https://www.iso-registration.com/varification.php?cid=KAOH202409083"
+      register_name: "KVQA"
+      certificate: {file: "TIC-ISO-45001-KAOH202409083.pdf", title: "ISO 45001 certificate KAOH202409083"}
+      certificate_label: "Certificate PDF"
+      about: "ISO 45001 is the international standard for occupational health and safety management systems. KVQA Assessment audits our Dubai company against it every year, for the same services as ISO 9001."
   accreditations_page:
     slug: "accreditations"
     title: "Accreditations and approvals"
-    intro: "For every mark we show, you can see the certificate number, the entity and sites it covers, its status and validity, a link to the register that issued it, the certificate itself, and the date we last checked. Each mark first says, in a few words, what it means for you."
-    table_note: "A mark that has no number and no register link is not shown anywhere on this site."
-    rules: |-
-      A mark appears only with its number and a link to the register that issued it.
-      “Registered” and “appointed” are not “accredited”; we use the regulator’s own word.
-      Each row names an owner and shows the date it was last checked.
-      If something here does not match a register, tell the Quality/Accreditation Manager: [email].
-    marks_note: "Symbols are shown as supplied by each body, with the number beneath, following that body’s own rules of use."
+    intro: "For each accreditation, approval, certificate and membership we show, you can see what it means for you, its number, the company and sites it covers, its status and validity, a link to the register that issued it, and the certificate itself."
   policies:
     - slug: "impartiality"
       title: "Impartiality"

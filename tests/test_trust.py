@@ -14,7 +14,20 @@ def seeded(seeded_home):
     return seeded_home
 
 
-def test_the_table_shows_the_five_verified_rows_only(client, seeded):
+BODIES = [
+    "ANAB",
+    "GOEIC",
+    "COSQC",
+    "TIC Council",
+    "GAFTA",
+    "SAAC",
+    "ISO 9001",
+    "ISO 14001",
+    "ISO 45001",
+]
+
+
+def test_the_page_shows_the_verified_rows_only_and_no_table(client, seeded):
     hidden = Accreditation.objects.create(
         body="EIAC",
         standard_or_scheme="ISO/IEC 17020",
@@ -23,19 +36,39 @@ def test_the_table_shows_the_five_verified_rows_only(client, seeded):
     )
     html = client.get(ACCR_URL).content.decode()
     rows = list(Accreditation.objects.public().values_list("body", flat=True))
-    assert rows == ["ANAB", "GOEIC", "COSQC", "TIC Council", "GAFTA"]
-    for body in rows:
-        assert f"<b>{body}</b>" in html
-    assert html.count("<tr>") == 1 + 5  # the head row and five rows
-    assert hidden.body not in html
+    assert rows == BODIES
+    assert hidden.body not in html  # T46: EIAC is withdrawn (the ISO officer)
+    # T46 (D89, Mikin Shah): no table, rule list or marks list; the blocks keep the facts.
+    assert "<table" not in html and "Our rule" not in html
+    assert "Marks we are permitted to show" not in html and "[date]" not in html
     assert "AI-3314" in html and "17 Oct 2028" in html
     assert "No public list" in html  # COSQC has no register
-    assert "[date]" in html  # never checked yet
+    assert "TIC Quality Control Private Limited, India" in html  # GAFTA: what it covers
+
+
+def test_the_saac_and_iso_certificates(client, seeded):
+    html = client.get(ACCR_URL).content.decode()
+    saac = Accreditation.objects.get(body="SAAC")
+    assert saac.number == "N-P-00129" and saac.status == "active"
+    assert str(saac.valid_until) == "2029-08-11"
+    assert saac.certificate_file is not None
+    assert 'href="https://saac.gov.sa/en/accredited-bodies/?appid=n-p-00129"' in html
+    for body, number in (
+        ("ISO 9001", "KAQM202409114"),
+        ("ISO 14001", "KAEM202409080"),
+        ("ISO 45001", "KAOH202409083"),
+    ):
+        row = Accreditation.objects.get(body=body)
+        assert row.number == number and row.status == "certified"
+        assert row.certificate_file is not None and row.certificate_href in html
+        assert f"cid={number}" in row.register_url and row.register_url in html
+    assert "Check it at KVQA" in html and "Check it at SAAC" in html
+    assert html.count("Certified ·") == 3
 
 
 def test_footer_marks_match_the_permitted_marks(client, seeded):
     marks = list(Accreditation.objects.marks().values_list("body", flat=True))
-    assert marks == ["ANAB", "GOEIC", "TIC Council"]
+    assert marks == ["ANAB", "GOEIC", "TIC Council", "SAAC", "ISO 9001"]
     html = client.get("/en/").content.decode()
     footer = html[html.index("<footer") :]
     for mark in Accreditation.objects.marks():
@@ -43,9 +76,10 @@ def test_footer_marks_match_the_permitted_marks(client, seeded):
         assert f'href="{ACCR_URL}#{mark.anchor}"' in footer and mark.mark_line in footer
         assert f'href="{mark.register_url}"' not in footer
     assert "GAFTA" not in footer and "COSQC" not in footer
-    # The symbols TIC showed on ticqc.ae; GOEIC has none and keeps its name.
+    # The symbols TIC showed on ticqc.ae; GOEIC, SAAC and ISO have none and keep a name.
     assert 'alt="ANAB"' in footer and 'alt="TIC Council"' in footer
-    assert "<b>GOEIC</b>" in footer
+    assert "<b>GOEIC</b>" in footer and "<b>SAAC</b>" in footer
+    assert "ISO 9001 · 14001 · 45001" in footer  # one ISO plate (T46, Darya 1A)
 
 
 def test_each_public_row_has_a_block_with_its_meaning_and_register_link(client, seeded):
@@ -61,6 +95,10 @@ def test_each_public_row_has_a_block_with_its_meaning_and_register_link(client, 
         "cosqc",
         "tic-council",
         "gafta",
+        "saac",
+        "iso-9001",
+        "iso-14001",
+        "iso-45001",
     ]
     assert Accreditation.objects.get(body="ANAB").symbol_image is not None
     assert Accreditation.objects.get(body="GOEIC").symbol_image is None
