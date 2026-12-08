@@ -79,9 +79,12 @@ offices:
   - slug: amman
     city: "Amman"
     country: "Jordan"
-    legal_entity: "[legal entity]"
+    # T54 (D98): Moath Al Masarweh, Business Development Manager, Dec 8, 2026. The legal
+    # entity is the ANAB AI-3314 scope's name for the Amman site (Darya, 1A). The phone
+    # was +962 7 7999 6000 until then; the seed does not overwrite it, staging was edited.
+    legal_entity: "TIC Quality Control LLC"
     address: "Office 303, Al-Hajar Al-Aswad Bldg., Amman"
-    phone: "+962 7 7999 6000"
+    phone: "+962 77 999 2000"
     email: "info@ticqc.com"
     timezone: "Asia/Amman"
   - slug: riyadh
