@@ -136,6 +136,8 @@ requests==2.34.2
     #   django-anymail
     #   wagtail
     #   zeneon-cms
+segno==1.6.6
+    # via -r base.in
 six==1.17.0
     # via python-dateutil
 soupsieve==4.1

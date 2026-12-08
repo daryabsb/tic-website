@@ -853,3 +853,9 @@ a.chan:hover { border-color: var(--tic-ink); }
   .client__sec { grid-column: 1; }
   .client__share { grid-column: 2; grid-row: 1 / span 4; position: sticky; top: 24px; }
 }
+.share__code { background: var(--tic-white); width: 100%; max-width: 240px; }
+.share__qr { display: block; width: 100%; height: auto; }
+.share__url { font-size: 13px; overflow-wrap: anywhere; }
+.share__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.share__actions .btn { min-height: 44px; padding: 0 18px; }
+.share__done:empty { display: none; }

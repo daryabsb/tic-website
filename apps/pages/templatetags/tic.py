@@ -27,6 +27,7 @@ from django import template
 from django.conf import settings
 from django.templatetags.static import static
 from django.urls import reverse
+from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import get_language, gettext
 from zeneon_cms.core.models import SiteSettings
 from zeneon_cms.requests.links import whatsapp_url as build_whatsapp_url
@@ -273,3 +274,14 @@ def privacy_url():
         return ""
     page = ContentPage.objects.live().filter(locale=home.locale, slug="privacy").first()
     return page.url if page else ""
+
+
+@register.simple_tag
+def qr_svg(url: str) -> SafeString:
+    """The QR code of ``url`` as inline SVG, made here (T53, D97): no outside service, so
+    it works in mainland China. Black on white, error level M, a 4-module quiet zone."""
+    import segno
+
+    code = segno.make(url, error="m")
+    svg = code.svg_inline(svgclass="share__qr", dark="#000", light="#fff", title=url, omitsize=True)
+    return mark_safe(svg)  # noqa: S308 (segno's own SVG; the URL is escaped in <title>)

@@ -2,12 +2,17 @@
 and link (first on phones), the site's sections, how every service works, the offices by
 country, and "Ask us to contact you" (a request routed by country)."""
 
+import re
+from urllib.parse import quote
+
 import pytest
+import segno
 from zeneon_cms.contact import spam
 from zeneon_cms.requests.models import Submission
 
 from apps.offices.models import OfficePage
 from apps.pages.models import ClientAreaPage
+from apps.pages.templatetags.tic import qr_svg
 from apps.services.intake import form_kind
 
 URL = "/en/client-area/"
@@ -93,3 +98,42 @@ def test_a_callback_from_another_country_reaches_the_head_office(
     with django_capture_on_commit_callbacks(execute=True):
         send_callback(client, page, country="other", country_other="Kenya")
     assert Submission.objects.get().routed_email == "info@ticqc.com"
+
+
+# -- Share by QR code and link (Task 3) ------------------------------------------------
+
+
+def test_share_block_comes_first(client, seeded):
+    html = client.get(URL).content.decode()
+    main = html[html.index("<main") :]
+    assert main.index('id="share"') < main.index('id="sections"') < main.index('id="process"')
+
+
+def test_qr_encodes_the_page_full_url(client, seeded):
+    page = ClientAreaPage.objects.get(locale__language_code="en")
+    assert "testserver" not in page.full_url  # the Site's root URL, not the request's host
+    html = client.get(URL).content.decode()
+    share = html[html.index('id="share"') : html.index('id="sections"')]
+    assert 'class="share__qr"' in share and "<path" in share
+    assert f">{page.full_url}<" in share
+    assert "testserver" not in share
+
+
+def test_the_qr_svg_is_the_url_segno_makes(seeded):
+    page = ClientAreaPage.objects.get(locale__language_code="en")
+    url = page.full_url
+    dark = segno.make(url, error="m").svg_inline(svgclass="share__qr")
+    svg = str(qr_svg(url))
+    assert 'class="share__qr"' in svg and 'viewBox="0 0 37 37"' in svg and "width=" not in svg
+    assert re.search(r'd="(M4 [^"]+)"', dark)[1] in svg  # the same modules as segno's code
+
+
+def test_share_works_without_javascript(client, seeded):
+    page = ClientAreaPage.objects.get(locale__language_code="en")
+    html = client.get(URL).content.decode()
+    assert f'href="https://wa.me/?text={quote(page.full_url, safe="")}"' in html
+    body = quote(page.full_url, safe="")
+    assert f'href="mailto:?subject=TIC%20Quality%20Control&amp;body={body}"' in html
+    assert re.search(r'data-share="copy"[^>]* hidden>', html)
+    assert re.search(r'data-share="native"[^>]* hidden>', html)
+    assert 'src="/static/js/share' in html and 'type="module"' in html

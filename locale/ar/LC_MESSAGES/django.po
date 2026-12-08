@@ -3052,3 +3052,43 @@ msgstr "حاصلة على الشهادة"
 #, python-format
 msgid "Check it at %(body)s"
 msgstr "تحقّق منه لدى %(body)s"
+
+#: T53 client area
+msgid "All channels on the Contact page"
+msgstr "كل وسائل التواصل في صفحة اتصل بنا"
+
+#: T53 client area
+msgid "Ask us to contact you"
+msgstr "اطلب أن نتواصل معك"
+
+#: T53 client area
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+#: T53 client area
+msgid "Find what you need"
+msgstr "اعثر على ما تحتاجه"
+
+#: T53 client area
+msgid "How every service works"
+msgstr "كيف تعمل كل خدمة"
+
+#: T53 client area
+msgid "Leave your details. The office for your country calls or emails you back."
+msgstr "اترك بياناتك. يتصل بك مكتب بلدك أو يراسلك بالبريد الإلكتروني."
+
+#: T53 client area
+msgid "Link copied"
+msgstr "تم نسخ الرابط"
+
+#: T53 client area
+msgid "Reach us"
+msgstr "تواصل معنا"
+
+#: T53 client area
+msgid "Share"
+msgstr "مشاركة"
+
+#: T53 client area
+msgid "Share this page"
+msgstr "شارك هذه الصفحة"
