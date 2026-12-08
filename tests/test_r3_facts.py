@@ -53,7 +53,9 @@ def test_industry_counts_services_and_programs_from_its_cards(client, seeded_hom
     assert [c[0] for c in cells] == ["Services", "Programs", "Where", "Contact"]
     assert cells[0][1] == "5 services"
     assert "Iraq" in cells[1][1]  # the card to the Programs group counts every live program
-    assert cells[2][1] == "[ports and offices]" and cells[3][1] == "[named contact]"
+    assert cells[2][1] == "[ports and offices]"
+    # T51 (D95): the agri inspection contact from Mikin Shah.
+    assert cells[3][1] == "+91 92117 11992"
 
 
 def test_industry_with_no_program_has_three_cells(client, seeded_home):

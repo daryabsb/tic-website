@@ -72,7 +72,8 @@ No text on the current site (the page stays a draft): `non-destructive-testing`,
 - oil-gas: the tanker loading sentence and the Loading/Offloading Supervision line are on loading-and-discharge-supervision.
 - commodities-consumer-products: the overview, the electrical, textiles, hard goods and cosmetics paragraphs and the Scopes list are on vendor-and-third-party-inspection; the Coverage slider repeats the same paragraphs.
 - tic-agri-services: the standards rows for cereals and de-oiled cake are on gafta-superintendence.
-- tic-agri-services: not used on this page: the ISO 17020 / ISO 9001 / ISO/IEC 17025 - NABL sentence, the laboratory testing list, Products We Handle, the value chain lists, the counters (15+ countries, 500+ experts, 10K+ certificates, 99%), the 'Why TIC' points and the network of cities in India.
+- tic-agri-services: the ISO/IEC 17025 - NABL claim is now the NABL row on the Accreditations page and the testing line of Agriculture & Food (T51, D95: certificate NABLT0926GJ19298, Gandhidham).
+- tic-agri-services: not used on this page: the ISO 17020 / ISO 9001 sentence, the laboratory testing list, Products We Handle, the value chain lists, the counters (15+ countries, 500+ experts, 10K+ certificates, 99%), the 'Why TIC' points and the network of cities in India.
 
 **loading-and-discharge-supervision: left out**
 - commodities-consumer-products: the scope row 'Loading/Offloading Supervision' stays in the Scopes list on vendor-and-third-party-inspection.
