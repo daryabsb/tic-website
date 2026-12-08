@@ -1207,6 +1207,7 @@ class Command(BaseCommand):
         topics += ComplaintsPage.objects.filter(locale=locale)
         topics += CareersPage.objects.filter(locale=locale)
         topics += CoursePage.objects.filter(locale=locale).order_by("path")
+        topics += ClientAreaPage.objects.filter(locale=locale)
         for topic in topics:
             key = self.schema_key(topic)
             if key not in schemas:
@@ -1231,6 +1232,7 @@ class Command(BaseCommand):
             ComplaintsPage: "complaint",
             CareersPage: "application",
             CoursePage: "course_register",
+            ClientAreaPage: "callback",
         }.get(type(topic))
         if form:
             return form

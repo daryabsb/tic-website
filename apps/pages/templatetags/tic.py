@@ -92,6 +92,13 @@ def request_head(flow):
         }
     if kind == "course":
         return {"title": gettext("Register for a course"), "lead": page.title}
+    if kind == "callback":
+        return {
+            "title": gettext("Ask us to contact you"),
+            "lead": gettext(
+                "Leave your details. The office for your country calls or emails you back."
+            ),
+        }
     return {
         "title": gettext("Request a quote"),
         "lead": gettext(
