@@ -90,9 +90,11 @@ offices:
   - slug: riyadh
     city: "Riyadh"
     country: "Saudi Arabia"
-    legal_entity: "[legal entity]"
+    # Hanan Rehman, head of the Riyadh office, Dec 8, 2026 (D99); the ANAB AI-3314 scope
+    # gives the same name. The office email stays info@ticqc.com (D49, D98).
+    legal_entity: "TIC Quality Control Company for Inspection"
     address: "7069 Khalid bin Al Walid St., King Faisal District, Riyadh 13215"
-    phone: "+966 56 169 0992"
+    phone: "+966 54 155 9151"
     email: "info@ticqc.com"
     timezone: "Asia/Riyadh"
   - slug: cairo
