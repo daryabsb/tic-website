@@ -137,3 +137,22 @@ def test_share_works_without_javascript(client, seeded):
     assert re.search(r'data-share="copy"[^>]* hidden>', html)
     assert re.search(r'data-share="native"[^>]* hidden>', html)
     assert 'src="/static/js/share' in html and 'type="module"' in html
+
+
+# -- Final review fixes ----------------------------------------------------------------
+
+
+def css():
+    from pathlib import Path
+
+    return Path("static/css/site.css").read_text(encoding="utf-8")
+
+
+def test_hidden_share_buttons_stay_hidden():
+    # .btn sets display: inline-flex, which beats the browser's [hidden] rule.
+    assert ".share__actions [hidden] { display: none; }" in css()
+
+
+def test_the_copied_message_stays_in_the_accessibility_tree():
+    # A live region with display: none is not announced when its text arrives.
+    assert ".share__done:empty" not in css()

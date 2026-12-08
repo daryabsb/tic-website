@@ -85,4 +85,4 @@ Destination: ticqc.com live on the new stack, five gates passed. Open, unblocked
 
 | # | Ticket | Done when |
 | --- | --- | --- |
-| 34 | **Cut-over** (Task: Darya, TIC IT) — DNS, redirects, Search Console, old site frozen then off after 30 days | The directors open the site on their phones; launch date in the gates table |
+| 34 | **Cut-over** (Task: Darya, TIC IT) — DNS, redirects, Search Console, old site frozen then off after 30 days; set the Wagtail Site hostname to the production domain, then purge the cache (the Client area QR code and canonical URLs use it, D97) | The directors open the site on their phones; launch date in the gates table |

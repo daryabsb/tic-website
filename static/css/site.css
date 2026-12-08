@@ -858,4 +858,4 @@ a.chan:hover { border-color: var(--tic-ink); }
 .share__url { font-size: 13px; overflow-wrap: anywhere; }
 .share__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .share__actions .btn { min-height: 44px; padding: 0 18px; }
-.share__done:empty { display: none; }
+.share__actions [hidden] { display: none; }

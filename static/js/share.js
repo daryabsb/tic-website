@@ -15,7 +15,11 @@ for (const button of document.querySelectorAll("[data-share]")) {
         await navigator.share({ title: button.dataset.title, url });
       } else {
         await navigator.clipboard.writeText(url);
-        if (done) done.textContent = done.dataset.shareDone;
+        if (done) {
+          // Clear, then set on the next frame, so a second copy is announced again.
+          done.textContent = "";
+          requestAnimationFrame(() => { done.textContent = done.dataset.shareDone; });
+        }
       }
     } catch {
       // The visitor closed the share sheet, or the clipboard was refused: nothing to do.
