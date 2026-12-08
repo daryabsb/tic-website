@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% load i18n static wagtailcore_tags tic %}
+{% comment %}/<lang>/client-area/ (T53, D97): a hub until the real client area (Phase 3). Source order is the phone order: share first (QR code and link, for a fast scan), then the sections, how every service works, the offices by country and "Ask us to contact you" (core request form, D53). From 1280 px the share block is the side column.{% endcomment %}
+{% block body_class %}page-client-area{% endblock %}
+{% block content %}
+{% request_url page as req_url %}
+{% include "includes/page_head.html" with intro=page.intro %}
+<div class="wrap client">
+  <section id="share" class="stack client__share share" aria-labelledby="share-h">
+    <h2 id="share-h" class="h3">{{ page.share_heading|default:_("Share this page") }}</h2>
+    {% if page.share_text %}<p>{{ page.share_text }}</p>{% endif %}
+    {% with link=page.full_url %}<div class="share__code">{% qr_svg link %}</div>
+    <code class="share__url">{{ link }}</code>
+    <div class="share__actions">
+      <button class="btn" type="button" data-share="native" data-url="{{ link }}" data-title="{{ page.title }} · TIC Quality Control" hidden>{% translate "Share" %}</button>
+      <button class="btn btn--dark" type="button" data-share="copy" data-url="{{ link }}" hidden>{% translate "Copy link" %}</button>
+      <a class="tri" href="https://wa.me/?text={{ link|urlencode:'' }}" rel="noopener" target="_blank">WhatsApp</a>
+      <a class="tri" href="mailto:?subject=TIC%20Quality%20Control&amp;body={{ link|urlencode:'' }}">{% translate "Email" %}</a>
+    </div>
+    <span class="meta share__done" aria-live="polite" data-share-done="{% translate 'Link copied' %}"></span>{% endwith %}
+  </section>
+
+  <section id="sections" class="stack client__sec" aria-labelledby="sections-h">
+    <div><h2 id="sections-h" class="h2">{{ page.sections_heading|default:_("Find what you need") }}</h2><div class="rule"></div></div>
+    <ul class="client__links">{% for section in sections %}<li><a class="tri" href="{% pageurl section %}">{{ section.title }}</a></li>{% endfor %}</ul>
+  </section>
+
+  {% if page.process %}<section id="process" class="stack client__sec" aria-labelledby="process-h">
+    <div><h2 id="process-h" class="h2">{{ page.process_heading|default:_("How every service works") }}</h2><div class="rule"></div></div>
+    <ol class="client__steps">{% for block in page.process %}<li class="client__step">
+      <span class="client__step-num">{{ forloop.counter|stringformat:"02d" }}</span>
+      <div class="stack"><b>{% if forloop.first %}<a href="{{ req_url }}">{{ block.value.title }}</a>{% elif forloop.last and verify_page %}<a href="{% pageurl verify_page %}">{{ block.value.title }}</a>{% else %}{{ block.value.title }}{% endif %}</b>
+      <span>{{ block.value.text }}</span></div>
+    </li>{% endfor %}</ol>
+  </section>{% endif %}
+
+  <section id="offices" class="stack client__sec" aria-labelledby="offices-h">
+    <div><h2 id="offices-h" class="h2">{{ page.offices_heading|default:_("Reach us") }}</h2><div class="rule"></div>{% if page.offices_text %}<p>{{ page.offices_text }}</p>{% endif %}</div>
+    <div class="client__countries">{% for country, offices in offices_by_country %}<div class="stack client__country">
+      <h3 class="client__country-name">{{ country }}</h3>
+      {% for office in offices %}<a class="tri" href="{% pageurl office %}">{{ office.title }}{% if office.is_head_office %} · {% translate "Head office" %}{% endif %}</a>{% endfor %}
+    </div>{% endfor %}</div>
+    {% if contact_page %}<p><a class="tri" href="{% pageurl contact_page %}">{% translate "All channels on the Contact page" %}</a></p>{% endif %}
+  </section>
+
+  <section id="request" class="stack client__sec" aria-labelledby="request-h">
+    <div><h2 id="request-h" class="h2">{{ page.request_heading|default:_("Ask us to contact you") }}</h2><div class="rule"></div></div>
+    {% if page.request_text %}<p>{{ page.request_text }}</p>{% endif %}
+    <p class="row part-actions"><a class="btn" href="{{ req_url }}">{{ page.button_label|default:_("Ask us to contact you") }}</a></p>
+    <p class="meta">{% translate "Answered by a named person within one working day. Your details are used only to answer you." %}</p>
+  </section>
+</div>
+{% endblock %}
+{% block body_end %}<script type="module" src="{% static 'js/share.js' %}"></script>{% endblock %}

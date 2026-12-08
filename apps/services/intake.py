@@ -39,8 +39,10 @@ def _locale():
 
 
 def form_kind(page) -> str:
-    """``complaint``, ``application`` or ``course`` for a form page (T23); else ""."""
+    """``complaint``, ``application`` or ``course`` for a form page (T23), ``callback``
+    for the Client area (T53); else ""."""
     from apps.careers.models import CareersPage
+    from apps.pages.models import ClientAreaPage
     from apps.training.models import CoursePage
     from apps.trust.models import ComplaintsPage
 
@@ -49,6 +51,7 @@ def form_kind(page) -> str:
         (ComplaintsPage, "complaint"),
         (CareersPage, "application"),
         (CoursePage, "course"),
+        (ClientAreaPage, "callback"),
     ):
         if isinstance(page, model):
             return kind

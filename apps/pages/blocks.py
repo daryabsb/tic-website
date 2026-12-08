@@ -382,3 +382,14 @@ class CompanyBlock(blocks.StructBlock):
     class Meta:
         icon = "site"
         label = _("Company")
+
+
+class ProcessStepBlock(blocks.StructBlock):
+    """One step of "How every service works" on the Client area (T53, D97)."""
+
+    title = blocks.CharBlock(label=_("title"), max_length=80)
+    text = blocks.TextBlock(label=_("text"), max_length=300)
+
+    class Meta:
+        icon = "list-ol"
+        label = _("step")

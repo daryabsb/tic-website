@@ -33,6 +33,29 @@ schemas:
       label: "Destination country"
       help: "Where the goods go, if they are shipped."
       required: false
+  # T53 (D97): "Ask us to contact you" on the Client area: the country only, so the
+  # country rules below send it to that office. Name and email are required, the
+  # organisation and the phone are not (requests.required_fields).
+  callback:
+    - type: single
+      key: country
+      label: "Your country"
+      help: "We send your details to the office for that country."
+      required: true
+      options:
+        - {key: uae, label: "United Arab Emirates"}
+        - {key: iraq, label: "Iraq"}
+        - {key: egypt, label: "Egypt"}
+        - {key: saudi_arabia, label: "Saudi Arabia"}
+        - {key: jordan, label: "Jordan"}
+        - {key: china, label: "China"}
+        - {key: india, label: "India"}
+        - {key: pakistan, label: "Pakistan"}
+        - {key: sri_lanka, label: "Sri Lanka"}
+        - {key: thailand, label: "Thailand"}
+        - {key: malaysia, label: "Malaysia"}
+        - {key: brazil, label: "Brazil"}
+        - {key: other, label: "Another country", reveals: {key: country_other, label: "Which country?"}}
   program_request:
     - type: single
       key: country

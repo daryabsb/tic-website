@@ -79,9 +79,10 @@ Destination: ticqc.com live on the new stack, five gates passed. Open, unblocked
 | 50 | **Arabic pages on the new design** (Darya, Dec 6) — the Arabic pages still have the old design; bring them to the Round 3 design and the T43 content, then the reviewer (P-5) signs off, then Arabic goes public (D91, D94) | after launch | Every Arabic-first page matches its English page in layout; Darya approves; P-5 signed |
 | 51 | ✅ (Dec 8, D95; PR #134) **India lab accreditation (NABL) and agri contacts** (Mikin Shah, Dec 7; Darya, Dec 8) — the NABL row with its certificate and scope, our own laboratory on the Agriculture & Food page, the agri laboratory and inspection contacts by role, the Gandhidham legal entity (D95) | launch | Gate green; staging shows the NABL row and PDF, the two contacts and the legal entity |
 | 52 | ✅ (Dec 8, D96) **Header logo: true ratio and a little bigger** (Darya, Dec 8) — the logo link never shrinks; 64 px wide screens, 48 px under 1280 px. Done when: 480:325 on staging at both widths. | — |
+| 53 | **Client area page** (Darya, Dec 8) — a hub at /client-area/: QR code and share first on phones, sections, how every service works, offices by country, "Ask us to contact you" routed by country (D97). Done when: live on staging, the QR scans to the page, a test request from India reaches the Noida rule. | — |
 
 ## Launch
 
 | # | Ticket | Done when |
 | --- | --- | --- |
-| 34 | **Cut-over** (Task: Darya, TIC IT) — DNS, redirects, Search Console, old site frozen then off after 30 days | The directors open the site on their phones; launch date in the gates table |
+| 34 | **Cut-over** (Task: Darya, TIC IT) — DNS, redirects, Search Console, old site frozen then off after 30 days; set the Wagtail Site hostname to the production domain, then purge the cache (the Client area QR code and canonical URLs use it, D97) | The directors open the site on their phones; launch date in the gates table |

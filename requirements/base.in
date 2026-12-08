@@ -30,3 +30,5 @@ requests
 python-dateutil
 # Seed files (seed/*.yaml), read by manage.py seed_site.
 PyYAML>=6,<7
+# QR codes as inline SVG, made on our own server (T53, D97): no outside service (China rule).
+segno>=1.6,<2

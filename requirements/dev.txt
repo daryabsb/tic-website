@@ -249,6 +249,8 @@ requests==2.34.2
     #   zeneon-cms
 ruff==0.17.4
     # via -r dev.in
+segno==1.6.6
+    # via -r base.in
 setuptools==84.2.1
     # via pip-tools
 six==1.17.0
