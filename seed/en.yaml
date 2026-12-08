@@ -899,3 +899,24 @@ contact:
   button_label: "Request a quote"
   offices_heading: "Our offices"
   offices_text: "Each office opens its own page with the services and programs sold there and its channels."
+# T53 (D97): the Client area (Darya, Dec 8, 2026). A hub until the real client area
+# (Phase 3): share, sections, how every service works, offices, "Ask us to contact you".
+client_area:
+  slug: "client-area"
+  title: "Client area"
+  intro: "Everything in one place: share TIC, find the right section, see how a service works, and ask us to contact you."
+  share_heading: "Share this page"
+  share_text: "Scan the code or send the link to a colleague or a supplier."
+  sections_heading: "Find what you need"
+  process_heading: "How every service works"
+  process:
+    - {title: "Send a request", text: "Tell us what you need and where. The form goes to the office for your country."}
+    - {title: "Get the scope and the quote", text: "A named person answers within one working day."}
+    - {title: "We inspect, test or audit", text: "Our inspectors and laboratories do the work at the place and time agreed."}
+    - {title: "Receive the report or certificate", text: "You get the documents for your buyer, your bank or the authority."}
+    - {title: "Anyone can check it", text: "Every certificate can be checked on our Verify page."}
+  offices_heading: "Reach us"
+  offices_text: "Pick your country. Each office page lists its phone, WhatsApp or WeChat, and its address."
+  request_heading: "Ask us to contact you"
+  request_text: "Leave your name, email and country. The office for your country calls or emails you back."
+  button_label: "Ask us to contact you"

@@ -836,3 +836,20 @@ a.chan:hover { border-color: var(--tic-ink); }
 [dir="rtl"] *::after {
   letter-spacing: 0 !important;
 }
+
+/* Client area (T53, D97): a hub. The source order is the phone order (share first);
+   from 1280 px the share block is the side column on the right. */
+.client { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 32px 64px; }
+.client__share { border: 1px solid var(--tic-ink); padding: 20px; align-self: start; }
+.client__links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 24px; }
+.client__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.client__step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: start; }
+.client__step-num { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--tic-red); }
+.client__countries { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+.client__country-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+:lang(ar) .client__country-name { letter-spacing: 0; text-transform: none; }
+@media (min-width: 1280px) {
+  .client { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 64px; }
+  .client__sec { grid-column: 1; }
+  .client__share { grid-column: 2; grid-row: 1 / span 4; position: sticky; top: 24px; }
+}

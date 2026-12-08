@@ -45,7 +45,7 @@ from apps.offices.access import setup_office
 from apps.offices.models import ContactPage, OfficeIndexPage, OfficePage
 from apps.offices.seed import create_office, fill_office, office_rows
 from apps.pages import translated
-from apps.pages.models import AboutPage, GroupPage, HomePage, LeadershipPage
+from apps.pages.models import AboutPage, ClientAreaPage, GroupPage, HomePage, LeadershipPage
 from apps.pages.streams import put_in_editor_form
 from apps.people.models import Person
 from apps.programs.models import ProgramIndexPage, ProgramPage, RegulatoryUpdatesPage
@@ -179,6 +179,8 @@ class Command(BaseCommand):
             self.seed_resources(locale, data["resources"])
         if "contact" in data:  # last in the menu (design header)
             self.seed_contact(locale, data["contact"])
+        if "client_area" in data:  # T53: links to the hubs and the offices above
+            self.seed_client_area(locale, data["client_area"])
         if "home" in data:  # last: its cards and rows link to the hub pages above (T9)
             self.seed_home(locale, data["home"])
 
@@ -1156,6 +1158,31 @@ class Command(BaseCommand):
         if touch:
             self.fill_page(page, data, self.CONTACT_FIELDS)
         self.stdout.write(f"{locale.language_code}: contact checked")
+
+    CLIENT_AREA_FIELDS = (
+        "intro",
+        "share_heading",
+        "share_text",
+        "sections_heading",
+        "process_heading",
+        "offices_heading",
+        "offices_text",
+        "request_heading",
+        "request_text",
+        "button_label",
+    )
+
+    def seed_client_area(self, locale: Locale, data: dict) -> None:
+        home = HomePage.objects.filter(locale=locale).first()
+        if home is None:
+            return
+        page, touch = self.child(
+            home, ClientAreaPage, data["slug"], data["title"], live=True, show_in_menus=False
+        )
+        if touch:
+            steps = [{"type": "step", "value": step} for step in data.get("process") or []]
+            self.fill_page(page, data, self.CLIENT_AREA_FIELDS, streams=[("process", steps)])
+        self.stdout.write(f"{locale.language_code}: client area checked")
 
     # -- request questions and routing (T17, D41) -------------------------------------
 

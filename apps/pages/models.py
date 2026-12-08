@@ -18,7 +18,13 @@ from wagtail.search import index
 from wagtail_localize.fields import SynchronizedField, TranslatableField
 from zeneon_cms.core.text import ScriptNormalisationMixin
 
-from apps.pages.blocks import ABOUT_SECTIONS, HOME_SECTIONS, CompanyBlock, PeopleGroupBlock
+from apps.pages.blocks import (
+    ABOUT_SECTIONS,
+    HOME_SECTIONS,
+    CompanyBlock,
+    PeopleGroupBlock,
+    ProcessStepBlock,
+)
 from apps.pages.describe import DescribedPage
 from apps.pages.facts import Fact, fact_cell, facts_panel, note_field, value_field
 
@@ -331,3 +337,102 @@ class GroupPage(DescribedPage, ScriptNormalisationMixin, Page):
 
     class Meta:
         verbose_name = _("group page")
+
+
+class ClientAreaPage(DescribedPage, ScriptNormalisationMixin, Page):
+    """/<lang>/client-area/ (T53, D97; Darya, Dec 8, 2026): a hub until the real client
+    area (Phase 3). Share the page by QR code and link (first on phones), the site's
+    sections, how every service works, the offices by country, and "Ask us to contact
+    you" (the core request form with this page as topic, D53; routed by country)."""
+
+    intro = models.TextField(_("intro"), max_length=600, blank=True)
+    share_heading = models.CharField(_("share heading"), max_length=80, blank=True)
+    share_text = models.TextField(_("share text"), max_length=300, blank=True)
+    sections_heading = models.CharField(_("sections heading"), max_length=80, blank=True)
+    process_heading = models.CharField(_("process heading"), max_length=80, blank=True)
+    process = StreamField(
+        [("step", ProcessStepBlock())], blank=True, verbose_name=_("process steps")
+    )
+    offices_heading = models.CharField(_("offices heading"), max_length=80, blank=True)
+    offices_text = models.TextField(_("offices text"), max_length=400, blank=True)
+    request_heading = models.CharField(_("request heading"), max_length=80, blank=True)
+    request_text = models.TextField(_("request text"), max_length=400, blank=True)
+    button_label = models.CharField(_("button label"), max_length=40, blank=True)
+
+    parent_page_types = ["pages.HomePage"]
+    subpage_types = []
+    max_count_per_parent = 1
+
+    override_translatable_fields = _translatable(
+        "intro",
+        "share_heading",
+        "share_text",
+        "sections_heading",
+        "process_heading",
+        "process",
+        "offices_heading",
+        "offices_text",
+        "request_heading",
+        "request_text",
+        "button_label",
+    )
+    content_panels = [
+        *Page.content_panels,
+        FieldPanel("intro"),
+        MultiFieldPanel(
+            [FieldPanel("share_heading"), FieldPanel("share_text")], heading=_("Share")
+        ),
+        FieldPanel("sections_heading"),
+        MultiFieldPanel(
+            [FieldPanel("process_heading"), FieldPanel("process")], heading=_("Process")
+        ),
+        MultiFieldPanel(
+            [FieldPanel("offices_heading"), FieldPanel("offices_text")], heading=_("Offices")
+        ),
+        MultiFieldPanel(
+            [FieldPanel("request_heading"), FieldPanel("request_text"), FieldPanel("button_label")],
+            heading=_("Request"),
+        ),
+    ]
+    search_fields = [*Page.search_fields, index.SearchField("intro")]
+
+    class Meta:
+        verbose_name = _("client area page")
+
+    def get_context(self, request, *args, **kwargs):
+        from apps.industries.models import IndustryIndexPage
+        from apps.offices.models import ContactPage, OfficeIndexPage, OfficePage
+        from apps.programs.models import ProgramIndexPage
+        from apps.services.models import ServiceIndexPage
+        from apps.verify.models import VerifyPage
+
+        context = super().get_context(request, *args, **kwargs)
+
+        def first(model):
+            return model.objects.live().public().filter(locale=self.locale).first()
+
+        context["sections"] = [
+            page
+            for page in (
+                first(ServiceIndexPage),
+                first(IndustryIndexPage),
+                first(ProgramIndexPage),
+                first(VerifyPage),
+                first(OfficeIndexPage),
+                first(ContactPage),
+            )
+            if page is not None
+        ]
+        context["verify_page"] = first(VerifyPage)
+        context["contact_page"] = first(ContactPage)
+        offices = list(
+            OfficePage.objects.live()
+            .public()
+            .filter(locale=self.locale)
+            .order_by("-is_head_office", "country", "title")
+        )
+        groups: dict[str, list] = {}
+        for office in offices:
+            groups.setdefault(office.country, []).append(office)
+        context["offices_by_country"] = list(groups.items())
+        return context
