@@ -123,8 +123,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .util select { min-height: 28px; background: var(--tic-black); color: var(--tic-white); border: 1px solid var(--tic-body-grey); font-family: var(--font-body); font-size: 13px; padding: 2px 8px; }
 .hdr { background: var(--tic-white); border-bottom: 3px solid var(--tic-red); }
 .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
-.hdr__home { display: inline-flex; text-decoration: none; }
-.hdr__logo { height: 56px; width: auto; display: block; }
+.hdr__home { display: inline-flex; flex: none; text-decoration: none; } /* T52 (D96): never shrinks, so the logo keeps its 480:325 ratio */
+.hdr__logo { height: 64px; width: auto; max-width: none; display: block; }
 .hdr__nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); }
 .hdr__nav a:not(.btn) { font-family: var(--font-display); font-weight: 600; font-size: 13.5px; letter-spacing: .07em; text-transform: uppercase; text-decoration: none; color: var(--tic-ink); padding: 10px 0; white-space: nowrap; }
 .hdr__nav a:not(.btn):hover, .hdr__nav a:not(.btn)[aria-current="page"] { color: var(--tic-red); }
@@ -134,7 +134,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .menu__util { display: none; }
 @media (max-width: 1279px) {
   .hdr__in { min-height: 60px; }
-  .hdr__logo { height: 44px; }
+  .hdr__logo { height: 48px; }
   .hdr__nav { display: none; }
   .hdr__menu { display: block; }
   .hdr__menu > summary { list-style: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
