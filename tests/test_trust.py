@@ -20,6 +20,7 @@ BODIES = [
     "COSQC",
     "TIC Council",
     "GAFTA",
+    "NABL",  # T51 (D95)
     "SAAC",
     "ISO 9001",
     "ISO 14001",

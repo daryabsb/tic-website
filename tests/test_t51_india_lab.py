@@ -1,11 +1,18 @@
 """T51 (D95): the India laboratory's NABL accreditation and the agri contacts that
 Mikin Shah sent on Dec 7, 2026 (number verified on nabl-india.org on Dec 8)."""
 
+import pytest
+
 from apps.offices.models import OfficePage
 from apps.people.models import Person
 from apps.trust.models import Accreditation
 
 ACCR_URL = "/en/about/accreditations/"
+
+
+@pytest.fixture
+def seeded(seeded_home):
+    return seeded_home
 
 
 def test_the_nabl_row_has_its_number_pdf_and_register(client, seeded):
