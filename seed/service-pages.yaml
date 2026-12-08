@@ -120,6 +120,9 @@ service_pages:
           answer: "<p>Yes. Appropriate testing and inspection reports can help businesses demonstrate conformity with specified product requirements and support buyer and regulatory assessment. Acceptance of reports depends on the relevant authority and market requirements.</p>"
     - type: "contact"
       value:
+        # T51 (D95): the agri laboratory contact from Mikin Shah (Dec 7, 2026). Not named
+        # on the page until the person agrees (D26); the role and the channels show.
+        person: {title: "Agricultural laboratory testing, India", phone: "+91 95996 43756", email: "ambadas.dhoke@ticqc.in"}
         action_label: "Request a quote"
         heading: "Tell us what you need"
         schema: "quote"

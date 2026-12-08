@@ -60,7 +60,10 @@ offices:
   - slug: gandhidham
     city: "Gandhidham"
     country: "India"
-    legal_entity: "[legal entity]"
+    # T51 (D95): the NABL certificate names this entity at the Gandhidham laboratory.
+    # Its address (Plot 437-438, Rambag Road, Ward 3-A) differs from the line below;
+    # the office confirms which one to show (P-17).
+    legal_entity: "TIC Quality Control Private Limited"
     address: "2nd Floor, Saraswati Avenue 1, Vandana Garbi Chowk, Gandhidham, Gujarat"
     phone: "[phone]"
     email: "info@ticqc.com"

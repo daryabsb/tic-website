@@ -525,6 +525,9 @@ class Command(BaseCommand):
                 found = home.get_descendants().filter(slug__in=value.get("pages") or [])
                 by_slug = {p.slug: p.pk for p in found}
                 value["pages"] = [by_slug[s] for s in value.get("pages") or [] if s in by_slug]
+            if part["type"] == "contact" and isinstance(value.get("person"), dict):
+                # The named contact (T51): a Person found or made by title.
+                value["person"] = self.person(page.locale, value["person"]).pk
             parts.append({"type": part["type"], "value": value})
         self.fill_and_publish(page, data, self.SERVICE_PAGE_FIELDS, streams=[("parts", parts)])
 
@@ -556,6 +559,8 @@ class Command(BaseCommand):
         "services_heading",
         "why_heading",
         "why_text",
+        "fact_contact",
+        "fact_contact_note",
     )
 
     def seed_industries(self, locale: Locale, data: dict) -> None:
@@ -984,7 +989,8 @@ class Command(BaseCommand):
 
     def person(self, locale: Locale, row: dict) -> Person:
         """The person with this title (and office) in this language, created as "[Name]"
-        when missing. A row an editor named is never changed."""
+        when missing. A row an editor named is never changed; a blank phone or email is
+        filled from the row (T51)."""
         office = OfficePage.objects.filter(locale=locale, slug=row.get("office") or "-").first()
         person = Person.objects.filter(locale=locale, title=row["title"], office=office).first()
         if person is None:
@@ -994,7 +1000,16 @@ class Command(BaseCommand):
                 title=row["title"],
                 office=office,
                 bio=row.get("bio", ""),
+                phone=row.get("phone", ""),
+                email=row.get("email", ""),
             )
+            self.changes += 1
+            return person
+        blanks = [n for n in ("phone", "email") if row.get(n) and not getattr(person, n)]
+        for name in blanks:
+            setattr(person, name, row[name])
+        if blanks:
+            person.save()
             self.changes += 1
         return person
 
