@@ -81,6 +81,7 @@ Destination: ticqc.com live on the new stack, five gates passed. Open, unblocked
 | 52 | ✅ (Dec 8, D96) **Header logo: true ratio and a little bigger** (Darya, Dec 8) — the logo link never shrinks; 64 px wide screens, 48 px under 1280 px. Done when: 480:325 on staging at both widths. | — |
 | 53 | ✅ (Dec 8, D97; PR #139) **Client area page** (Darya, Dec 8) — a hub at /client-area/: QR code and share first on phones, sections, how every service works, offices by country, "Ask us to contact you" routed by country (D97). Done when: live on staging, the QR scans to the page, a test request from India reaches the Noida rule. | — |
 | 54 | ✅ (Dec 8, D98) **Jordan office data** (Moath Al Masarweh, Dec 8) — legal entity, phone, Moath named with his email; ANAB file unchanged. Done when: the Amman page on staging shows them. | — |
+| 55 | ✅ (Dec 8, D99) **Saudi office data** (Hanan Rehman, Dec 8) — legal entity and phone; nobody named until Bayar Khalifa agrees. Done when: the Riyadh page on staging shows them. | — |
 
 ## Launch
 
