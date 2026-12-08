@@ -41,7 +41,7 @@
   {% if people %}<div><h2 class="h2">{% translate "People you can name" %}</h2><div class="rule"></div></div>
   <div class="row office__people-list">{% for person in people %}<div class="person">
     {% if person.public_photo %}<div class="photo">{% image person.public_photo fill-128x128 as img %}<img src="{{ img.url }}" alt="" width="64" height="64" loading="lazy"></div>{% endif %}
-    <div class="person__tx"><b>{{ person.public_name }}</b><span>{{ person.title }}</span></div>
+    <div class="person__tx"><b>{{ person.public_name }}</b><span>{{ person.title }}</span>{% if person.email %}<a href="mailto:{{ person.email }}">{{ person.email }}</a>{% endif %}</div>
   </div>{% endfor %}</div>{% endif %}
   <p class="meta">{% blocktranslate with city=page.city %}Everything on this page is owned by the {{ city }} office manager.{% endblocktranslate %} {% translate "Last reviewed" %}: {% if page.reviewed %}{{ page.reviewed|date:"j M Y" }}{% else %}[{% translate "date" %}]{% endif %}</p>
 </div>

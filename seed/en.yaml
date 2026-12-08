@@ -573,6 +573,9 @@ about:
     manager_cairo: {title: "Office manager", office: "cairo"}
     manager_noida: {title: "Office manager", office: "noida"}
     manager_guangzhou: {title: "Office manager", office: "guangzhou"}
+    # T54 (D98): named with his agreement (his email of Dec 8, 2026). The office keeps
+    # info@ticqc.com (D49, Darya 2A); his own address shows on his card.
+    bd_amman: {title: "Business Development Manager", office: "amman", name: "Moath Al Masarweh", agreed: true, email: "moath.yassin@ticqc.com"}
   leadership:
     slug: "leadership"
     title: "Leadership"

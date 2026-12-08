@@ -991,14 +991,16 @@ class Command(BaseCommand):
 
     def person(self, locale: Locale, row: dict) -> Person:
         """The person with this title (and office) in this language, created as "[Name]"
-        when missing. A row an editor named is never changed; a blank phone or email is
-        filled from the row (T51)."""
+        when missing, or with the row's ``name`` and ``agreed`` (T54: a person who agreed in
+        writing). A row an editor named is never changed; a blank phone or email is filled
+        from the row (T51), and a "[Name]" from the row's name (T54)."""
         office = OfficePage.objects.filter(locale=locale, slug=row.get("office") or "-").first()
         person = Person.objects.filter(locale=locale, title=row["title"], office=office).first()
         if person is None:
             person = Person.objects.create(
                 locale=locale,
-                name="[Name]",
+                name=row.get("name") or "[Name]",
+                agreed_to_be_named=bool(row.get("name") and row.get("agreed")),
                 title=row["title"],
                 office=office,
                 bio=row.get("bio", ""),
@@ -1010,6 +1012,10 @@ class Command(BaseCommand):
         blanks = [n for n in ("phone", "email") if row.get(n) and not getattr(person, n)]
         for name in blanks:
             setattr(person, name, row[name])
+        if row.get("name") and person.name == "[Name]":
+            person.name = row["name"]
+            person.agreed_to_be_named = bool(row.get("agreed"))
+            blanks.append("name")
         if blanks:
             person.save()
             self.changes += 1
