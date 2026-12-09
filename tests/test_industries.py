@@ -68,7 +68,7 @@ def test_a_card_to_a_live_service_uses_the_service_page(seeded_home, client):
 def test_a_figure_without_an_owner_is_not_shown(seeded_home, client):
     html = client.get(FOOD_URL).content.decode()
 
-    assert "GAFTA</b><span>Superintendent member, India" in html  # T56 (D100)
+    assert "GAFTA</b><span>Approved superintendent, India" in html
     assert "17020</b>" in html
     assert "Food shipments inspected in 2025" not in html
 

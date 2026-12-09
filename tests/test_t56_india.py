@@ -37,12 +37,10 @@ def test_no_partner_laboratory_is_promised_by_name(client, seeded):
     assert "named partner laboratory" not in html
 
 
-def test_gafta_is_a_superintendent_membership_not_an_approval(client, seeded):
+def test_gafta_is_an_approved_superintendent_with_its_number(client, seeded):
     row = Accreditation.objects.get(body="GAFTA")
-    assert row.status == "member" and row.number == "1298985"
-    assert row.register_url == "" and not row.show_mark
+    assert row.status == "approved" and row.number == "1298985"
+    assert row.register_url.endswith("approved-company-profile?id=C1298985")
+    assert not row.show_mark
     html = client.get("/en/about/accreditations/").content.decode()
-    assert "1298985" in html and "Superintendent member" in html
-    agri = client.get(AGRI_URL).content.decode()
-    assert "GAFTA</b><span>Superintendent member, India" in agri
-    assert "approved superintendent" not in agri.lower()
+    assert "1298985" in html and "id=C1298985" in html
