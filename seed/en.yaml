@@ -22,7 +22,7 @@ home:
         link_page: "services"
         cards:
           - {caption: "Inspection", title: "Inspection", page: "services/inspection", text: "Pre-shipment, loading and discharge, container loading, marine and cargo surveys, vehicles, GAFTA."}
-          - {caption: "Testing", title: "Testing", page: "services/testing", text: "Food and agricultural, consumer products, oil and gas, minerals and metals — through named partner laboratories."}
+          - {caption: "Testing", title: "Testing", page: "services/testing", text: "Food and agricultural, consumer products, oil and gas, minerals and metals — through partner laboratories."}
           - {caption: "Certification", title: "Certification", page: "services/certification", text: "Product conformity, halal and scheme certification for the markets you sell into."}
           - {caption: "Programs", title: "Certificate of Conformity (CoC) Programs", page: "services/programs", text: "Certificates of Conformity and Inspection for Iraq, the Kurdistan Region, Egypt, Botswana and Libya."}
           - {caption: "Training", title: "Training", page: "services/training", text: "Courses for exporters, inspectors and quality teams, by our offices and online."}
@@ -108,7 +108,7 @@ services:
         - {slug: "vendor-and-third-party-inspection", title: "Vendor and third-party inspection", card_caption: "Plant", summary: "Inspection at your supplier’s works on your behalf, including custody transfer and tank calibration."}
         - {slug: "marine-and-cargo-surveys", title: "Marine and cargo surveys", card_caption: "On board", summary: "Draft, ullage, bunker, on/off hire, hose test, sealing and cleanliness surveys."}
         - {slug: "vehicle-inspection", title: "Vehicle inspection", card_caption: "Vehicles", summary: "Pre-purchase, damage survey and pre-export inspection, including the Kurdistan Region vehicle CoC."}
-        - {slug: "gafta-superintendence", title: "GAFTA superintendence", card_caption: "Grain", summary: "Superintendence of grain and feed contracts as a GAFTA-approved superintendent (India)."}
+        - {slug: "gafta-superintendence", title: "GAFTA superintendence", card_caption: "Grain", summary: "Superintendence of grain and feed contracts, as a GAFTA superintendent member (India)."}
         - {slug: "non-destructive-testing", title: "Non-destructive testing and technical inspection", card_caption: "Seacorr", summary: "Through our group company Seacorr; TIC tells you in advance and remains responsible for the result."}
     - slug: "testing"
       title: "Testing"
@@ -249,22 +249,22 @@ industries:
       title: "Agriculture & Food"
       card_caption: "Agriculture & Food"
       summary: "Grain, rice, sugar, oilseeds, fresh and processed food, halal, GAFTA superintendence."
-      intro: "Grain, rice, sugar, oilseeds, fresh and processed food. We inspect at origin and at discharge, supervise loading, test in our own laboratory in Gandhidham and through named partner laboratories, certify halal and superintend GAFTA contracts — and issue the Certificates of Conformity your importing market requires."
+      intro: "Grain, rice, sugar, oilseeds, fresh and processed food. We inspect at origin and at discharge, supervise loading, test in our own laboratory in Gandhidham and through partner laboratories, certify halal and superintend GAFTA contracts — and issue the Certificates of Conformity your importing market requires."
       header_caption: "Kandla · Rice loading"
       fact_contact: "+91 92117 11992"  # T51 (D95): the agri inspection contact, Mikin Shah
-      fact_contact_note: "Agri inspection, India · sudhir.vora@ticqc.in"
+      fact_contact_note: "Sudhir Vora, agri inspection, India · sudhir.vora@ticqc.in"  # T56 (D100): named
       services_heading: "Services for food and agricultural trade"
       services:
         - {page: "pre-shipment-inspection", title: "Pre-shipment inspection", text: "Quality, quantity, packing and marking before loading."}
         - {page: "loading-and-discharge-supervision", text: "Our inspector present at the silo, the quay and the hold."}
-        - {page: "gafta-superintendence", text: "Grain and feed contracts, as a GAFTA-approved superintendent (India)."}
-        - {page: "food-and-agricultural-testing", text: "Physical and chemical, in our NABL-accredited laboratory in Gandhidham (ISO/IEC 17025); microbiological, through [named partner laboratory, accreditation no.]."}
+        - {page: "gafta-superintendence", text: "Grain and feed contracts, as a GAFTA superintendent member (India)."}
+        - {page: "food-and-agricultural-testing", text: "Physical and chemical, in our NABL-accredited laboratory in Gandhidham (ISO/IEC 17025); microbiological, through third-party laboratories."}  # T56 (D100): several, none named
         - {page: "halal-certification", text: "[Scheme and accreditation to be confirmed by the Quality/Accreditation Manager.]"}
         - {page: "programs", title: "Certificates of Conformity", text: "Iraq, Egypt, Botswana and Libya requirements for food shipments."}
       why_heading: "Why food traders use TIC"
       why_text: "Independent, accredited and present at the ports the trade actually uses — with offices at origin in India, Pakistan, Thailand and Brazil and at destination in Iraq, Egypt, Jordan and Saudi Arabia."
       figures:
-        - {value: "GAFTA", label: "Approved superintendent, India", owner: "GAFTA approved register (TIC Quality Control Private Limited)"}
+        - {value: "GAFTA", label: "Superintendent member, India", owner: "GAFTA membership no. 1298985 (TIC Quality Control Private Limited)"}
         - {value: "17020", label: "ISO/IEC accredited inspection", owner: "ANAB register, AI-3314"}
         - {value: "[n]", label: "Food shipments inspected in 2025 (owner to confirm)", owner: ""}
       where_points:
@@ -655,13 +655,16 @@ trust:
       mark_line: "Full member"
       symbol: {file: "tic-council.png", title: "TIC Council logo"}
       about: "TIC Council is the international association of independent testing, inspection and certification companies. Its members agree to work to its Compliance Code on integrity and impartiality. TIC Quality Control UAE is a full member, listed in the members directory."
+    # T56 (D100): GAFTA's welcome letter of 24 March 2025 (Mikin Shah, Dec 9, 2026) admits
+    # TIC Quality Control Private Limited into Superintendent membership, no. 1298985. It is
+    # not on the public Approved Register yet (Darya checked Dec 9), so: member, not approved.
     - body: "GAFTA"
-      standard_or_scheme: "Approved superintendent"
+      standard_or_scheme: "Superintendent member"
       entity_and_sites: "TIC Quality Control Private Limited, India"
-      number: "[number]"
-      status: "approved"
-      register_url: "https://www.gafta.com/membership/approved-registers/?category=SUPR"
-      about: "GAFTA is the international trade association for grain, feed and other agricultural goods. Its approved superintendents may sample, weigh and supervise goods traded on GAFTA contracts. The approval belongs to TIC Quality Control Private Limited, India."
+      number: "1298985"
+      status: "member"
+      register_note: "Members directory, for GAFTA members only"
+      about: "GAFTA is the international trade association for grain, feed and other agricultural goods. TIC Quality Control Private Limited, India, is a GAFTA superintendent member (membership no. 1298985). GAFTA lists a member on its public Approved Register of Superintendents after a GAFTA audit or an accepted ISO/IEC 17020 accreditation."
     # T51 (D95): the certificate and its scope from Mikin Shah (Dec 7, 2026), "Verified"
     # on nabl-india.org by Darya on Dec 8 (CAB ID T-12844). No mark: the NABL symbol
     # rules are not read yet. The register check is a form, so the link is the site.
