@@ -82,6 +82,7 @@ Destination: ticqc.com live on the new stack, five gates passed. Open, unblocked
 | 53 | ✅ (Dec 8, D97; PR #139) **Client area page** (Darya, Dec 8) — a hub at /client-area/: QR code and share first on phones, sections, how every service works, offices by country, "Ask us to contact you" routed by country (D97). Done when: live on staging, the QR scans to the page, a test request from India reaches the Noida rule. | — |
 | 54 | ✅ (Dec 8, D98) **Jordan office data** (Moath Al Masarweh, Dec 8) — legal entity, phone, Moath named with his email; ANAB file unchanged. Done when: the Amman page on staging shows them. | — |
 | 55 | ✅ (Dec 8, D99) **Saudi office data** (Hanan Rehman, Dec 8) — legal entity and phone; nobody named until Bayar Khalifa agrees. Done when: the Riyadh page on staging shows them. | — |
+| 56 | ✅ (Dec 9, D100) **India open points** (Mikin Shah, Dec 9) — Gandhidham phone, the two agri contacts named, microbiology through third-party laboratories, GAFTA approved superintendent no. 1298985 with its GAFTA profile link; Noida and CSUAS unchanged. Done when: staging shows them. | — |
 
 ## Launch
 

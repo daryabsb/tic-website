@@ -34,11 +34,10 @@ def test_nabl_has_no_mark_in_the_footer(client, seeded):
     assert "NABL" not in html[html.index("<footer") :]
 
 
-def test_the_agri_testing_page_names_the_lab_contact_by_role(client, seeded):
+def test_the_agri_testing_page_shows_the_lab_contact(client, seeded):
     person = Person.objects.get(title="Agricultural laboratory testing, India")
     assert person.phone == "+91 95996 43756"
     assert person.email == "ambadas.dhoke@ticqc.in"
-    assert not person.agreed_to_be_named  # D26: the role shows, not the name
     html = client.get("/en/services/testing/food-and-agricultural-testing/").content.decode()
     assert "Agricultural laboratory testing, India" in html
     assert 'href="tel:+919599643756"' in html and "mailto:ambadas.dhoke@ticqc.in" in html
@@ -47,7 +46,7 @@ def test_the_agri_testing_page_names_the_lab_contact_by_role(client, seeded):
 def test_the_agri_industry_page_shows_our_lab_and_the_inspection_contact(client, seeded):
     html = client.get("/en/industries/agriculture-and-food/").content.decode()
     assert "NABL-accredited laboratory in Gandhidham" in html
-    assert "[named partner laboratory, accreditation no.]" in html  # microbiology stays
+    assert "microbiological, through third-party laboratories" in html  # T56 (D100)
     assert "+91 92117 11992" in html and "sudhir.vora@ticqc.in" in html
 
 
