@@ -23,6 +23,8 @@ FIELDS = (
     "email",
     "timezone",
     "languages",
+    "intro",
+    "registered_address",
 )
 
 

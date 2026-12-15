@@ -22,6 +22,7 @@ program_pages:
   regulator_name: "General Organization for Export and Import Control"
   regulator_abbreviation: "GOEIC"
   appointment_status: "registered"
+  appointment_date: "2025-06-30"  # T57 (D101): GOEIC register entry, Fatma Elhadidy
   appointment_reference: "record 73"
   request_label: "Request a certificate"
   parts:

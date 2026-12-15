@@ -113,6 +113,14 @@ class OfficePage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: DJ008 
     is_head_office = models.BooleanField(_("head office"), default=False)
     legal_entity = models.CharField(_("legal entity"), max_length=160, blank=True)
     address = models.TextField(_("address"), max_length=300)
+    registered_address = models.BooleanField(
+        _("registered address only"),
+        default=False,
+        help_text=_(
+            "The address is the registered (legal) address and there is no office to "
+            'visit there: the page says "Registered address" and shows no "Find us" plate.'
+        ),
+    )
     latitude = models.DecimalField(
         _("latitude"), max_digits=9, decimal_places=6, null=True, blank=True
     )
@@ -164,6 +172,7 @@ class OfficePage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: DJ008 
             "header_image",
             "is_head_office",
             "legal_entity",
+            "registered_address",
             "latitude",
             "longitude",
             "map_image",
@@ -188,6 +197,7 @@ class OfficePage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: DJ008 
                 FieldPanel("is_head_office"),
                 FieldPanel("legal_entity"),
                 FieldPanel("address"),
+                FieldPanel("registered_address"),
                 FieldRowPanel([FieldPanel("latitude"), FieldPanel("longitude")]),
                 FieldPanel("map_image"),
             ],

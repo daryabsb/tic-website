@@ -570,7 +570,7 @@ about:
     inspection_director: {title: "Director, Inspection Services", bio: "[Two sentences.]"}
     quality_manager: {title: "Quality / Accreditation Manager", bio: "[Two sentences. Owns the accreditations page and the impartiality committee.]"}
     manager_baghdad: {title: "Office manager", office: "baghdad"}
-    manager_cairo: {title: "Office manager", office: "cairo"}
+    # T57 (D101): no Cairo office manager exists (Saja Ahmed, Dec 2026).
     manager_noida: {title: "Office manager", office: "noida"}
     manager_guangzhou: {title: "Office manager", office: "guangzhou"}
     # T54 (D98): named with his agreement (his email of Dec 8, 2026). The office keeps
@@ -584,7 +584,7 @@ about:
     ceo_quote: "[Two or three sentences from the CEO on why TIC exists and what it promises — in the CEO’s own words.]"
     groups:
       - {heading: "Directors and service heads", style: "large", people: ["programs_director", "inspection_director", "quality_manager"]}
-      - {heading: "Office managers", style: "office", people: ["manager_baghdad", "manager_cairo", "manager_noida", "manager_guangzhou"]}
+      - {heading: "Office managers", style: "office", people: ["manager_baghdad", "manager_noida", "manager_guangzhou"]}
     note: "Only colleagues who agree to be named appear here; others are represented by their office page."
   group:
     slug: "group"
@@ -633,7 +633,9 @@ trust:
       entity_and_sites: "TIC Quality Control"
       number: "Record 73"
       status: "registered"
-      register_url: "https://www.goeic.gov.eg/ar/company-guide/registered-inspection-and-audit-companies/73"
+      # T57 (D101): the English frame of the same register entry (Fatma Elhadidy, Dec 2026);
+      # entered 30 June 2025, last annual renewal October 2026; GOEIC issues no letter.
+      register_url: "https://www.goeic.gov.eg/en/company-guide/registered-inspection-and-audit-companies/73"
       show_mark: true
       mark_line: "Register record 73"
       about: "GOEIC is the Egyptian government body that controls the quality of goods imported into and exported from Egypt. It keeps the register of inspection companies whose pre-shipment inspections it accepts. TIC is on that register as record 73."
@@ -885,7 +887,7 @@ resources:
     note: "Request forms are completed online on the program and service pages, not downloaded. Superseded versions are removed; the version number and date on each file are the only ones in circulation."
     rows:
       - {title: "ANAB accreditation certificate and scope", kind: "certificate", link: "https://search.anab.org/public/organization_files/TIC-Quality-Control-LLC-Cert-and-Scope-File-10-16-2026_1792169068.pdf", topic_name: "Inspection", version: "AI-3314", date: "2026-10-16", owner: "Quality Manager", languages: "en"}
-      - {title: "GOEIC register entry", kind: "register", link: "https://www.goeic.gov.eg/ar/company-guide/registered-inspection-and-audit-companies/73", topic_name: "Egypt CoI", version: "Record 73", owner: "Cairo", languages: "ar"}
+      - {title: "GOEIC register entry", kind: "register", link: "https://www.goeic.gov.eg/en/company-guide/registered-inspection-and-audit-companies/73", topic_name: "Egypt CoI", version: "Record 73", date: "2025-06-30", owner: "Cairo", languages: "ar"}
       - {title: "Impartiality policy", kind: "policy", document: "TIC-IMS-IMP-A-25-10 Impartiality Policy", version: "TIC-IMS-IMP-A-25-10", owner: "Quality Manager", languages: "en"}
       - {title: "Impartiality, confidentiality and conflict of interest policy (India)", kind: "policy", document: "TIC-PY-02 Impartiality, Confidentiality and Conflict of Interest Policy", version: "TIC-PY-02", owner: "Quality Manager", languages: "en"}
       - {title: "Control of the use of the certification mark", kind: "policy", document: "TIC-UCM-01 Control the Use of Certification Mark", version: "TIC-UCM-01", owner: "Quality Manager", languages: "en"}

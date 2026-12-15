@@ -405,7 +405,13 @@ class ProgramPage(ScriptNormalisationMixin, ReviewByMixin, _HeaderFields, Page):
                 _("regulator"),
                 self.regulator_name if abbreviation else "",
             ),
-            fact_cell(_("Appointed"), date, _("date"), self.fact_appointed_note),
+            fact_cell(
+                # A register entry is not an appointment (T57, D101: GOEIC record 73).
+                _("Registered") if self.appointment_status == "registered" else _("Appointed"),
+                date,
+                _("date"),
+                self.fact_appointed_note,
+            ),
             fact_cell(_("Status"), status, _("status"), self.fact_status_note),
             fact_cell(
                 _("Office"),

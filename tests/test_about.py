@@ -36,7 +36,7 @@ def test_about_links_only_to_pages_that_exist(client, about):
 
 def test_leadership_shows_placeholders_until_people_agree(client, about):
     html = client.get("/en/about/leadership/").content.decode()
-    assert html.count("[Name]") == 8  # the CEO, three directors, four office managers
+    assert html.count("[Name]") == 7  # the CEO, three directors, three office managers (D101)
     assert "Director, Inspection Services" in html
     assert "Office manager · Guangzhou" in html
 
@@ -48,7 +48,7 @@ def test_leadership_shows_placeholders_until_people_agree(client, about):
     person.agreed_to_be_named = True
     person.save()
     html = client.get("/en/about/leadership/").content.decode()
-    assert "Jane Example" in html and html.count("[Name]") == 7
+    assert "Jane Example" in html and html.count("[Name]") == 6
 
 
 def test_group_shows_three_companies_and_the_supplied_logo(client, about):

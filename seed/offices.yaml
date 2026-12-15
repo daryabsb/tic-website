@@ -100,8 +100,16 @@ offices:
   - slug: cairo
     city: "Cairo"
     country: "Egypt"
-    legal_entity: "[legal entity]"
+    # T57 (D101): Saja Ahmed and Fatma Elhadidy, Dec 2026 (Word file part 10). The legal
+    # name on the Egyptian Tax ID is تيك كواليتي كنترول لخدمات الفحص; the page shows
+    # Saja's English. The address is the Commercial Register address; TIC has no office
+    # to visit there, so the page calls it the registered address (Darya). The phone is
+    # confirmed for calls and WhatsApp. No Cairo office manager exists.
+    legal_entity: "TIC Quality Control For Testing Services"
+    registered_address: true
     address: "Apt. 11, First Floor, 33 Ahmed Heshmat St., Zamalek, Cairo"
+    languages: "English, Arabic"
+    intro: "The Cairo office issues Certificates of Conformity (CoCs) for international conformity assessment programs, including Iraq and Libya. Our technical team reviews the product specifications, the test reports and all other technical requirements before a certificate is issued. The office also inspects imported goods and is registered with GOEIC in Egypt. The Cairo office opened on 16 July 2022."
     phone: "+20 10 4431 4141"
     email: "info@ticqc.com"
     timezone: "Africa/Cairo"

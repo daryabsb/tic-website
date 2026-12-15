@@ -2128,6 +2128,9 @@ msgstr "البريد الإلكتروني"
 msgid "Address"
 msgstr "العنوان"
 
+msgid "Registered address"
+msgstr "العنوان المسجّل"
+
 msgid "Open in maps"
 msgstr "افتح في الخرائط"
 

@@ -247,10 +247,11 @@
   {
    "page": "offices/cairo",
    "field": "header_image",
-   "file": "unsplash/xVFTaYxrYkc.jpg",
-   "alt": "The rooftops of Cairo, with the pyramids far away",
-   "source": "unsplash",
-   "credit": "Martijn Vonk, https://unsplash.com/photos/xVFTaYxrYkc"
+   "file": "tic/cairo-skyline-sunset.jpg",
+   "alt": "Cairo at sunset, with the Cairo Tower, the towers by the Nile and the pyramids far away",
+   "source": "tic",
+   "credit": "Sent by Saja Ahmed, Cairo office (T57, D101)",
+   "replaces": "xVFTaYxrYkc"
   },
   {
    "page": "offices/sao-paulo",

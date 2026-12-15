@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load i18n wagtailcore_tags wagtailimages_tags %}
-{% comment %}One office (design B-Office-Baghdad.dc.html; master plan 03). Reach the office (channel tiles), the facts rows, the address plate in place of a map (no map script: it loads in mainland China; R3 rule 4.3, T40, D79), the team photo only when there is one, what is sold and delivered from here, the people who agreed to be named. A bracketed placeholder is shown as text, never as a link. An office in China shows WeChat, never wa.me (D11). The CTA band carries this office's numbers.{% endcomment %}
+{% comment %}One office (design B-Office-Baghdad.dc.html; master plan 03). Reach the office (channel tiles), the facts rows, the address plate in place of a map (none when the address is only the registered one, T57, D101; no map script: it loads in mainland China; R3 rule 4.3, T40, D79), the team photo only when there is one, what is sold and delivered from here, the people who agreed to be named. A bracketed placeholder is shown as text, never as a link. An office in China shows WeChat, never wa.me (D11). The CTA band carries this office's numbers.{% endcomment %}
 {% block body_class %}page-office{% endblock %}
 {% block content %}
 {% include "includes/office_head.html" with office=page image=page.header_image image_alt=page.header_image_alt caption=page.header_caption intro=page.intro %}
@@ -18,7 +18,7 @@
       {% if office.email_address %}</a>{% else %}</div>{% endif %}
     </div>
     <dl class="kv">
-      <div class="kv__row"><dt>{% translate "Address" %}</dt><dd>{{ page.address }}, {{ page.country }}{% if page.map_url %} — <a href="{{ page.map_url }}" rel="noopener" target="_blank">{% translate "open in maps" %}</a>{% endif %}</dd></div>
+      <div class="kv__row"><dt>{% if page.registered_address %}{% translate "Registered address" %}{% else %}{% translate "Address" %}{% endif %}</dt><dd>{{ page.address }}, {{ page.country }}{% if page.map_url %} — <a href="{{ page.map_url }}" rel="noopener" target="_blank">{% translate "open in maps" %}</a>{% endif %}</dd></div>
       <div class="kv__row"><dt>{% translate "Time zone" %}</dt><dd>{{ page.timezone }}{% if page.utc_offset %} ({{ page.utc_offset }}){% endif %}</dd></div>
       {% if page.legal_entity %}<div class="kv__row"><dt>{% translate "Legal entity" %}</dt><dd>{{ page.legal_entity }}</dd></div>{% endif %}
       {% if page.languages %}<div class="kv__row"><dt>{% translate "Languages" %}</dt><dd>{{ page.languages }}</dd></div>{% endif %}
@@ -26,7 +26,7 @@
     </dl>
   </div>
   <div class="office__side">
-    <div class="addr"><span class="tiles" aria-hidden="true"></span><span class="lbl">{% translate "Find us" %}</span><span class="addr__city">{{ page.city }}</span><p>{{ page.address|linebreaksbr }}<br>{{ page.country }}</p>{% if page.map_url %}<a class="tri tri--w" href="{{ page.map_url }}" rel="noopener" target="_blank">{% translate "Open in maps" %}</a>{% endif %}</div>
+    {% if not page.registered_address %}<div class="addr"><span class="tiles" aria-hidden="true"></span><span class="lbl">{% translate "Find us" %}</span><span class="addr__city">{{ page.city }}</span><p>{{ page.address|linebreaksbr }}<br>{{ page.country }}</p>{% if page.map_url %}<a class="tri tri--w" href="{{ page.map_url }}" rel="noopener" target="_blank">{% translate "Open in maps" %}</a>{% endif %}</div>{% endif %}
     {% if page.team_photo %}<div class="photo office__team">{% image page.team_photo width-800 as img %}<img src="{{ img.url }}" alt="{{ page.team_caption }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">{% if page.team_caption %}<div class="cap">{{ page.team_caption }}</div>{% endif %}</div>{% endif %}
   </div>
 </div>
