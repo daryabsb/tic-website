@@ -3,13 +3,16 @@
 ``CareersPage`` under About: the open roles (``opening`` rows: title, office, type,
 closing date), "what we look for", and the apply button. The application is the core
 request form with this page as the topic (RequestSchema "application", seeded; D53):
-the role is a question, filled in from the role's "Apply" link (``?q_role=``), and the
-CV is the form's upload, kept in the private storage. Routed by ``form=application`` to
-the HR rule. A role whose closing date has passed is not shown.
+the country and the role are questions; the role is a list of the open roles plus
+"General application" (``apps.careers.roles``, T59), chosen from the role's "Apply"
+link (``?q_role=<key>``); the CV is the form's upload, kept in the private storage.
+Routed by ``form=application`` and the country (D103). A role whose closing date has
+passed is not shown.
 """
 
 from django.db import models
 from django.utils import timezone
+from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from wagtail import blocks
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
@@ -28,10 +31,21 @@ JOB_TYPES = [
 ]
 
 
+def role_key(title: str, place: str = "") -> str:
+    """The option key of a role in the application's role question (T59, D103)."""
+    return slugify(f"{title} {place}")[:60] or "role"
+
+
 class OpeningBlock(blocks.StructBlock):
     title = blocks.CharBlock(label=_("role title"), max_length=120)
     office = blocks.PageChooserBlock(
         label=_("office"), page_type="offices.OfficePage", required=False
+    )
+    location = blocks.CharBlock(
+        label=_("location"),
+        max_length=80,
+        required=False,
+        help_text=_("Where the work is, when it is not an office (for example a city, or remote)."),
     )
     job_type = blocks.ChoiceBlock(label=_("type"), choices=JOB_TYPES, default="full_time")
     closing = blocks.DateBlock(
@@ -134,9 +148,10 @@ class CareersPage(DescribedPage, ScriptNormalisationMixin, Page):
         verbose_name = _("careers page")
 
     def open_roles(self, today=None) -> list[dict]:
-        """The roles whose closing date has not passed: ``title``, ``office`` (a live
-        office page or None), ``job_type`` (its label), ``closing``, ``summary`` and
-        ``answer`` (what the "Apply" link puts in the role question)."""
+        """The roles whose closing date has not passed: ``key`` (the option key of the
+        role question, T59), ``title``, ``office`` (a live office page or None),
+        ``location`` (free text, T59), ``job_type`` (its label), ``closing``, ``summary``
+        and ``answer`` (the role's label in the form's role list)."""
         today = today or timezone.localdate()
         labels = dict(JOB_TYPES)
         roles = []
@@ -146,11 +161,15 @@ class CareersPage(DescribedPage, ScriptNormalisationMixin, Page):
                 continue
             office = value["office"]
             office = office.specific if office is not None and office.live else None
-            answer = f"{value['title']}, {office.title}" if office else value["title"]
+            location = value.get("location") or ""
+            place = office.title if office else location
+            answer = f"{value['title']}, {place}" if place else value["title"]
             roles.append(
                 {
+                    "key": role_key(value["title"], place),
                     "title": value["title"],
                     "office": office,
+                    "location": location,
                     "job_type": labels.get(value["job_type"], ""),
                     "closing": value["closing"],
                     "summary": value["summary"],

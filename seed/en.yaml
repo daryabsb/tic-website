@@ -843,14 +843,26 @@ careers:
   header_caption: "Noida · Inspector training"
   openings_note: "Openings are posted here and on LinkedIn by HR; an opening with no closing date is removed after [n] days."
   no_openings_text: "No role is open at the moment. You can still send a general application: HR keeps it and contacts you when a role fits."
-  look_for_heading: "What we look for in an inspector"
+  # T59 (D103): HR (Roopa Chaurasia, Dec 10, 2026) asked for values that fit every
+  # role, not an inspector list; each role gives its own skills. Claude's draft from
+  # the current site's own words (careers and values text), for HR to approve.
+  look_for_heading: "What we look for"
   look_for: |-
-    University degree with an engineering background
-    Minimum of 5 years of experience
-    Bilingual speakers
-    Written and physical technical assessments, on and off site
-    Able to write a clear report and photograph evidence properly
-    Willing to be independent — and to say no when the evidence says no
+    Integrity and ethics in every task
+    Independence: you say no when the evidence says no
+    Accountability for your own work
+    A passion for quality and excellence
+    Good work with colleagues in all our regions
+    A wish to learn and improve all the time
+  # T59 (D103): the role Roopa Chaurasia sent on Dec 10, 2026 (JD_Sustainability Sales).
+  # The job description gives no closing date and no office: the location is free text.
+  openings:
+    - title: "Sales Manager, Sustainability Services (West)"
+      office: null
+      location: "Ahmedabad or Mumbai, India (remote)"
+      job_type: "full_time"
+      closing: null
+      summary: "Business development and sales for our sustainability services: sustainability frameworks (BRSR, GRI, TCFD), product carbon footprint, life cycle assessment (LCA) and GHG reporting. A bachelor's or master's degree in business, marketing, environmental management or a related field, and 4 to 7 years in sales or business development, preferably in sustainability."
   photo_caption: "Our inspectors at work"
   apply_text: "Choose a role above, or send a general application. Add your CV as a PDF or Word file."
   button_label: "Send an application"

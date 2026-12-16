@@ -400,6 +400,7 @@ class ClientAreaPage(DescribedPage, ScriptNormalisationMixin, Page):
         verbose_name = _("client area page")
 
     def get_context(self, request, *args, **kwargs):
+        from apps.careers.models import CareersPage
         from apps.industries.models import IndustryIndexPage
         from apps.offices.models import ContactPage, OfficeIndexPage, OfficePage
         from apps.programs.models import ProgramIndexPage
@@ -420,6 +421,7 @@ class ClientAreaPage(DescribedPage, ScriptNormalisationMixin, Page):
                 first(VerifyPage),
                 first(OfficeIndexPage),
                 first(ContactPage),
+                first(CareersPage),  # T59 (D103)
             )
             if page is not None
         ]

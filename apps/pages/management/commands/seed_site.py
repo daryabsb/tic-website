@@ -39,6 +39,7 @@ from zeneon_cms.requests.models import RequestSchema, RoutingCondition, RoutingR
 
 from apps.backoffice.roles import ensure_roles
 from apps.careers.models import CareersPage
+from apps.careers.roles import sync_role_question
 from apps.industries.models import IndustryIndexPage, IndustryPage
 from apps.news.models import NewsIndexPage, NewsPage
 from apps.offices.access import setup_office
@@ -1049,7 +1050,8 @@ class Command(BaseCommand):
     COURSE_FIELDS = ("summary", "level", "duration", "course_format", "prerequisites", "body")
 
     def seed_form_pages(self, locale: Locale, data: dict) -> None:
-        """Complaints and Careers under About. Careers has no open role: HR adds them."""
+        """Complaints and Careers under About. Careers gets the roles of the seed while
+        it has none; HR adds the others (T59, D103)."""
         about = AboutPage.objects.filter(locale=locale).first()
         if about is None:
             return
@@ -1067,7 +1069,9 @@ class Command(BaseCommand):
                 about, CareersPage, item["slug"], item["title"], live=True, show_in_menus=True
             )
             if touch:
-                self.fill_page(page, item, self.CAREERS_FIELDS)
+                # T59 (D103): the open roles HR sent; filled only while the page has none.
+                roles = [{"type": "opening", "value": row} for row in item.get("openings", [])]
+                self.fill_page(page, item, self.CAREERS_FIELDS, streams=[("openings", roles)])
         self.stdout.write(f"{locale.language_code}: complaints and careers checked")
 
     def seed_training(self, locale: Locale, data: dict) -> None:
@@ -1199,6 +1203,9 @@ class Command(BaseCommand):
         self.seed_schemas(data.get("schemas") or {}, data.get("programs") or {})
         self.seed_schema_translations(data.get("schemas") or {}, data.get("programs") or {})
         self.seed_routing(data.get("routing") or [])
+        for page in CareersPage.objects.all():  # T59 (D103): the role list of the form
+            if sync_role_question(page):
+                self.changes += 1
 
     def seed_schemas(self, schemas: dict, programs: dict) -> None:
         """A RequestSchema in the default language for every service group, service
@@ -1271,11 +1278,15 @@ class Command(BaseCommand):
     def seed_routing(self, rows: list) -> None:
         """One RoutingRule per row, matched by name and priority. A blank email is
         filled from the row (or its office's real address); ``--reset`` rewrites the
-        address and the conditions."""
+        address and the conditions. With the setting ``SEED_ROUTING_EMAIL`` (staging)
+        that address is written instead (D61, D103)."""
         offices = {row["slug"]: row for row in self.load("offices.yaml").get("offices", [])}
         for row in rows:
             email = row.get("email") or offices.get(row.get("office"), {}).get("email", "")
             email = email if self.is_email(email) else ""
+            # D61, D103: on staging every address the seed writes is the test address.
+            if email and getattr(settings, "SEED_ROUTING_EMAIL", ""):
+                email = settings.SEED_ROUTING_EMAIL
             rule = RoutingRule.objects.filter(name=row["name"], priority=row["priority"]).first()
             office = OfficePage.objects.filter(
                 locale=Locale.get_default(), slug=row.get("office") or "-"

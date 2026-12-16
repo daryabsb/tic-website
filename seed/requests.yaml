@@ -95,12 +95,36 @@ schemas:
       key: reference
       label: "Certificate or report number, if any"
       required: false
+  # T59 (D103): the country routes the application (India and Sri Lanka to Roopa
+  # Chaurasia, HR). The role is a list of the open roles plus "General application":
+  # apps.careers.roles writes its options from the Careers page (on publish, on seed,
+  # and when the form opens from the Careers page). Name and email required, phone not.
   application:
-    - type: short
-      key: role
-      label: "Role and office"
-      help: "The role you apply for, or \"General application\"."
+    - type: single
+      key: country
+      label: "Your country"
+      help: "We send your application to the office for that country."
       required: true
+      options:
+        - {key: uae, label: "United Arab Emirates"}
+        - {key: iraq, label: "Iraq"}
+        - {key: egypt, label: "Egypt"}
+        - {key: saudi_arabia, label: "Saudi Arabia"}
+        - {key: jordan, label: "Jordan"}
+        - {key: china, label: "China"}
+        - {key: india, label: "India"}
+        - {key: pakistan, label: "Pakistan"}
+        - {key: sri_lanka, label: "Sri Lanka"}
+        - {key: thailand, label: "Thailand"}
+        - {key: malaysia, label: "Malaysia"}
+        - {key: brazil, label: "Brazil"}
+        - {key: other, label: "Another country", reveals: {key: country_other, label: "Which country?"}}
+    - type: single
+      key: role
+      label: "The role you apply for"
+      required: true
+      options:
+        - {key: general, label: "General application"}
   course_register:
     - type: short
       key: course_date
@@ -139,6 +163,10 @@ routing:
   # addresses are not supplied yet ("[...]" is not an address): until an editor types
   # them in Routing, the rule is skipped and the head office address receives them.
   - {name: "Quality Manager (complaints and appeals)", email: "[Quality Manager email]", priority: 5, when: {form: complaint}}
+  # T59 (D103): Roopa Chaurasia, HR Manager, Noida, receives the applications from India
+  # and Sri Lanka (her email of Dec 10, 2026). Other countries: the country's office.
+  - {name: "HR India (applications)", email: "roopa.chaurasia@ticqc.in", priority: 4, when: {form: application, country: india}}
+  - {name: "HR Sri Lanka (applications)", email: "roopa.chaurasia@ticqc.in", priority: 4, when: {form: application, country: sri_lanka}}
   - {name: "HR (applications)", email: "[HR email]", priority: 5, when: {form: application}}
   - {name: "Head office, Dubai (training)", office: dubai, priority: 10, when: {service_group: training}}
   - {name: "Baghdad office", office: baghdad, priority: 20, when: {country: iraq}}

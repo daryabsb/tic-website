@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load i18n tic wagtailimages_tags %}
-{% comment %}Careers (design B-Careers; proposal 01 §5.11; T23): the open roles (closed ones are not shown), what we look for, and the apply button to the request form with this page as the topic; a role's "Apply" link puts the role in the form (?q_role=; D53).{% endcomment %}
+{% comment %}Careers (design B-Careers; proposal 01 §5.11; T23): the open roles (closed ones are not shown), what we look for, and the apply button to the request form with this page as the topic; a role's "Apply" link chooses the role in the form's role list (?q_role=<key>; D53, T59).{% endcomment %}
 {% block body_class %}page-careers{% endblock %}
 {% block content %}
 {% translate "See open roles" as roles_label %}{% include "includes/page_head.html" with intro=page.intro image=page.header_image image_alt=page.header_image_alt caption=page.header_caption primary_label=roles_label primary_href="#roles" %}
@@ -8,7 +8,7 @@
   <div id="roles" class="stack form-split__main">
     <div><h2 class="h2">{{ page.openings_heading }}</h2><div class="rule"></div></div>
     {% if roles %}<div class="stack jobs">{% for role in roles %}
-      <a class="job" href="{{ req_url }}&amp;q_role={{ role.answer|urlencode }}"><b>{{ role.title }}</b><span>{% if role.office %}{{ role.office.title }}{% else %}{% translate "Any office" %}{% endif %}</span><span>{{ role.job_type }}{% if role.closing %} · {% blocktranslate with date=role.closing|date:"j M Y" %}until {{ date }}{% endblocktranslate %}{% endif %}</span><span class="tri">{% translate "Apply" %}</span></a>{% endfor %}
+      <a class="job" href="{{ req_url }}&amp;q_role={{ role.key|urlencode }}"><b>{{ role.title }}</b><span>{% if role.office %}{{ role.office.title }}{% elif role.location %}{{ role.location }}{% else %}{% translate "Any office" %}{% endif %}</span><span>{{ role.job_type }}{% if role.closing %} · {% blocktranslate with date=role.closing|date:"j M Y" %}until {{ date }}{% endblocktranslate %}{% endif %}</span><span class="tri">{% translate "Apply" %}</span>{% if role.summary %}<span class="job__sum">{{ role.summary }}</span>{% endif %}</a>{% endfor %}
     </div>{% elif page.no_openings_text %}<p>{{ page.no_openings_text }}</p>{% endif %}
     {% if page.openings_note %}<p class="note">{{ page.openings_note }}</p>{% endif %}
     {% if look_for_lines %}<div><h2 class="h2">{{ page.look_for_heading }}</h2><div class="rule"></div></div>

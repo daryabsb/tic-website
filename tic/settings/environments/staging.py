@@ -15,3 +15,7 @@ include("production.py")
 # SITE_PUBLIC_LANGUAGES (default "en"); set it in the staging .env to show Arabic again.
 
 ZENEON_CMS["notify"]["prefix"] = config("NOTIFY_PREFIX", default="") or "[staging]"  # noqa: F821
+
+# T59 (D103): staging never mails a TIC mailbox (D61). A routing rule that seed_site
+# creates or fills gets the staging test address, not the address in requests.yaml.
+SEED_ROUTING_EMAIL = config("CONTACT_RECIPIENT", default="")
