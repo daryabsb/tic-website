@@ -85,6 +85,7 @@ Destination: ticqc.com live on the new stack, five gates passed. Open, unblocked
 | 56 | ✅ (Dec 9, D100) **India open points** (Mikin Shah, Dec 9) — Gandhidham phone, the two agri contacts named, microbiology through third-party laboratories, GAFTA approved superintendent no. 1298985 with its GAFTA profile link; Noida and CSUAS unchanged. Done when: staging shows them. | — |
 | 57 | ✅ (Dec 15, D101) **Egypt office data** (Saja Ahmed, Fatma Elhadidy, Dec 15) — legal entity, languages, intro, "Registered address" with no "Find us" plate, no office manager, Saja's skyline photo, GOEIC entered 30 June 2025 with the English register link. Done when: the Cairo, Accreditations, Downloads and Egypt program pages on staging show them. | — |
 | 58 | ✅ (Dec 16, D102) **China office data** (Jerry Shen, Dec 15) — legal entity from the ANAB scope, Tianhe Road address, phone, Sam Lee named with his email; ANAB file unchanged. Done when: the Guangzhou page on staging shows them. | — |
+| 59 | ✅ (Dec 16, D103) **Careers with HR's answers** (Roopa Chaurasia, Dec 10) — Careers in the thin bar, the phone menu and the Client area; country and role list on the form; India and Sri Lanka applications to Roopa; staging routing guard; the sustainability sales role; "What we look for" for every role. Done when: staging shows them and its routing has the test address only. Task: Roopa's admin login (Darya). | — |
 
 ## Launch
 

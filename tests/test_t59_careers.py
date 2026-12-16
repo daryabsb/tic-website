@@ -70,7 +70,10 @@ def test_the_form_lists_the_open_roles_and_a_general_application(client, seeded)
 def test_a_closed_role_leaves_the_list_without_a_publish(seeded):
     page = careers()
     page.openings = [
-        {"type": "opening", "value": {"title": "Old", "job_type": "contract", "closing": "2020-01-01"}}
+        {
+            "type": "opening",
+            "value": {"title": "Old", "job_type": "contract", "closing": "2020-01-01"},
+        }
     ]
     page.save()  # not published: the open form refreshes the list
     assert sync_role_question(page)
