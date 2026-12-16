@@ -3095,3 +3095,11 @@ msgstr "مشاركة"
 #: T53 client area
 msgid "Share this page"
 msgstr "شارك هذه الصفحة"
+
+#: templates/includes/header.html
+msgid "Careers"
+msgstr "الوظائف"
+
+#: apps/careers/roles.py
+msgid "General application"
+msgstr "طلب عام"

@@ -82,6 +82,10 @@ def topic_pages(request=None) -> list[Page]:
             pages.extend(programs)
     form_page = _form_page(request, locale)
     if form_page is not None:
+        if form_kind(form_page) == "application":  # T59: no closed role in the list
+            from apps.careers.roles import sync_role_question
+
+            sync_role_question(form_page)
         pages.append(form_page)
     return pages
 

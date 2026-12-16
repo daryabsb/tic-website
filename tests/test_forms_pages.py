@@ -11,7 +11,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from zeneon_cms.contact import spam
 from zeneon_cms.requests.models import RequestSchema, RoutingRule, Submission
 
-from apps.careers.models import CareersPage
+from apps.careers.models import CareersPage, role_key
 from apps.programs.models import ProgramPage
 from apps.services.intake import routing_facts
 from apps.services.models import ServiceGroupPage
@@ -137,7 +137,7 @@ def add_roles(page, *roles):
 def test_careers_shows_open_roles_only_and_links_each_to_the_form(client, seeded):
     from apps.offices.models import OfficePage
 
-    page = CareersPage.objects.get(locale__language_code="en")
+    page = add_roles(CareersPage.objects.get(locale__language_code="en"))  # no role
     assert page.url == "/en/about/careers/"
     html = client.get(page.url).content.decode()
     assert "No role is open at the moment" in html
@@ -148,11 +148,13 @@ def test_careers_shows_open_roles_only_and_links_each_to_the_form(client, seeded
         {"title": "Old role", "office": None, "job_type": "contract", "closing": "2020-01-01"},
     )
     html = client.get(page.url).content.decode()
-    answer = f"Inspector, {baghdad.title}"
+    key = role_key("Inspector", baghdad.title)
     assert "Inspector" in html and "Old role" not in html
-    assert f"/en/request/?topic={page.pk}&amp;q_role={quote(answer)}" in html
-    form = client.get(f"/en/request/?topic={page.pk}&q_role=Inspector").content.decode()
-    assert '<h1 class="ph__title">Apply</h1>' in form and 'value="Inspector"' in form
+    assert f"/en/request/?topic={page.pk}&amp;q_role={quote(key)}" in html
+    form = client.get(f"/en/request/?topic={page.pk}&q_role={key}").content.decode()
+    assert '<h1 class="ph__title">Apply</h1>' in form
+    assert f'value="{key}"' in form and f"Inspector, {baghdad.title}" in form
+    assert "Old role" not in form  # T59: a closed role is not in the form's list
 
 
 def test_an_application_with_a_cv_reaches_hr(
@@ -161,7 +163,7 @@ def test_an_application_with_a_cv_reaches_hr(
     RoutingRule.objects.filter(name__startswith="HR").update(email="hr@example.com")
     page = CareersPage.objects.get(locale__language_code="en")
     with django_capture_on_commit_callbacks(execute=True):
-        response = send(client, page, files=[pdf("cv.pdf")], role="General application")
+        response = send(client, page, files=[pdf("cv.pdf")], role="general", country="uae")
     assert response.status_code == 303
     submission = Submission.objects.get()
     assert submission.routed_to == "HR (applications)"
