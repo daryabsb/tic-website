@@ -69,7 +69,7 @@ def test_one_number_is_the_phone_and_the_whatsapp_but_never_in_china(client, off
     assert 'href="tel:+9647702502017"' in baghdad and "wa.me/9647702502017" in baghdad
     guangzhou = offices["guangzhou"]
     assert guangzhou.phone_number and guangzhou.whatsapp_number == ""
-    assert 'href="tel:+8618149707740"' in client.get(guangzhou.url).content.decode()
+    assert 'href="tel:+8618620610710"' in client.get(guangzhou.url).content.decode()
 
 
 def test_an_office_needs_an_address_and_a_phone_or_email(offices):

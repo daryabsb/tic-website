@@ -576,6 +576,9 @@ about:
     # T54 (D98): named with his agreement (his email of Dec 8, 2026). The office keeps
     # info@ticqc.com (D49, Darya 2A); his own address shows on his card.
     bd_amman: {title: "Business Development Manager", office: "amman", name: "Moath Al Masarweh", agreed: true, email: "moath.yassin@ticqc.com"}
+    # T58 (D102): the office contact Jerry Shen named, Dec 15, 2026 ("Sam.lee, OK");
+    # no job title was sent, so the role line names the office only.
+    contact_guangzhou: {title: "Office contact", office: "guangzhou", name: "Sam Lee", agreed: true, email: "sam.lee@ticqc.cn"}
   leadership:
     slug: "leadership"
     title: "Leadership"

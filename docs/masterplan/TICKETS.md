@@ -84,6 +84,7 @@ Destination: ticqc.com live on the new stack, five gates passed. Open, unblocked
 | 55 | ✅ (Dec 8, D99) **Saudi office data** (Hanan Rehman, Dec 8) — legal entity and phone; nobody named until Bayar Khalifa agrees. Done when: the Riyadh page on staging shows them. | — |
 | 56 | ✅ (Dec 9, D100) **India open points** (Mikin Shah, Dec 9) — Gandhidham phone, the two agri contacts named, microbiology through third-party laboratories, GAFTA approved superintendent no. 1298985 with its GAFTA profile link; Noida and CSUAS unchanged. Done when: staging shows them. | — |
 | 57 | ✅ (Dec 15, D101) **Egypt office data** (Saja Ahmed, Fatma Elhadidy, Dec 15) — legal entity, languages, intro, "Registered address" with no "Find us" plate, no office manager, Saja's skyline photo, GOEIC entered 30 June 2025 with the English register link. Done when: the Cairo, Accreditations, Downloads and Egypt program pages on staging show them. | — |
+| 58 | ✅ (Dec 16, D102) **China office data** (Jerry Shen, Dec 15) — legal entity from the ANAB scope, Tianhe Road address, phone, Sam Lee named with his email; ANAB file unchanged. Done when: the Guangzhou page on staging shows them. | — |
 
 ## Launch
 

@@ -43,9 +43,13 @@ offices:
   - slug: guangzhou
     city: "Guangzhou"
     country: "China"
-    legal_entity: "[legal entity]"
-    address: "Rm 6026, Yuehui Plaza, 1213 Yayun Rd, Guangzhou"
-    phone: "+86 181 4970 7740"
+    # T58 (D102): Jerry Shen, Business Head, Dec 15, 2026. Legal entity: the ANAB AI-3314
+    # scope's name for the Guangzhou site (Darya). Jerry's names, not on the page:
+    # "TIC QC GUANGZHOU CO.", 广州天科检验认证技术有限公司. Address and phone: his answer
+    # (the site had Rm 6026, Yuehui Plaza, 1213 Yayun Rd and +86 181 4970 7740).
+    legal_entity: "TIC Quality Control LLC"
+    address: "C008, Room 3503, 490 Tianhe Road, Tianhe District, Guangzhou"
+    phone: "+86 186 2061 0710"
     wechat_id: "[WeChat ID]"
     email: "info@ticqc.com"
     timezone: "Asia/Shanghai"

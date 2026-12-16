@@ -126,7 +126,7 @@ def test_the_office_head_has_whatsapp_and_call(client, seeded_home):
 def test_an_office_in_china_has_no_whatsapp_in_the_head(client, seeded_home):
     act = _act(client.get("/en/offices/guangzhou/").content.decode())
     assert "wa.me" not in act and "WhatsApp" not in act
-    assert 'href="tel:+8618149707740">Call ⁦+86 181 4970 7740⁩</a>' in act
+    assert 'href="tel:+8618620610710">Call ⁦+86 186 2061 0710⁩</a>' in act
 
 
 def test_the_contact_head_is_a_band_with_whatsapp_and_call(client, seeded_home):
