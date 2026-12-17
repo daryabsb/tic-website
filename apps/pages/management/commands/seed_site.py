@@ -527,6 +527,7 @@ class Command(BaseCommand):
                 self.seed_service_page(home, emptied, item)
             elif self.may_fill(page):
                 self.seed_service_page(home, page, item)
+            self.fill_contact_person(page, item)
         for slug in moved_file.get("retired") or []:
             # T64: a page the seed made that the new content has no place for goes
             # offline (its address redirects); a page a person saved stays.
@@ -556,6 +557,31 @@ class Command(BaseCommand):
         page.save_revision()
         self.changes += 1
         return page
+
+    def fill_contact_person(self, page, item: dict) -> None:
+        """T67: a contact part with no person gets the seed's person (found or made by
+        title), on a page no person has saved; an editor's choice stays."""
+        if page is None or not self.seed_made(page) or not self.may_fill(page):
+            return
+        row = next(
+            (p["value"].get("person") for p in item.get("parts", []) if p["type"] == "contact"),
+            None,
+        )
+        if not isinstance(row, dict):
+            return
+        page = ServicePage.objects.get(pk=page.pk)
+        parts = list(page.parts.raw_data)
+        for index, block in enumerate(parts):
+            value = dict(block.get("value") or {})
+            if block.get("type") == "contact" and not value.get("person"):
+                value["person"] = self.person(page.locale, row).pk
+                parts[index] = {**block, "value": value}
+                page.parts = parts
+                revision = page.save_revision()
+                if page.live:
+                    revision.publish()
+                self.changes += 1
+                return
 
     def seed_service_page(self, home, page, data: dict) -> None:
         """A service page with the current site's text (T43, D82): its parts hold what
