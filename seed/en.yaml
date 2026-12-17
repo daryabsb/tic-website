@@ -985,6 +985,16 @@ training:
     - {slug: "iso-22000-internal-auditor", title: "ISO 22000 internal auditor", kind: "internal_auditor", standard: "ISO 22000"}
     - {slug: "iso-45001-internal-auditor", title: "ISO 45001 internal auditor", kind: "internal_auditor", standard: "ISO 45001"}
     - {slug: "haccp-internal-auditor", title: "HACCP internal auditor", kind: "internal_auditor", standard: "HACCP"}
+    # T65: the sustainability courses of Mikin's v2 docx (Dec 17, 2026).
+    - {slug: "esg-fundamentals-for-leaders", title: "ESG fundamentals for leaders", kind: "other"}
+    - {slug: "brsr-and-brsr-core-practitioner", title: "BRSR and BRSR Core practitioner", kind: "other", standard: "BRSR"}
+    - {slug: "ghg-accounting-and-iso-14064-1", title: "GHG accounting and ISO 14064-1", kind: "other", standard: "ISO 14064-1"}
+    - {slug: "product-carbon-footprint-and-lca", title: "Product carbon footprint and LCA", kind: "other", standard: "ISO 14067"}
+    - {slug: "cbam-readiness-for-exporters", title: "CBAM readiness for exporters", kind: "other"}
+    - {slug: "iso-20400-sustainable-procurement-course", title: "ISO 20400 sustainable procurement", kind: "other", standard: "ISO 20400"}
+    - {slug: "ecovadis-readiness-workshop", title: "EcoVadis readiness workshop", kind: "other"}
+    - {slug: "social-compliance-and-iso-26000-awareness", title: "Social compliance and ISO 26000 awareness", kind: "other", standard: "ISO 26000"}
+    - {slug: "ppwr-and-eudr-for-exporters", title: "PPWR and EUDR for exporters", kind: "other"}
 
 # Resources (T25, D56; designs B-News, B-Downloads, B-QA). The hub is the header's
 # "Resources" item; the downloads are the files and links already in the seed (T22)
