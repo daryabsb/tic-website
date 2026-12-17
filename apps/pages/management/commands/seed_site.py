@@ -1072,7 +1072,26 @@ class Command(BaseCommand):
                 # T59 (D103): the open roles HR sent; filled only while the page has none.
                 roles = [{"type": "opening", "value": row} for row in item.get("openings", [])]
                 self.fill_page(page, item, self.CAREERS_FIELDS, streams=[("openings", roles)])
+                self.fill_role_descriptions(page, item.get("openings", []))
         self.stdout.write(f"{locale.language_code}: complaints and careers checked")
+
+    def fill_role_descriptions(self, page, rows: list[dict]) -> None:
+        """T60 (D104): a seed role that is on the page with no full job description gets
+        the seed's text; a description HR wrote is kept (D30)."""
+        texts = {row["title"]: row["description"] for row in rows if row.get("description")}
+        openings = list(page.openings.raw_data)
+        changed = False
+        for index, block in enumerate(openings):
+            value = dict(block.get("value") or {})
+            text = texts.get(value.get("title"))
+            if text and not (value.get("description") or "").strip():
+                value["description"] = text
+                openings[index] = {**block, "value": value}
+                changed = True
+        if changed:
+            page.openings = openings
+            page.save_revision().publish()
+            self.changes += 1
 
     def seed_training(self, locale: Locale, data: dict) -> None:
         """The catalogue under Home and the current site's ten courses (T43, D82); with no

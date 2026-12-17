@@ -52,6 +52,12 @@ class OpeningBlock(blocks.StructBlock):
         label=_("closing date"), required=False, help_text=_("Not shown after this date.")
     )
     summary = blocks.TextBlock(label=_("summary"), max_length=400, required=False)
+    description = blocks.RichTextBlock(
+        label=_("full job description"),
+        features=["h3", "bold", "ul", "ol", "link"],
+        required=False,
+        help_text=_("Shown under the role when the reader opens it (T60)."),
+    )
 
     class Meta:
         icon = "user"
@@ -150,8 +156,9 @@ class CareersPage(DescribedPage, ScriptNormalisationMixin, Page):
     def open_roles(self, today=None) -> list[dict]:
         """The roles whose closing date has not passed: ``key`` (the option key of the
         role question, T59), ``title``, ``office`` (a live office page or None),
-        ``location`` (free text, T59), ``job_type`` (its label), ``closing``, ``summary``
-        and ``answer`` (the role's label in the form's role list)."""
+        ``location`` (free text, T59), ``job_type`` (its label), ``closing``, ``summary``,
+        ``description`` (rich text, T60) and ``answer`` (the role's label in the form's
+        role list)."""
         today = today or timezone.localdate()
         labels = dict(JOB_TYPES)
         roles = []
@@ -173,6 +180,7 @@ class CareersPage(DescribedPage, ScriptNormalisationMixin, Page):
                     "job_type": labels.get(value["job_type"], ""),
                     "closing": value["closing"],
                     "summary": value["summary"],
+                    "description": value.get("description"),
                     "answer": answer,
                 }
             )

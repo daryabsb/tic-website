@@ -863,6 +863,32 @@ careers:
       job_type: "full_time"
       closing: null
       summary: "Business development and sales for our sustainability services: sustainability frameworks (BRSR, GRI, TCFD), product carbon footprint, life cycle assessment (LCA) and GHG reporting. A bachelor's or master's degree in business, marketing, environmental management or a related field, and 4 to 7 years in sales or business development, preferably in sustainability."
+      # T60 (D104): the full job description from JD_Sustainability Sales.docx, with the
+      # house name (the file has the short web name); spaces and hyphens fixed, nothing else.
+      description: >-
+        <p>TIC Quality Control is seeking a dynamic and results-oriented business development and sales professional for our sustainability portfolio. This role will focus on expanding client relationships, identifying new opportunities, and driving revenue growth for services including sustainability frameworks (BRSR, GRI, TCFD), product carbon footprint analysis, life cycle assessments (LCA), and GHG reporting. Experience: minimum 4 years.</p>
+        <h3>Key responsibilities</h3>
+        <ul><li>Develop and execute sales strategies to promote sustainability services.</li>
+        <li>Identify and pursue new business opportunities across industrial, commercial, and corporate sectors.</li>
+        <li>Build and maintain strong client relationships with sustainability leaders, compliance managers, and CXOs.</li>
+        <li>Collaborate with technical teams to translate complex sustainability solutions into clear business value propositions.</li>
+        <li>Prepare contracts, presentations, and commercial offers tailored to client needs.</li>
+        <li>Negotiate contracts and close deals to achieve revenue targets.</li>
+        <li>Track market trends, competitor activities, and regulatory developments to position offerings effectively.</li>
+        <li>Represent the company at industry events, conferences, and client meetings.</li></ul>
+        <h3>Qualifications</h3>
+        <ul><li>Bachelor's or master's degree in business, marketing, environmental management, or a related field.</li>
+        <li>4 to 7 years of experience in sales or business development, preferably in the sustainability sector.</li>
+        <li>Proven track record of achieving sales targets and building long-term client relationships.</li>
+        <li>Familiarity with sustainability frameworks (BRSR, GRI, TCFD), GHG and LCA is highly desirable.</li>
+        <li>Strong communication, negotiation, and presentation skills.</li>
+        <li>Ability to work collaboratively with technical experts and cross-functional teams.</li></ul>
+        <h3>Skills and competencies</h3>
+        <ul><li>Strategic thinking with a sales approach.</li>
+        <li>Excellent networking and stakeholder engagement abilities.</li>
+        <li>Strong commercial acumen and proposal writing skills.</li>
+        <li>Self-motivated, target-driven, and adaptable to dynamic market conditions.</li>
+        <li>Ethical mindset with commitment to promoting sustainability solutions.</li></ul>
   photo_caption: "Our inspectors at work"
   apply_text: "Choose a role above, or send a general application. Add your CV as a PDF or Word file."
   button_label: "Send an application"
