@@ -25,3 +25,8 @@ replaced:
   now: "Openings are posted here and on LinkedIn by HR; an opening with no closing date is removed after 3 months."
 - was: "Read by HR and the hiring office; kept for [n] months (privacy policy)."
   now: "Read by HR and the hiring office; kept for 6 months (privacy policy)."
+# T63 (D107): the services hub card of Sustainability now names eight services.
+- was: "Two separate pages and two separate teams: advisory helps you prepare; assurance verifies — never on data our advisory team prepared."
+  now: "Advisory helps you prepare; assurance reviews — never on data our advisory team prepared. Eight services, each on its own page."
+- was: "Sustainability advisory · ESG assurance"
+  now: "Sustainability"

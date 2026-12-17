@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n wagtailcore_tags %}
+{% comment %}The Sustainability hub (T63, D107; Mikin and Cion, Dec 17, 2026; built like the programs hub, B-Programs.dc.html): the page head, then each section (advisory; assurance and verification) with a tile for each live service: its icon, name and one line; the separation note; "why us" in the dark band; the quote band.{% endcomment %}
+{% block body_class %}page-sustainability{% endblock %}
+{% block content %}
+{% include "includes/page_head.html" with image=page.header_image image_alt=page.header_image_alt caption=page.header_caption intro=page.intro %}
+{% for section in esg_sections %}{% if section.tiles %}
+<div class="wrap stack sec-cards">
+  <div><h2 class="h2">{{ section.heading }}</h2><div class="rule"></div></div>
+  {% if section.text %}<p class="esg-lead">{{ section.text }}</p>{% endif %}
+  <div class="cards">{% for tile in section.tiles %}<a class="ct ct--esg" href="{% pageurl tile.page %}"><span class="tiles" aria-hidden="true"></span>{% include "includes/esg_icon.html" with icon=tile.icon %}<span class="ct__t">{{ tile.page.title }}</span>{% if tile.page.summary %}<span class="ct__m">{{ tile.page.summary }}</span>{% endif %}</a>{% endfor %}</div>
+</div>
+{% endif %}{% endfor %}
+{% if page.separation_note %}<div class="wrap"><p class="meta esg-note">{{ page.separation_note }}</p></div>{% endif %}
+{% if page.why_points %}
+<section class="band"><div class="wrap row band__row band__row--top">
+  <div class="band__head"><h2 class="h2 h2--w">{{ page.why_heading }}</h2><div class="rule"></div></div>
+  <ul class="dia stack band__points">{% for point in page.why_points %}<li><b>{{ point.value.title }}</b>{% if point.value.text %} {{ point.value.text }}{% endif %}</li>{% endfor %}</ul>
+</div></section>
+{% endif %}
+{% include "includes/cta_band.html" %}
+{% endblock %}

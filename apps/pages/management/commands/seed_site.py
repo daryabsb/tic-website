@@ -52,7 +52,12 @@ from apps.people.models import Person
 from apps.programs.models import ProgramIndexPage, ProgramPage, RegulatoryUpdatesPage
 from apps.resources.models import Download, DownloadsPage, QAPage, ResourcesPage
 from apps.services.models import FACT_FIELDS as SERVICE_FACT_FIELDS
-from apps.services.models import ServiceGroupPage, ServiceIndexPage, ServicePage
+from apps.services.models import (
+    ServiceGroupPage,
+    ServiceIndexPage,
+    ServicePage,
+    SustainabilityPage,
+)
 from apps.training.models import CoursePage, TrainingIndexPage
 from apps.trust.models import (
     CONTENT_PAGE_REQUIRED,
@@ -166,6 +171,8 @@ class Command(BaseCommand):
             self.seed_industries(locale, data["industries"])
         if "programs" in data:
             self.seed_programs(locale, data["programs"])
+        if "sustainability" in data:  # after the programs: next to them in the menu (T63)
+            self.seed_sustainability(locale, data["sustainability"])
         if "news" in data:  # after the programs: an update names its program
             self.seed_news(locale, data["news"])
         if "verify" in data:
@@ -507,15 +514,41 @@ class Command(BaseCommand):
         if psi_page is not None and psi:
             self.seed_psi(home, psi_page.specific, psi)
         moved = moved_file.get("service_pages") or {}
+        titles = {
+            s["slug"]: s["title"] for g in data.get("groups", []) for s in g.get("services", [])
+        }
         for slug, item in moved.items():
             page = ServicePage.objects.descendant_of(index).filter(slug=slug).first()
             if page is None:
                 self.stderr.write(f"service page: no page {slug}")
+            elif item.get("brochure") and (
+                emptied := self.rewrite_seed_page(page, item, titles.get(slug))
+            ):
+                self.seed_service_page(home, emptied, item)
             elif self.may_fill(page):
                 self.seed_service_page(home, page, item)
         self.stdout.write(f"{locale.language_code}: services checked")
 
-    SERVICE_PAGE_FIELDS = ("summary", "card_caption", "intro", "header_caption")
+    SERVICE_PAGE_FIELDS = ("summary", "card_caption", "intro", "header_caption", "talk_label")
+
+    def rewrite_seed_page(self, page, item: dict, title: str | None):
+        """T63 (D107): a page the seed made with an older text (T43), or a new seed draft,
+        takes the brochure text: its fields (the default button label too) and parts are
+        emptied, then filled as a new page. Only while no
+        person has saved it and its intro is not yet the brochure's, so a second run and
+        an editor's text are left alone. The emptied page, or None."""
+        if not self.seed_made(page) or not self.may_fill(page):
+            return None
+        if page.intro == item.get("intro"):
+            return None
+        if title:
+            page.title = title
+        for name in self.SERVICE_PAGE_FIELDS:
+            setattr(page, name, "")
+        page.parts = []
+        page.save_revision()
+        self.changes += 1
+        return page
 
     def seed_service_page(self, home, page, data: dict) -> None:
         """A service page with the current site's text (T43, D82): its parts hold what
@@ -701,6 +734,58 @@ class Command(BaseCommand):
             group.save_revision().publish()
             self.changes += 1
         self.stdout.write(f"{locale.language_code}: programs checked")
+
+    SUSTAINABILITY_FIELDS = ("intro", "header_caption", "separation_note", "why_heading")
+
+    def seed_sustainability(self, locale: Locale, data: dict) -> None:
+        """The Sustainability hub under Home, in the menu after CoC Programs (T63, D107):
+        a tile for each service page of the brochures (page found by slug, an icon), the
+        separation note and "why us". The services hub's Sustainability card goes here."""
+        home = HomePage.objects.filter(locale=locale).first()
+        services = ServiceIndexPage.objects.filter(locale=locale).first()
+        if home is None or services is None:
+            return
+        hub, touch = self.child(
+            home, SustainabilityPage, data["slug"], data["title"], live=True, show_in_menus=True
+        )
+        if touch:
+            found = services.get_descendants().type(ServicePage)
+            by_slug = {p.slug: p.pk for p in found}
+            sections = [
+                {
+                    "type": "section",
+                    "value": {
+                        "heading": section["heading"],
+                        "text": section.get("text", ""),
+                        "tiles": [
+                            {"page": by_slug[tile["page"]], "icon": tile["icon"]}
+                            for tile in section.get("tiles", [])
+                            if tile["page"] in by_slug
+                        ],
+                    },
+                }
+                for section in data.get("sections", [])
+            ]
+            points = [{"type": "point", "value": row} for row in data.get("why_points", [])]
+            self.fill_page(
+                hub,
+                data,
+                self.SUSTAINABILITY_FIELDS,
+                streams=[("sections", sections), ("why_points", points)],
+            )
+        programs = ProgramIndexPage.objects.filter(locale=locale).first()
+        hub = SustainabilityPage.objects.get(pk=hub.pk)
+        if programs is not None:
+            before = hub.get_prev_siblings().first()
+            if before is None or before.pk != programs.pk:
+                hub.move(programs, pos="right")
+                self.changes += 1
+        group = ServiceGroupPage.objects.filter(locale=locale, group="sustainability").first()
+        if group is not None and group.see_also_id is None and not group.has_unpublished_changes:
+            group.see_also = hub
+            group.save_revision().publish()
+            self.changes += 1
+        self.stdout.write(f"{locale.language_code}: sustainability checked")
 
     def seed_news(self, locale: Locale, data: dict) -> None:
         home = HomePage.objects.filter(locale=locale).first()

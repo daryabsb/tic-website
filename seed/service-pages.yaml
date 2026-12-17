@@ -979,38 +979,38 @@ service_pages:
       value:
         owner: ""
   sustainability-advisory:
+    # T63 (D107): India team ESG brochure, page 3 (Mikin, Dec 17, 2026).
     source:
-    - "https://ticqc.ae/sustainability/"
-    summary: "ESG advisory, GHG accounting, life cycle assessment, ISO 26000 due diligence and EcoVadis advisory and readiness: a connected set of services designed to address different stages of the sustainability journey."
+    - "ESG brochures.zip, page 3"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "ESG strategy, measurement and improvement: practical strategies, data-driven insights and implementation support."
     card_caption: "ESG advisory"
-    intro: "Organizations increasingly need to connect ESG intent with measurable performance, credible disclosures, responsible business practices and evidence-based improvement. Our integrated service portfolio brings these needs together — from strategy and measurement to readiness, assurance and continual improvement."
+    intro: "Strategy, measurement and improvement. We support your sustainability journey with practical strategies, data-driven insights and implementation support to improve environmental, social and governance performance."
     parts:
     - type: "what_it_is"
       value:
-        heading: "Our sustainability and ESG portfolio"
-        text: "<p><b>How the services connect.</b> Strategize, measure, prepare, verify, improve. The portfolio can be deployed as individual services or combined into a coordinated sustainability program based on organizational priorities.</p><p><b>ESG advisory.</b> Turning ESG commitments into practical strategy, governance and measurable performance. Strategy, governance, materiality, KPIs, targets, climate/social/governance risks, reporting readiness and change management.</p><ul><li><b>ESG Gap and Maturity.</b> Assess current ESG practices, maturity and improvement opportunities.</li><li><b>Sustainability Strategy.</b> Develop sustainability strategies and actionable roadmaps aligned with business priorities.</li><li><b>ESG Governance.</b> Establish governance frameworks, responsibilities, controls and decision-making structures.</li><li><b>Materiality and Stakeholders.</b> Support materiality assessments and stakeholder identification and engagement.</li><li><b>KPI and Performance.</b> Define KPIs, targets and performance monitoring mechanisms.</li><li><b>ESG Risk Advisory.</b> Address climate, social and governance risks and improvement opportunities.</li><li><b>Disclosure Readiness.</b> Support ESG disclosure and reporting readiness.</li><li><b>Change and Communication.</b> Support implementation, change management and ESG communication.</li></ul><p><b>GHG accounting.</b> Measure environmental performance at organization, product and value-chain levels. Organization-wide inventories, Scope 1, 2 and relevant Scope 3 emissions, baselines, hotspot analysis and reduction pathways.</p><ul><li>Develop organization-wide GHG inventories aligned with recognized methodologies and reporting standards.</li><li>Identify and quantify Scope 1, Scope 2 and relevant Scope 3 emissions.</li><li>Establish carbon footprint baselines for performance tracking and strategic planning.</li><li>Conduct emissions hotspot analysis and benchmarking.</li><li>Support ESG disclosures, sustainability reporting and assurance readiness.</li></ul><p><b>Life cycle assessment.</b> End-to-end LCA, product carbon footprint, environmental impact, hotspot and scenario analysis, comparative assessments and product sustainability.</p><ul><li>Conduct end-to-end LCA studies across raw materials, manufacturing, distribution, use, recycling and end-of-life.</li><li>Assess product carbon footprint and wider environmental impacts.</li><li>Identify environmental hotspots and improvement opportunities.</li><li>Perform scenario and comparative assessments for materials, products or technologies.</li><li>Integrate LCA insights with decarbonization, circular economy and product sustainability strategies.</li></ul><p><b>ISO 26000 due diligence.</b> Helping organizations integrate social responsibility into their strategy, culture and operations. Responsible business due diligence across governance, human rights, labor, environment, fair operating practices, consumer issues and community.</p><ul><li><b>Organizational Governance.</b> Ethical leadership, accountability and transparent decision-making.</li><li><b>Human Rights.</b> Respect, protect and promote human rights across operations and value chains.</li><li><b>Labour Practices.</b> Fair employment, safe working conditions and employee well-being.</li><li><b>The Environment.</b> Responsible resource use, pollution prevention and climate action.</li><li><b>Fair Operating Practices.</b> Ethical business conduct and fair competition.</li><li><b>Consumer Issues.</b> Product safety, responsible marketing and consumer protection.</li><li><b>Community Involvement and Development.</b> Contribute to the well-being and sustainable development of communities.</li></ul><p><b>EcoVadis advisory and readiness.</b> Supporting your journey towards higher EcoVadis ratings and stronger supply chain sustainability. Orientation, ESG readiness assessment, documentation review, evidence mapping, improvement roadmap and submission readiness.</p><ul><li><b>Readiness Assessment.</b> Gap analysis against EcoVadis requirements across Environment, Labour and Human Rights, Ethics and Sustainable Procurement.</li><li><b>Policy and Documentation Support.</b> Develop and strengthen policies, processes and evidence documentation.</li><li><b>Action Plan and Implementation.</b> Define and implement improvement actions to address identified gaps.</li><li><b>Support Through Assessment.</b> Guidance during questionnaire completion and evidence submission.</li><li><b>Continuous Improvement.</b> Ongoing support to enhance ratings and integrate sustainability into business practices.</li></ul><p><b>Why choose us.</b></p><ul><li><b>Industry Expertise.</b> Experienced professionals with deep knowledge across global markets.</li><li><b>Global Reach, Local Insights.</b> International standards with on-ground understanding.</li><li><b>Independent and Trusted.</b> Unbiased, transparent and reliable services that build confidence.</li><li><b>Tailored Solutions.</b> Practical, sector-specific solutions to meet your business needs.</li><li><b>Sustainability Focus.</b> Supporting your ESG and sustainability journey with actionable insights.</li><li><b>End-to-End Support.</b> From planning to certification, we are with you at every step.</li></ul>"
+        heading: "Our key services"
+        text: "<ul><li><b>ESG strategy and governance.</b> Materiality, governance, policies and target setting.</li><li><b>GHG accounting and decarbonization.</b> GHG inventories, reduction pathways and net-zero roadmaps (SBTi).</li><li><b>SBTi target setting and net-zero roadmaps.</b> Science-based targets and transition plans.</li><li><b>Life cycle assessment (LCA).</b> Product, process and project LCA (ISO 14040/44).</li><li><b>Sustainability reporting.</b> BRSR, GRI, ISSB, CDP and other disclosures.</li><li><b>Supply chain and social compliance advisory.</b> Responsible sourcing, human rights, labour practices and supply chain due diligence.</li><li><b>Resource efficiency.</b> Energy, water, waste and circular economy strategies.</li></ul>"
     - type: "who_needs_it"
       value:
         heading: ""
         items: []
     - type: "how_it_works"
       value:
-        heading: "Our EcoVadis readiness journey"
+        heading: "Our approach"
         steps:
         - title: "Assess"
-          text: "Understand current position and gaps"
+          text: "Understand your context and priorities."
           typical: ""
-        - title: "Prepare"
-          text: "Develop policies and evidence"
+        - title: "Develop"
+          text: "Create practical and tailored solutions."
           typical: ""
-        - title: "Implement"
-          text: "Address gaps and strengthen practices"
+        - title: "Implementation support"
+          text: "Provide data-driven insights and roadmaps."
           typical: ""
-        - title: "Submit"
-          text: "Support during assessment"
-          typical: ""
-        - title: "Improve"
-          text: "Achieve higher ratings and drive long-term value"
+        - title: "Monitor and improve"
+          text: "Track progress and drive continuous improvement."
           typical: ""
     - type: "documents"
       value:
@@ -1018,18 +1018,31 @@ service_pages:
         items: []
     - type: "what_you_get"
       value:
-        heading: "Value created"
+        heading: "Value we create"
         items:
-        - "Stronger ESG foundation and governance"
-        - "Clear priorities, targets and implementation roadmaps"
-        - "Improved stakeholder trust and transparency"
-        - "Better integration of ESG into operational and strategic decision-making"
+        - "Clearer ESG strategy and priorities"
+        - "Data-driven decisions"
+        - "Improved resource efficiency and cost savings"
+        - "Stronger stakeholder trust"
+        - "Progress towards net-zero and long-term value"
     - type: "standards"
       value:
-        heading: "Standards"
+        heading: "Standards and frameworks"
         standards:
-        - number: "ISO 26000"
-          name: "Guidance for Social Responsibility"
+        - number: "GRI"
+          name: "GRI Standards"
+        - number: "ISSB"
+          name: "ISSB Standards"
+        - number: "CDP"
+          name: "CDP disclosure"
+        - number: "SBTi"
+          name: "Science Based Targets initiative"
+        - number: "BRSR"
+          name: "Business Responsibility and Sustainability Reporting (India)"
+        - number: "UN SDGs"
+          name: "Sustainable Development Goals"
+        - number: "TCFD"
+          name: "Task Force on Climate-related Financial Disclosures"
     - type: "where"
       value:
         heading: ""
@@ -1037,6 +1050,8 @@ service_pages:
     - type: "related"
       value:
         pages:
+        - "sustainability-reporting-and-disclosure"
+        - "ghg-accounting-and-carbon-footprinting"
         - "esg-assurance-and-verification"
     - type: "qa"
       value:
@@ -1050,38 +1065,41 @@ service_pages:
       value:
         owner: ""
   esg-assurance-and-verification:
+    # T63 (D107): India team ESG brochure, page 4 (Mikin, Dec 17, 2026).
     source:
-    - "https://ticqc.ae/sustainability/"
-    summary: "Independent validation of ESG data, disclosures and sustainability commitments to strengthen accuracy, transparency and stakeholder confidence."
+    - "ESG brochures.zip, page 4"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Independent review of sustainability data, disclosures and claims, within the applicable engagement requirements."
     card_caption: "ESG assurance"
-    intro: "Independent assurance to build credibility, transparency and stakeholder confidence."
+    intro: "Evidence for trust. Our independent assurance and verification support enhances the credibility, transparency and reliability of your sustainability data, disclosures and claims, within the applicable engagement requirements and our scope of competence. Our assurance team never reviews data that our advisory team prepared."
     parts:
     - type: "what_it_is"
       value:
-        heading: "ESG assurance and verification"
-        text: "<p>Independent validation of ESG data, disclosures and sustainability commitments to strengthen accuracy, transparency and stakeholder confidence.</p><ul><li><b>Independent Validation.</b> Evaluate ESG data, disclosures and sustainability commitments for accuracy and reliability.</li><li><b>Regulatory and Disclosure Readiness.</b> Support compliance with global and local ESG reporting frameworks and standards.</li><li><b>Risk Reduction.</b> Identify gaps, mitigate risks and strengthen governance and internal controls.</li><li><b>Credibility of Claims.</b> Provide third-party assurance to enhance credibility with investors, customers and regulators.</li><li><b>Stakeholder Confidence.</b> Build trust through transparent, evidence-based assurance.</li><li><b>Continuous Improvement.</b> Deliver insights and recommendations to strengthen ESG performance over time.</li></ul>"
+        heading: "Our key services"
+        text: "<ul><li><b>GHG data verification support.</b> Verification support for organizational GHG emissions data and statements, as applicable.</li><li><b>Sustainability and ESG report assurance support.</b> Independent assurance support for sustainability reports and disclosures (for example BRSR, GRI, ISSB, CDP) under the applicable assurance engagements.</li><li><b>Product carbon footprint verification support.</b> Assessment and verification support for product carbon footprint information and related environmental claims, where applicable.</li><li><b>Environmental data verification support.</b> Energy, water, waste and other environmental performance data.</li><li><b>Supplier and social compliance audits.</b> Independent audits of labour practices, ethical sourcing and supply chain compliance.</li><li><b>ISO 26000 independent due diligence.</b> Independent due diligence of alignment with ISO 26000 social responsibility principles, frameworks and disclosures.</li><li><b>CBAM emissions verification support.</b> Support for exporters in assessing and preparing emissions information for CBAM requirements.</li></ul>"
     - type: "who_needs_it"
       value:
         heading: ""
         items: []
     - type: "how_it_works"
       value:
-        heading: "Our assurance approach"
+        heading: "Our approach"
         steps:
         - title: "Plan"
-          text: "Define scope and criteria"
+          text: "Define scope, criteria and objectives."
           typical: ""
         - title: "Assess"
-          text: "Evaluate data and processes"
+          text: "Review data, systems and evidence."
           typical: ""
         - title: "Verify"
-          text: "Test and validate evidence"
+          text: "Perform verification procedures."
+          typical: ""
+        - title: "Conclude"
+          text: "Evaluate findings and draw conclusions."
           typical: ""
         - title: "Report"
-          text: "Deliver independent assurance statement"
-          typical: ""
-        - title: "Build Trust"
-          text: "Enable stakeholder confidence"
+          text: "Provide the independent assurance report."
           typical: ""
     - type: "documents"
       value:
@@ -1089,12 +1107,130 @@ service_pages:
         items: []
     - type: "what_you_get"
       value:
-        heading: ""
-        items: []
+        heading: "Value we create"
+        items:
+        - "Greater credibility and stakeholder trust"
+        - "Reliable and transparent data"
+        - "Support for regulatory and investor expectations"
+        - "Improved risk management"
+        - "Enhanced reputation and long-term value"
     - type: "standards"
       value:
+        heading: "Standards and frameworks"
+        standards:
+        - number: "GHG Protocol"
+          name: "Corporate and Product Accounting"
+        - number: "ISO 14064-1"
+          name: "Organizational GHG quantification"
+        - number: "ISO 14064-3"
+          name: "Principles and requirements for verification and validation"
+        - number: "ISO 14067"
+          name: "Product carbon footprint"
+        - number: "ISO 14025"
+          name: "Environmental Product Declarations (methodology)"
+        - number: "AA1000"
+          name: "Stakeholder engagement, materiality and assurance"
+        - number: "ISAE 3000"
+          name: "Assurance engagements"
+        - number: "ISAE 3410"
+          name: "Assurance engagements on GHG statements"
+        - number: "ISO 26000"
+          name: "Social responsibility"
+        - number: "EU CBAM"
+          name: "Carbon Border Adjustment Mechanism"
+    - type: "where"
+      value:
         heading: ""
-        standards: []
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "iso-26000-due-diligence"
+        - "ghg-accounting-and-carbon-footprinting"
+        - "sustainability-advisory"
+    - type: "qa"
+      value:
+        questions: []
+    - type: "contact"
+      value:
+        action_label: "Request a quote"
+        heading: "Tell us what you need"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  sustainability-reporting-and-disclosure:
+    # T63 (D107): India team ESG brochure, page 5 (Mikin, Dec 17, 2026).
+    source:
+    - "ESG brochures.zip, page 5"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Sustainability reports and disclosures that meet regulatory requirements and stakeholder expectations."
+    card_caption: "Reporting and disclosure"
+    intro: "From data to decisions. We help organizations prepare high-quality sustainability reports and disclosures that meet regulatory requirements, respond to stakeholder expectations and communicate their impact with clarity and credibility."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Our key services"
+        text: "<ul><li><b>BRSR reporting support.</b> End-to-end support for BRSR (Core and Comprehensive) as per SEBI requirements.</li><li><b>GRI reporting.</b> Preparation of sustainability reports as per the GRI Standards.</li><li><b>ISSB / IFRS S1 and S2 readiness.</b> Gap assessment and reporting support aligned with ISSB requirements.</li><li><b>CDP disclosure support.</b> Support for the Climate, Water and Forests questionnaires.</li><li><b>ESG data management.</b> Data collection, validation, analysis and performance tracking.</li><li><b>Disclosure benchmarking.</b> Peer benchmarking and gap analysis against global best practices.</li><li><b>Stakeholder communication.</b> Support in developing clear, compelling and credible narratives for stakeholders.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "Our approach"
+        steps:
+        - title: "Assess"
+          text: "Understand requirements and the current state."
+          typical: ""
+        - title: "Collect"
+          text: "Gather and validate data."
+          typical: ""
+        - title: "Develop"
+          text: "Prepare disclosures and narratives."
+          typical: ""
+        - title: "Review"
+          text: "Ensure quality, compliance and alignment."
+          typical: ""
+        - title: "Deliver"
+          text: "Final report and management readiness."
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "Value we create"
+        items:
+        - "Regulatory compliance and reduced risk"
+        - "Higher credibility with stakeholders"
+        - "Better access to capital and investor confidence"
+        - "Data-driven decision-making"
+        - "Stronger brand reputation and long-term value"
+    - type: "standards"
+      value:
+        heading: "Standards and frameworks"
+        standards:
+        - number: "BRSR"
+          name: "SEBI (India)"
+        - number: "GRI"
+          name: "GRI Standards"
+        - number: "ISSB"
+          name: "ISSB Standards (IFRS S1 and S2)"
+        - number: "CDP"
+          name: "Climate, Water, Forests"
+        - number: "UN SDGs"
+          name: "Sustainable Development Goals"
+        - number: "TCFD"
+          name: "Climate-related Financial Disclosures"
+        - number: "SASB"
+          name: "Sustainability Accounting Standards Board"
+        - number: "TNFD"
+          name: "Taskforce on Nature-related Financial Disclosures"
+        - number: "ISO 26000"
+          name: "Social responsibility guidance"
     - type: "where"
       value:
         heading: ""
@@ -1103,6 +1239,435 @@ service_pages:
       value:
         pages:
         - "sustainability-advisory"
+        - "esg-assurance-and-verification"
+        - "ghg-accounting-and-carbon-footprinting"
+    - type: "qa"
+      value:
+        questions: []
+    - type: "contact"
+      value:
+        action_label: "Request a quote"
+        heading: "Tell us what you need"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  ghg-accounting-and-carbon-footprinting:
+    # T63 (D107): India team ESG brochure, page 6 (Mikin, Dec 17, 2026).
+    source:
+    - "ESG brochures.zip, page 6"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Measure and manage greenhouse gas emissions across operations, value chains and products."
+    card_caption: "GHG accounting"
+    intro: "Measure today, enable a low-carbon tomorrow. We help organizations measure, analyse and manage their greenhouse gas emissions across operations, value chains and products, for informed decisions and a credible transition to a low-carbon future."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Our key services"
+        text: "<ul><li><b>Organizational GHG accounting.</b> Measurement and reporting of Scope 1, 2 and 3 emissions in line with recognized standards and methodologies.</li><li><b>Product carbon footprint (PCF).</b> Assessment of product life cycle emissions to support low-carbon product development and communication.</li><li><b>GHG reduction opportunities.</b> Identification of emission hotspots and recommendations for reduction and decarbonization pathways.</li><li><b>Net-zero pathway development.</b> Support in setting science-informed targets and developing transition strategies.</li><li><b>GHG data management.</b> Data collection, calculation tools and systems for accurate and consistent reporting.</li><li><b>Value chain (Scope 3) assessment.</b> Support in assessing upstream and downstream emissions across the value chain.</li><li><b>Capacity building and training.</b> Training and workshops on GHG accounting, reporting and decarbonization strategies.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "Our approach"
+        steps:
+        - title: "Assess"
+          text: "Understand boundaries, requirements and data sources."
+          typical: ""
+        - title: "Measure"
+          text: "Collect data and calculate emissions."
+          typical: ""
+        - title: "Analyse"
+          text: "Identify hotspots and reduction opportunities."
+          typical: ""
+        - title: "Develop"
+          text: "Set targets and a roadmap."
+          typical: ""
+        - title: "Report"
+          text: "Prepare the GHG inventory and insights."
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "Value we create"
+        items:
+        - "Credible and accurate GHG data"
+        - "Actionable insights for emission reduction"
+        - "Support for regulatory and investor expectations"
+        - "Better resource efficiency and cost savings"
+        - "Contribution to net-zero and a sustainable future"
+    - type: "standards"
+      value:
+        heading: "Standards and frameworks"
+        standards:
+        - number: "GHG Protocol"
+          name: "Corporate Accounting and Reporting Standard"
+        - number: "GHG Protocol"
+          name: "Product Life Cycle Accounting and Reporting Standard"
+        - number: "ISO 14064-1"
+          name: "Organizational GHG quantification"
+        - number: "ISO 14064-3"
+          name: "Principles and requirements for verification and validation"
+        - number: "ISO 14067"
+          name: "Product carbon footprint"
+        - number: "ISO 14025"
+          name: "Environmental Product Declarations (methodology)"
+        - number: "SBTi"
+          name: "Science Based Targets initiative"
+        - number: "TCFD"
+          name: "Climate-related Financial Disclosures"
+        - number: "UN SDGs"
+          name: "Sustainable Development Goals"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "life-cycle-assessment"
+        - "sustainability-reporting-and-disclosure"
+        - "esg-assurance-and-verification"
+    - type: "qa"
+      value:
+        questions: []
+    - type: "contact"
+      value:
+        action_label: "Request a quote"
+        heading: "Tell us what you need"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  life-cycle-assessment:
+    # T63 (D107): India team ESG brochure, page 7 (Mikin, Dec 17, 2026).
+    source:
+    - "ESG brochures.zip, page 7"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "The environmental impacts of products, services and processes across the whole life cycle."
+    card_caption: "Life cycle assessment"
+    intro: "Understand, improve, create impact. We help organizations assess the environmental impacts of their products, services and processes across the entire life cycle, for data-driven decisions, product innovation and a more sustainable value chain."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Our key services"
+        text: "<ul><li><b>Product LCA studies.</b> Cradle-to-grave LCA for products and services as per ISO 14040/44.</li><li><b>Process and operational LCA.</b> Assessment of the environmental impacts of processes and operations.</li><li><b>Comparative LCA.</b> Comparison of alternative materials, technologies or scenarios to support decisions.</li><li><b>LCA for sustainability reporting.</b> LCA support for ESG reporting, product disclosures and regulatory requirements.</li><li><b>LCA advisory and interpretation.</b> Insights and recommendations to reduce environmental impacts and improve sustainability performance.</li><li><b>Sector-specific LCA.</b> Tailored LCA support for manufacturing, chemicals, automotive, packaging, food and beverage, consumer goods and more.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "Our approach"
+        steps:
+        - title: "Define"
+          text: "Goal, scope and system boundaries."
+          typical: ""
+        - title: "Collect"
+          text: "Gather and validate data."
+          typical: ""
+        - title: "Analyse"
+          text: "Model and assess environmental impacts."
+          typical: ""
+        - title: "Interpret"
+          text: "Identify hotspots and improvement opportunities."
+          typical: ""
+        - title: "Report"
+          text: "Clear insights and actionable recommendations."
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "Value we create"
+        items:
+        - "Data-driven sustainability decisions"
+        - "Reduced environmental impacts"
+        - "Support for innovation and eco-design"
+        - "Regulatory readiness and market access"
+        - "Stronger brand reputation and customer trust"
+    - type: "standards"
+      value:
+        heading: "Standards and frameworks"
+        standards:
+        - number: "ISO 14040"
+          name: "Principles and framework for LCA"
+        - number: "ISO 14044"
+          name: "Requirements and guidelines for LCA"
+        - number: "ISO 14067"
+          name: "Product carbon footprint"
+        - number: "ISO 14025"
+          name: "Environmental Product Declarations (methodology)"
+        - number: "PEF / OEF"
+          name: "Product and Organisation Environmental Footprint (EU)"
+        - number: "GHG Protocol"
+          name: "Product-level carbon footprint studies"
+        - number: "UN SDGs"
+          name: "Sustainable Development Goals"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "ghg-accounting-and-carbon-footprinting"
+        - "integrated-sustainability-solutions"
+        - "sustainability-advisory"
+    - type: "qa"
+      value:
+        questions: []
+    - type: "contact"
+      value:
+        action_label: "Request a quote"
+        heading: "Tell us what you need"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  iso-26000-due-diligence:
+    # T63 (D107): India team ESG brochure, page 8 (Mikin, Dec 17, 2026).
+    source:
+    - "ESG brochures.zip, page 8"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Independent due diligence of alignment with the ISO 26000 social responsibility principles."
+    card_caption: "ISO 26000"
+    intro: "Assess, understand, strengthen. Independent due diligence to assess alignment with the ISO 26000 social responsibility principles and to strengthen your sustainability practices, governance and stakeholder value. ISO 26000 is guidance: it is not a certification standard, and this service gives no certificate."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Our key services"
+        text: "<ul><li><b>Gap assessment.</b> Assess current practices against the ISO 26000 core subjects and principles.</li><li><b>Independent due diligence.</b> Objective review of policies, systems, processes and evidence.</li><li><b>Stakeholder engagement review.</b> Assess stakeholder identification, engagement approaches and material issues.</li><li><b>Social responsibility integration.</b> Evaluate how social responsibility is part of strategy, governance and operations.</li><li><b>Risk and opportunity assessment.</b> Identify key social, environmental and governance risks and opportunities.</li><li><b>Improvement roadmap.</b> Practical recommendations to strengthen alignment with ISO 26000.</li><li><b>Capacity building.</b> Training and workshops on ISO 26000 principles and implementation.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "Our approach"
+        steps:
+        - title: "Plan"
+          text: "Understand scope, context and stakeholders."
+          typical: ""
+        - title: "Assess"
+          text: "Review policies, practices and evidence."
+          typical: ""
+        - title: "Analyse"
+          text: "Identify gaps, risks and opportunities."
+          typical: ""
+        - title: "Recommend"
+          text: "Provide a practical improvement plan."
+          typical: ""
+        - title: "Support"
+          text: "Capacity building and ongoing guidance."
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "Value we create"
+        items:
+        - "Stronger ESG governance and performance"
+        - "Better stakeholder trust and social licence to operate"
+        - "Alignment with global best practices"
+        - "Reduced social and reputational risks"
+        - "Long-term sustainable value for business and society"
+    - type: "standards"
+      value:
+        heading: "Standards and frameworks"
+        standards:
+        - number: "ISO 26000"
+          name: "Guidance on social responsibility: seven core subjects"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "esg-assurance-and-verification"
+        - "ecovadis-advisory-and-readiness"
+        - "sustainability-advisory"
+    - type: "qa"
+      value:
+        questions: []
+    - type: "contact"
+      value:
+        action_label: "Request a quote"
+        heading: "Tell us what you need"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  ecovadis-advisory-and-readiness:
+    # T63 (D107): India team ESG brochure, page 9 (Mikin, Dec 17, 2026).
+    source:
+    - "ESG brochures.zip, page 9"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Understand EcoVadis requirements, assess current performance and prepare for the EcoVadis assessment."
+    card_caption: "EcoVadis readiness"
+    intro: "Strengthen performance, build resilience. We support organizations in understanding EcoVadis requirements, assessing current performance and implementing improvements to enhance sustainability practices and readiness for the EcoVadis assessment. TIC is not EcoVadis and does not give an EcoVadis rating."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Our key services"
+        text: "<ul><li><b>Gap assessment.</b> Assess current practices against the EcoVadis methodology and requirements.</li><li><b>Action plan development.</b> Define priority actions to address gaps and strengthen performance.</li><li><b>Policy and documentation support.</b> Develop and enhance policies, processes and supporting evidence.</li><li><b>ESG data management.</b> Support in data collection, validation and system readiness.</li><li><b>Supplier sustainability support.</b> Guidance for supplier engagement and data management.</li><li><b>Mock assessment and review.</b> Internal review to evaluate readiness and identify improvement areas.</li><li><b>Capacity building.</b> Training and workshops for teams on EcoVadis requirements and best practices.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "Our approach"
+        steps:
+        - title: "Understand"
+          text: "Review requirements and the current state."
+          typical: ""
+        - title: "Assess"
+          text: "Identify gaps and improvement opportunities."
+          typical: ""
+        - title: "Develop"
+          text: "Create the action plan and strengthen documentation."
+          typical: ""
+        - title: "Implement"
+          text: "Support execution and capacity building."
+          typical: ""
+        - title: "Review"
+          text: "Monitor progress and continuous improvement."
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "Value we create"
+        items:
+        - "Better ESG performance and disclosure"
+        - "Improved readiness for the EcoVadis assessment"
+        - "Stronger supplier engagement"
+        - "Better risk management and business resilience"
+        - "Long-term value for stakeholders and business growth"
+    - type: "standards"
+      value:
+        heading: "Standards and frameworks"
+        standards:
+        - number: "EcoVadis"
+          name: "Environment; labour and human rights; ethics; sustainable procurement"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "iso-26000-due-diligence"
+        - "sustainability-advisory"
+        - "integrated-sustainability-solutions"
+    - type: "qa"
+      value:
+        questions: []
+    - type: "contact"
+      value:
+        action_label: "Request a quote"
+        heading: "Tell us what you need"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  integrated-sustainability-solutions:
+    # T63 (D107): India team ESG brochure, page 10 (Mikin, Dec 17, 2026).
+    source:
+    - "ESG brochures.zip, page 10"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "CBAM, product footprints, EPDs, responsible sourcing and sustainable operations, from compliance to competitiveness."
+    card_caption: "Integrated solutions"
+    intro: "From compliance to competitiveness. An integrated set of sustainability solutions to help organizations manage regulatory requirements, strengthen supply chain resilience and create long-term value."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Our key services"
+        text: "<ul><li><b>CBAM advisory and support.</b> Assessment of CBAM applicability, emissions data management and reporting readiness for EU compliance.</li><li><b>Product carbon footprint (PCF).</b> Cradle-to-gate and cradle-to-grave assessment to support product sustainability and market access.</li><li><b>Environmental Product Declaration (EPD).</b> Support in LCA studies and the preparation of EPDs as per ISO 14025.</li><li><b>Supplier sustainability and responsible sourcing.</b> Assessment of supplier ESG practices, capacity building and supply chain transparency.</li><li><b>Sustainable operations advisory.</b> Resource efficiency, energy and water management, waste management and circular economy solutions.</li><li><b>ESG data management and reporting.</b> Data collection, validation and reporting support aligned with global frameworks and regulatory requirements.</li><li><b>Capacity building and training.</b> Sector-specific training and workshops for internal teams and supply chain partners.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "Our approach"
+        steps:
+        - title: "Assess"
+          text: "Understand requirements and the current state."
+          typical: ""
+        - title: "Develop"
+          text: "Design solutions tailored to your business."
+          typical: ""
+        - title: "Implement"
+          text: "Support execution and capacity building."
+          typical: ""
+        - title: "Monitor"
+          text: "Track progress and ensure compliance."
+          typical: ""
+        - title: "Improve"
+          text: "Identify new opportunities and enhance performance."
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "Value we create"
+        items:
+        - "Regulatory readiness and compliance"
+        - "Stronger and more transparent supply chains"
+        - "Better operational efficiency and cost savings"
+        - "Better market access and customer confidence"
+        - "Long-term competitiveness and sustainable growth"
+    - type: "standards"
+      value:
+        heading: "Standards and frameworks"
+        standards:
+        - number: "EU CBAM"
+          name: "Carbon Border Adjustment Mechanism"
+        - number: "ISO 14025"
+          name: "Environmental Product Declarations (EPD)"
+        - number: "ISO 14067"
+          name: "Product carbon footprint"
+        - number: "GHG Protocol"
+          name: "Product and Supply Chain Accounting"
+        - number: "GPP"
+          name: "Green Public Procurement: sustainable procurement criteria"
+        - number: "SBTi"
+          name: "Science Based Targets initiative: value chain emissions"
+        - number: "Responsible supply chain standards"
+          name: "Supplier ESG expectations"
+        - number: "UN SDGs"
+          name: "Sustainable Development Goals"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "life-cycle-assessment"
+        - "ghg-accounting-and-carbon-footprinting"
+        - "esg-assurance-and-verification"
     - type: "qa"
       value:
         questions: []

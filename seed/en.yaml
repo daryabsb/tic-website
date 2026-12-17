@@ -148,12 +148,21 @@ services:
       summary: "Awareness and internal-auditor courses, classroom and online, with dates, prices and the certificate you receive. Training is general knowledge and has no bearing on any TIC inspection or certification decision."
       link_label: "Course catalogue"
     - slug: "sustainability"
-      title: "Sustainability advisory · ESG assurance"
+      title: "Sustainability"
       group: "sustainability"
-      summary: "Two separate pages and two separate teams: advisory helps you prepare; assurance verifies — never on data our advisory team prepared."
+      summary: "Advisory helps you prepare; assurance reviews — never on data our advisory team prepared. Eight services, each on its own page."
+      link_label: "All sustainability services"
+      # T63 (D107): the eight services of the India team's ESG brochures (Mikin, Dec 17,
+      # 2026). The two first slugs are the pages of T43, now with the brochure text.
       services:
-        - {slug: "sustainability-advisory", title: "Sustainability advisory (ESG, GHG accounting, life cycle assessment, EcoVadis readiness, ISO 26000)"}
-        - {slug: "esg-assurance-and-verification", title: "ESG assurance and verification"}
+        - {slug: "sustainability-advisory", title: "ESG advisory"}
+        - {slug: "esg-assurance-and-verification", title: "ESG assurance and verification support"}
+        - {slug: "sustainability-reporting-and-disclosure", title: "Sustainability reporting and disclosure"}
+        - {slug: "ghg-accounting-and-carbon-footprinting", title: "GHG accounting and carbon footprinting"}
+        - {slug: "life-cycle-assessment", title: "Life cycle assessment (LCA)"}
+        - {slug: "iso-26000-due-diligence", title: "ISO 26000 independent due diligence"}
+        - {slug: "ecovadis-advisory-and-readiness", title: "EcoVadis advisory and readiness"}
+        - {slug: "integrated-sustainability-solutions", title: "Integrated sustainability solutions"}
 
 # The Pre-shipment Inspection page (design B-Service-PSI.dc.html). Bracketed values are
 # placeholders the inspection services head owes. The contact person, the review date
@@ -290,6 +299,38 @@ industries:
 # TIC's posts. What Baghdad has not confirmed stays [bracketed]. The questions and
 # answers are the old pages' own, carried over (house words: "TIC", "Program"); the
 # Baghdad office reviews each before launch.
+# The Sustainability hub in the top menu, after CoC Programs (T63, D107; Mikin and Cion,
+# Dec 17, 2026). Text from the India team's ESG brochures, pages 2 and 11. Until Mikin and
+# Cion answer (accreditation, contact, photos): "verification support", no phone or
+# email of the brochure, no brochure photo, no "across India" or "leading".
+sustainability:
+  slug: "sustainability"
+  title: "Sustainability"
+  intro: "From ESG ambition to measurable business value: practical, credible and independent sustainability solutions for organizations building a more responsible, resilient and transparent business."
+  sections:
+    - heading: "Advisory"
+      text: "Strategy, measurement and improvement. We support your sustainability journey with practical strategies, data-driven insights and implementation support to improve environmental, social and governance performance."
+      tiles:
+        - {page: "sustainability-advisory", icon: "strategy"}
+        - {page: "sustainability-reporting-and-disclosure", icon: "report"}
+        - {page: "ghg-accounting-and-carbon-footprinting", icon: "carbon"}
+        - {page: "life-cycle-assessment", icon: "cycle"}
+        - {page: "ecovadis-advisory-and-readiness", icon: "rating"}
+        - {page: "integrated-sustainability-solutions", icon: "globe"}
+    - heading: "Assurance and verification support"
+      text: "Evidence for trust. An independent review of your sustainability data, disclosures and claims, within the applicable engagement requirements and our scope of competence."
+      tiles:
+        - {page: "esg-assurance-and-verification", icon: "assurance"}
+        - {page: "iso-26000-due-diligence", icon: "people"}
+  separation_note: "Advisory and assurance are separate services with separate teams. Our assurance team never reviews data that our advisory team prepared."
+  why_heading: "Why choose us"
+  why_points:
+    - {title: "Established TIC foundation.", text: "A strong heritage in testing, inspection and certification."}
+    - {title: "Expanded capabilities.", text: "Integrated sustainability and ESG solutions."}
+    - {title: "Industry expertise.", text: "We serve diverse industries."}
+    - {title: "Practical approach.", text: "Solutions tailored to business needs and regulatory requirements."}
+    - {title: "Committed partner.", text: "Long-term value for businesses, people and the planet."}
+
 programs:
   slug: "programs"
   title: "Certificate of Conformity (CoC) Programs"
