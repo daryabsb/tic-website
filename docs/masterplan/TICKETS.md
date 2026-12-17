@@ -89,6 +89,7 @@ Destination: ticqc.com live on the new stack, five gates passed. Open, unblocked
 | 60 | ✅ (Dec 17, D104) **Careers: the full job description of each role** (Roopa Chaurasia, Teams, Dec 17) — an optional rich-text description per role, opened under the role on the page; the seed fills Roopa's role from her JD. Done when: staging shows the Sales Manager role with a "Full job description" line that opens the full text; the Apply link still chooses the role. Task: Roopa's admin login (Darya). | — |
 | 61 | ✅ (Dec 17, D105) **Careers: HR's two numbers** (Roopa Chaurasia, Teams, Dec 17) — "removed after 3 months" and "kept for 6 months" in place of the two "[n]". Done when: staging Careers shows both and no "[n]". | — |
 | 62 | ✅ (Dec 17, D106) **Menu: CoC Programs** — a menu title for the programs hub; the page keeps its full title. Done when: staging header and phone menu show "CoC Programs"; the programs page title is the full name. | — |
+| 63 | ✅ (Dec 17, D107) **Sustainability hub and the eight ESG service pages** (Mikin, Cion, Dec 17) — the hub in the top menu after CoC Programs with an icon tile per service; eight pages from the brochures; provisional wording until Mikin and Cion answer. Done when: staging menu shows Sustainability; the hub shows 8 tiles with icons; the 8 pages are live; the header fits at 1280 to 1920 px. | — |
 
 ## Launch
 

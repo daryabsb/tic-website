@@ -251,6 +251,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ct:hover .ct__c { color: var(--tic-red); }
 .ct__n { font-family: var(--font-display); font-weight: 600; font-size: 16px; text-transform: uppercase; color: var(--tic-white); }
 .ct__m { font-size: 13px; color: var(--tic-hairline); }
+/* T63 (D107): the Sustainability tiles: the programs tile with an icon and the service name */
+.ct--esg { min-height: 240px; }
+.ct--esg .ct__icon { position: relative; flex: none; margin-bottom: auto; color: var(--tic-white); }
+.ct__t { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.15; text-transform: uppercase; color: var(--tic-white); margin-top: 20px; }
+.ct--esg:hover .ct__t, .ct--esg:hover .ct__icon { color: var(--tic-red); }
+.esg-lead { max-width: 72ch; margin: 0; color: var(--tic-charcoal); }
+.esg-note { max-width: 72ch; margin: 0; padding-bottom: 40px; }
 /* Address plate: stands where a map would be. No map script, so it loads in mainland China. */
 .addr { position: relative; background: var(--tic-black); color: var(--tic-white); padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: 300px; overflow: hidden; }
 .addr > :not(.tiles) { position: relative; }
@@ -576,6 +583,7 @@ a.mark { text-decoration: none; color: inherit; }
 .band__text--home { flex-basis: 360px; gap: 20px; }
 .band__figs { flex: 2 1 520px; }
 .band__points { flex: 2 1 520px; gap: 12px; color: var(--tic-hairline); }
+.band__points b { font-weight: 600; color: var(--tic-white); } /* T63: a point's title */
 
 /* Home: the link list, the featured program, the offices, section links, timeline. */
 .links { gap: 64px; }

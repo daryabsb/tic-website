@@ -3107,3 +3107,28 @@ msgstr "طلب عام"
 #: templates/careers/careers_page.html
 msgid "Full job description"
 msgstr "الوصف الوظيفي الكامل"
+
+#: apps/services/models.py T63 icons of the Sustainability tiles
+msgid "Strategy (chart)"
+msgstr "الاستراتيجية (مخطط)"
+
+msgid "Assurance (shield)"
+msgstr "التأكيد (درع)"
+
+msgid "Report (document)"
+msgstr "التقرير (مستند)"
+
+msgid "Carbon (CO2 cloud)"
+msgstr "الكربون (سحابة CO2)"
+
+msgid "Life cycle (arrows)"
+msgstr "دورة الحياة (أسهم)"
+
+msgid "People (social)"
+msgstr "الأفراد (اجتماعي)"
+
+msgid "Rating (medal)"
+msgstr "التقييم (وسام)"
+
+msgid "Globe (trade)"
+msgstr "الكرة الأرضية (تجارة)"

@@ -359,3 +359,110 @@ class ServicePage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: DJ008
                 _("Standards"), self.fact_standards, _("standards"), self.fact_standards_note
             ),
         ]
+
+
+# -- the Sustainability hub (T63, D107) ----------------------------------------------
+
+ESG_ICONS = [
+    ("strategy", _("Strategy (chart)")),
+    ("assurance", _("Assurance (shield)")),
+    ("report", _("Report (document)")),
+    ("carbon", _("Carbon (CO2 cloud)")),
+    ("cycle", _("Life cycle (arrows)")),
+    ("people", _("People (social)")),
+    ("rating", _("Rating (medal)")),
+    ("globe", _("Globe (trade)")),
+]
+
+
+class EsgTileBlock(blocks.StructBlock):
+    page = blocks.PageChooserBlock(label=_("service page"), page_type="services.ServicePage")
+    icon = blocks.ChoiceBlock(label=_("icon"), choices=ESG_ICONS)
+
+    class Meta:
+        icon = "pick"
+        label = _("Service tile")
+
+
+class EsgSectionBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(label=_("heading"), max_length=80)
+    text = blocks.TextBlock(label=_("text"), max_length=400, required=False)
+    tiles = blocks.ListBlock(EsgTileBlock(), label=_("tiles"), default=[])
+
+    class Meta:
+        icon = "list-ul"
+        label = _("Section")
+
+
+class EsgPointBlock(blocks.StructBlock):
+    title = blocks.CharBlock(label=_("title"), max_length=60)
+    text = blocks.CharBlock(label=_("text"), max_length=200, required=False)
+
+    class Meta:
+        icon = "tick"
+        label = _("Point")
+
+
+class SustainabilityPage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: DJ008 (Page gives __str__)
+    """The Sustainability hub in the top menu (T63, D107; Mikin and Cion, Dec 17, 2026):
+    a tile for each sustainability service, an icon and its name, in two sections
+    (advisory; assurance and verification), like the CoC programs hub. The service
+    pages stay under Services > Sustainability, so the request form, routing and the
+    industry cards keep their group."""
+
+    sections = StreamField([("section", EsgSectionBlock())], blank=True, verbose_name=_("sections"))
+    separation_note = models.CharField(
+        _("separation note"),
+        max_length=300,
+        blank=True,
+        help_text=_("Under the tiles: advisory and assurance are kept apart (proposal 01)."),
+    )
+    why_heading = models.CharField(_("'why us' heading"), max_length=80, blank=True)
+    why_points = StreamField(
+        [("point", EsgPointBlock())], blank=True, verbose_name=_("'why us' points")
+    )
+
+    parent_page_types = ["pages.HomePage"]
+    subpage_types: list[str] = []
+    max_count_per_parent = 1
+    template = "services/sustainability_page.html"
+
+    override_translatable_fields = _translatable(
+        "intro",
+        "header_image_alt",
+        "header_caption",
+        "sections",
+        "separation_note",
+        "why_heading",
+        "why_points",
+        synchronised=("header_image",),
+    )
+
+    content_panels = [
+        *Page.content_panels,
+        FieldPanel("intro"),
+        _header_panel(),
+        FieldPanel("sections"),
+        FieldPanel("separation_note"),
+        MultiFieldPanel([FieldPanel("why_heading"), FieldPanel("why_points")], heading=_("Why us")),
+    ]
+    search_fields = [*Page.search_fields, index.SearchField("intro")]
+
+    class Meta:
+        verbose_name = _("sustainability hub")
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        context["esg_sections"] = [
+            {
+                "heading": block.value["heading"],
+                "text": block.value["text"],
+                "tiles": [
+                    {"page": tile["page"].specific, "icon": tile["icon"]}
+                    for tile in block.value["tiles"]
+                    if tile["page"] is not None and tile["page"].live
+                ],
+            }
+            for block in self.sections
+        ]
+        return context

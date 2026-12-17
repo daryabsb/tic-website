@@ -101,6 +101,7 @@ class HomePage(DescribedPage, ScriptNormalisationMixin, Page):
         "services.ServiceIndexPage",
         "industries.IndustryIndexPage",
         "programs.ProgramIndexPage",
+        "services.SustainabilityPage",
         "news.NewsIndexPage",
         "offices.OfficeIndexPage",
         "verify.VerifyPage",
