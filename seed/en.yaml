@@ -863,8 +863,8 @@ careers:
       job_type: "full_time"
       closing: null
       summary: "Business development and sales for our sustainability services: sustainability frameworks (BRSR, GRI, TCFD), product carbon footprint, life cycle assessment (LCA) and GHG reporting. A bachelor's or master's degree in business, marketing, environmental management or a related field, and 4 to 7 years in sales or business development, preferably in sustainability."
-      # T60 (D104): the full job description from JD_Sustainability Sales.docx; "TIC
-      # Quality Control" for "TICQC"; spaces and hyphens fixed, nothing else changed.
+      # T60 (D104): the full job description from JD_Sustainability Sales.docx, with the
+      # house name (the file has the short web name); spaces and hyphens fixed, nothing else.
       description: >-
         <p>TIC Quality Control is seeking a dynamic and results-oriented business development and sales professional for our sustainability portfolio. This role will focus on expanding client relationships, identifying new opportunities, and driving revenue growth for services including sustainability frameworks (BRSR, GRI, TCFD), product carbon footprint analysis, life cycle assessments (LCA), and GHG reporting. Experience: minimum 4 years.</p>
         <h3>Key responsibilities</h3>
