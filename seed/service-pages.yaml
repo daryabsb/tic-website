@@ -8,6 +8,11 @@
 #   the page does not draw it. `source` names the current pages the text is from.
 # - A service of en.yaml that is not here has no text on the current site: it stays a
 #   draft.
+# - `retired`: service pages the seed made that the content no longer has; the seed
+#   unpublishes them while no person has saved them, and redirects.csv sends their
+#   address on (T64).
+retired:
+- "integrated-sustainability-solutions"
 groups:
   testing:
     intro: "TIC Quality Control offers testing for food and agricultural products, electrical and electronic items, hard goods and toys, textiles and clothes, cosmetics and hygiene products, oil and gas, and minerals and metals."
@@ -979,127 +984,41 @@ service_pages:
       value:
         owner: ""
   sustainability-advisory:
-    # T63 (D107): India team ESG brochure, page 3 (Mikin, Dec 17, 2026).
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
     source:
-    - "ESG brochures.zip, page 3"
+    - "Sustainability website content v2.docx"
     brochure: true  # rewrites a page the seed made with older text (D107)
     talk_label: "Talk to our sustainability team"
-    summary: "ESG strategy, measurement and improvement: practical strategies, data-driven insights and implementation support."
-    card_caption: "ESG advisory"
-    intro: "Strategy, measurement and improvement. We support your sustainability journey with practical strategies, data-driven insights and implementation support to improve environmental, social and governance performance."
+    summary: "Materiality, policies, roles and targets."
+    card_caption: "ESG strategy"
+    intro: "Turn scattered initiatives into an ESG strategy that your board can oversee and your teams can deliver."
     parts:
     - type: "what_it_is"
       value:
-        heading: "Our key services"
-        text: "<ul><li><b>ESG strategy and governance.</b> Materiality, governance, policies and target setting.</li><li><b>GHG accounting and decarbonization.</b> GHG inventories, reduction pathways and net-zero roadmaps (SBTi).</li><li><b>SBTi target setting and net-zero roadmaps.</b> Science-based targets and transition plans.</li><li><b>Life cycle assessment (LCA).</b> Product, process and project LCA (ISO 14040/44).</li><li><b>Sustainability reporting.</b> BRSR, GRI, ISSB, CDP and other disclosures.</li><li><b>Supply chain and social compliance advisory.</b> Responsible sourcing, human rights, labour practices and supply chain due diligence.</li><li><b>Resource efficiency.</b> Energy, water, waste and circular economy strategies.</li></ul>"
+        heading: "Set the direction, assign the ownership"
+        text: "<p>Many organizations already do good things: an energy project here, a safety campaign there. What is often missing is a clear view of which topics matter most, who is accountable and how progress is measured. We help you build that structure, linked to business risk and opportunity and sized to your organization.</p><p><b>What we deliver</b></p><ul><li>ESG maturity and gap assessment against peer practice, customer requirements and applicable regulation.</li><li>Materiality assessment, including double materiality where required, with structured stakeholder input.</li><li>Governance design: board and committee oversight, roles, escalation and review calendar.</li><li>Policy development covering environment, human rights, labour, ethics and responsible sourcing.</li><li>Targets and KPIs with baselines, owners and data sources.</li><li>Roadmap of prioritized actions over one to five years.</li></ul>"
     - type: "who_needs_it"
       value:
         heading: ""
         items: []
     - type: "how_it_works"
       value:
-        heading: "Our approach"
+        heading: "How we work"
         steps:
-        - title: "Assess"
-          text: "Understand your context and priorities."
+        - title: "Discover"
+          text: "Interviews and document review"
           typical: ""
-        - title: "Develop"
-          text: "Create practical and tailored solutions."
+        - title: "Prioritize"
+          text: "Materiality and risk"
           typical: ""
-        - title: "Implementation support"
-          text: "Provide data-driven insights and roadmaps."
+        - title: "Design"
+          text: "Governance, policies, KPIs"
           typical: ""
-        - title: "Monitor and improve"
-          text: "Track progress and drive continuous improvement."
-          typical: ""
-    - type: "documents"
-      value:
-        heading: ""
-        items: []
-    - type: "what_you_get"
-      value:
-        heading: "Value we create"
-        items:
-        - "Clearer ESG strategy and priorities"
-        - "Data-driven decisions"
-        - "Improved resource efficiency and cost savings"
-        - "Stronger stakeholder trust"
-        - "Progress towards net-zero and long-term value"
-    - type: "standards"
-      value:
-        heading: "Standards and frameworks"
-        standards:
-        - number: "GRI"
-          name: "GRI Standards"
-        - number: "ISSB"
-          name: "ISSB Standards"
-        - number: "CDP"
-          name: "CDP disclosure"
-        - number: "SBTi"
-          name: "Science Based Targets initiative"
-        - number: "BRSR"
-          name: "Business Responsibility and Sustainability Reporting (India)"
-        - number: "UN SDGs"
-          name: "Sustainable Development Goals"
-        - number: "TCFD"
-          name: "Task Force on Climate-related Financial Disclosures"
-    - type: "where"
-      value:
-        heading: ""
-        text: ""
-    - type: "related"
-      value:
-        pages:
-        - "sustainability-reporting-and-disclosure"
-        - "ghg-accounting-and-carbon-footprinting"
-        - "esg-assurance-and-verification"
-    - type: "qa"
-      value:
-        questions: []
-    - type: "contact"
-      value:
-        action_label: "Request a quote"
-        heading: "Tell us what you need"
-        schema: "quote"
-    - type: "reviewed"
-      value:
-        owner: ""
-  esg-assurance-and-verification:
-    # T63 (D107): India team ESG brochure, page 4 (Mikin, Dec 17, 2026).
-    source:
-    - "ESG brochures.zip, page 4"
-    brochure: true  # rewrites a page the seed made with older text (D107)
-    talk_label: "Talk to our sustainability team"
-    summary: "Independent review of sustainability data, disclosures and claims, within the applicable engagement requirements."
-    card_caption: "ESG assurance"
-    intro: "Evidence for trust. Our independent assurance and verification support enhances the credibility, transparency and reliability of your sustainability data, disclosures and claims, within the applicable engagement requirements and our scope of competence. Our assurance team never reviews data that our advisory team prepared."
-    parts:
-    - type: "what_it_is"
-      value:
-        heading: "Our key services"
-        text: "<ul><li><b>GHG data verification support.</b> Verification support for organizational GHG emissions data and statements, as applicable.</li><li><b>Sustainability and ESG report assurance support.</b> Independent assurance support for sustainability reports and disclosures (for example BRSR, GRI, ISSB, CDP) under the applicable assurance engagements.</li><li><b>Product carbon footprint verification support.</b> Assessment and verification support for product carbon footprint information and related environmental claims, where applicable.</li><li><b>Environmental data verification support.</b> Energy, water, waste and other environmental performance data.</li><li><b>Supplier and social compliance audits.</b> Independent audits of labour practices, ethical sourcing and supply chain compliance.</li><li><b>ISO 26000 independent due diligence.</b> Independent due diligence of alignment with ISO 26000 social responsibility principles, frameworks and disclosures.</li><li><b>CBAM emissions verification support.</b> Support for exporters in assessing and preparing emissions information for CBAM requirements.</li></ul>"
-    - type: "who_needs_it"
-      value:
-        heading: ""
-        items: []
-    - type: "how_it_works"
-      value:
-        heading: "Our approach"
-        steps:
         - title: "Plan"
-          text: "Define scope, criteria and objectives."
+          text: "Roadmap and budget inputs"
           typical: ""
-        - title: "Assess"
-          text: "Review data, systems and evidence."
-          typical: ""
-        - title: "Verify"
-          text: "Perform verification procedures."
-          typical: ""
-        - title: "Conclude"
-          text: "Evaluate findings and draw conclusions."
-          typical: ""
-        - title: "Report"
-          text: "Provide the independent assurance report."
+        - title: "Embed"
+          text: "Workshops and first review"
           typical: ""
     - type: "documents"
       value:
@@ -1107,130 +1026,24 @@ service_pages:
         items: []
     - type: "what_you_get"
       value:
-        heading: "Value we create"
+        heading: "What you receive"
+        sample_caption: ""
         items:
-        - "Greater credibility and stakeholder trust"
-        - "Reliable and transparent data"
-        - "Support for regulatory and investor expectations"
-        - "Improved risk management"
-        - "Enhanced reputation and long-term value"
+        - "Gap assessment report, materiality matrix, governance charter, policy set, KPI dictionary and implementation roadmap."
     - type: "standards"
       value:
-        heading: "Standards and frameworks"
+        heading: "Frameworks we draw on"
         standards:
-        - number: "GHG Protocol"
-          name: "Corporate and Product Accounting"
-        - number: "ISO 14064-1"
-          name: "Organizational GHG quantification"
-        - number: "ISO 14064-3"
-          name: "Principles and requirements for verification and validation"
-        - number: "ISO 14067"
-          name: "Product carbon footprint"
-        - number: "ISO 14025"
-          name: "Environmental Product Declarations (methodology)"
-        - number: "AA1000"
-          name: "Stakeholder engagement, materiality and assurance"
-        - number: "ISAE 3000"
-          name: "Assurance engagements"
-        - number: "ISAE 3410"
-          name: "Assurance engagements on GHG statements"
-        - number: "ISO 26000"
-          name: "Social responsibility"
-        - number: "EU CBAM"
-          name: "Carbon Border Adjustment Mechanism"
-    - type: "where"
-      value:
-        heading: ""
-        text: ""
-    - type: "related"
-      value:
-        pages:
-        - "iso-26000-due-diligence"
-        - "ghg-accounting-and-carbon-footprinting"
-        - "sustainability-advisory"
-    - type: "qa"
-      value:
-        questions: []
-    - type: "contact"
-      value:
-        action_label: "Request a quote"
-        heading: "Tell us what you need"
-        schema: "quote"
-    - type: "reviewed"
-      value:
-        owner: ""
-  sustainability-reporting-and-disclosure:
-    # T63 (D107): India team ESG brochure, page 5 (Mikin, Dec 17, 2026).
-    source:
-    - "ESG brochures.zip, page 5"
-    brochure: true  # rewrites a page the seed made with older text (D107)
-    talk_label: "Talk to our sustainability team"
-    summary: "Sustainability reports and disclosures that meet regulatory requirements and stakeholder expectations."
-    card_caption: "Reporting and disclosure"
-    intro: "From data to decisions. We help organizations prepare high-quality sustainability reports and disclosures that meet regulatory requirements, respond to stakeholder expectations and communicate their impact with clarity and credibility."
-    parts:
-    - type: "what_it_is"
-      value:
-        heading: "Our key services"
-        text: "<ul><li><b>BRSR reporting support.</b> End-to-end support for BRSR (Core and Comprehensive) as per SEBI requirements.</li><li><b>GRI reporting.</b> Preparation of sustainability reports as per the GRI Standards.</li><li><b>ISSB / IFRS S1 and S2 readiness.</b> Gap assessment and reporting support aligned with ISSB requirements.</li><li><b>CDP disclosure support.</b> Support for the Climate, Water and Forests questionnaires.</li><li><b>ESG data management.</b> Data collection, validation, analysis and performance tracking.</li><li><b>Disclosure benchmarking.</b> Peer benchmarking and gap analysis against global best practices.</li><li><b>Stakeholder communication.</b> Support in developing clear, compelling and credible narratives for stakeholders.</li></ul>"
-    - type: "who_needs_it"
-      value:
-        heading: ""
-        items: []
-    - type: "how_it_works"
-      value:
-        heading: "Our approach"
-        steps:
-        - title: "Assess"
-          text: "Understand requirements and the current state."
-          typical: ""
-        - title: "Collect"
-          text: "Gather and validate data."
-          typical: ""
-        - title: "Develop"
-          text: "Prepare disclosures and narratives."
-          typical: ""
-        - title: "Review"
-          text: "Ensure quality, compliance and alignment."
-          typical: ""
-        - title: "Deliver"
-          text: "Final report and management readiness."
-          typical: ""
-    - type: "documents"
-      value:
-        heading: ""
-        items: []
-    - type: "what_you_get"
-      value:
-        heading: "Value we create"
-        items:
-        - "Regulatory compliance and reduced risk"
-        - "Higher credibility with stakeholders"
-        - "Better access to capital and investor confidence"
-        - "Data-driven decision-making"
-        - "Stronger brand reputation and long-term value"
-    - type: "standards"
-      value:
-        heading: "Standards and frameworks"
-        standards:
-        - number: "BRSR"
-          name: "SEBI (India)"
         - number: "GRI"
           name: "GRI Standards"
         - number: "ISSB"
-          name: "ISSB Standards (IFRS S1 and S2)"
-        - number: "CDP"
-          name: "Climate, Water, Forests"
+          name: "IFRS S1 and S2"
+        - number: "BRSR"
+          name: "BRSR and the NGRBC principles"
         - number: "UN SDGs"
           name: "Sustainable Development Goals"
-        - number: "TCFD"
-          name: "Climate-related Financial Disclosures"
-        - number: "SASB"
-          name: "Sustainability Accounting Standards Board"
-        - number: "TNFD"
-          name: "Taskforce on Nature-related Financial Disclosures"
         - number: "ISO 26000"
-          name: "Social responsibility guidance"
+          name: "Guidance on social responsibility"
     - type: "where"
       value:
         heading: ""
@@ -1238,56 +1051,60 @@ service_pages:
     - type: "related"
       value:
         pages:
-        - "sustainability-advisory"
-        - "esg-assurance-and-verification"
         - "ghg-accounting-and-carbon-footprinting"
+        - "sustainability-reporting-and-disclosure"
+        - "iso-20400-sustainable-procurement"
     - type: "qa"
       value:
-        questions: []
+        questions:
+        - question: "Where should a first-time company start?"
+          answer: "<p>With a short gap assessment and materiality exercise. They stop you spending effort on topics that matter little to your stakeholders.</p>"
+        - question: "Do we need a sustainability department?"
+          answer: "<p>Not necessarily. Clear owners in operations, HR, procurement and finance, with one coordinator, is often enough to begin.</p>"
     - type: "contact"
       value:
-        action_label: "Request a quote"
-        heading: "Tell us what you need"
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
         schema: "quote"
     - type: "reviewed"
       value:
         owner: ""
   ghg-accounting-and-carbon-footprinting:
-    # T63 (D107): India team ESG brochure, page 6 (Mikin, Dec 17, 2026).
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
     source:
-    - "ESG brochures.zip, page 6"
+    - "Sustainability website content v2.docx"
     brochure: true  # rewrites a page the seed made with older text (D107)
     talk_label: "Talk to our sustainability team"
-    summary: "Measure and manage greenhouse gas emissions across operations, value chains and products."
+    summary: "Scope 1, 2 and 3 inventories and product footprints."
     card_caption: "GHG accounting"
-    intro: "Measure today, enable a low-carbon tomorrow. We help organizations measure, analyse and manage their greenhouse gas emissions across operations, value chains and products, for informed decisions and a credible transition to a low-carbon future."
+    intro: "Organizational and product carbon footprints built on traceable data and documented methods."
     parts:
     - type: "what_it_is"
       value:
-        heading: "Our key services"
-        text: "<ul><li><b>Organizational GHG accounting.</b> Measurement and reporting of Scope 1, 2 and 3 emissions in line with recognized standards and methodologies.</li><li><b>Product carbon footprint (PCF).</b> Assessment of product life cycle emissions to support low-carbon product development and communication.</li><li><b>GHG reduction opportunities.</b> Identification of emission hotspots and recommendations for reduction and decarbonization pathways.</li><li><b>Net-zero pathway development.</b> Support in setting science-informed targets and developing transition strategies.</li><li><b>GHG data management.</b> Data collection, calculation tools and systems for accurate and consistent reporting.</li><li><b>Value chain (Scope 3) assessment.</b> Support in assessing upstream and downstream emissions across the value chain.</li><li><b>Capacity building and training.</b> Training and workshops on GHG accounting, reporting and decarbonization strategies.</li></ul>"
+        heading: "Measure today. Enable a low-carbon tomorrow."
+        text: "<p>A credible climate program starts with a reliable inventory. We help you set boundaries, find the data, select emission factors and calculate emissions in a way that can be repeated next year and examined by an independent verifier.</p><p><b>What we deliver</b></p><ul><li>Organizational inventory for Scope 1, Scope 2 (location and market based) and Scope 3.</li><li>Scope 3 screening to find the upstream and downstream categories that dominate your footprint.</li><li>Product carbon footprint (PCF), cradle-to-gate or cradle-to-grave.</li><li>Hotspot analysis and a ranked list of reduction opportunities.</li><li>Data management tools: collection templates, calculation workbook and an inventory management plan.</li></ul>"
     - type: "who_needs_it"
       value:
         heading: ""
         items: []
     - type: "how_it_works"
       value:
-        heading: "Our approach"
+        heading: "How we work"
         steps:
         - title: "Assess"
-          text: "Understand boundaries, requirements and data sources."
+          text: "Boundaries and data sources"
           typical: ""
         - title: "Measure"
-          text: "Collect data and calculate emissions."
+          text: "Collect and calculate"
           typical: ""
-        - title: "Analyse"
-          text: "Identify hotspots and reduction opportunities."
+        - title: "Analyze"
+          text: "Hotspots"
           typical: ""
         - title: "Develop"
-          text: "Set targets and a roadmap."
+          text: "Reduction options"
           typical: ""
         - title: "Report"
-          text: "Prepare the GHG inventory and insights."
+          text: "Inventory and insights"
           typical: ""
     - type: "documents"
       value:
@@ -1295,35 +1112,20 @@ service_pages:
         items: []
     - type: "what_you_get"
       value:
-        heading: "Value we create"
+        heading: "What you receive"
+        sample_caption: ""
         items:
-        - "Credible and accurate GHG data"
-        - "Actionable insights for emission reduction"
-        - "Support for regulatory and investor expectations"
-        - "Better resource efficiency and cost savings"
-        - "Contribution to net-zero and a sustainable future"
+        - "GHG inventory report, calculation workbook with emission factor register, inventory management plan and hotspot summary."
     - type: "standards"
       value:
-        heading: "Standards and frameworks"
+        heading: "Standards"
         standards:
         - number: "GHG Protocol"
-          name: "Corporate Accounting and Reporting Standard"
-        - number: "GHG Protocol"
-          name: "Product Life Cycle Accounting and Reporting Standard"
+          name: "Corporate, Scope 3 and Product Standards"
         - number: "ISO 14064-1"
-          name: "Organizational GHG quantification"
-        - number: "ISO 14064-3"
-          name: "Principles and requirements for verification and validation"
+          name: "Organizational GHG inventories"
         - number: "ISO 14067"
-          name: "Product carbon footprint"
-        - number: "ISO 14025"
-          name: "Environmental Product Declarations (methodology)"
-        - number: "SBTi"
-          name: "Science Based Targets initiative"
-        - number: "TCFD"
-          name: "Climate-related Financial Disclosures"
-        - number: "UN SDGs"
-          name: "Sustainable Development Goals"
+          name: "Carbon footprint of products"
     - type: "where"
       value:
         heading: ""
@@ -1331,56 +1133,145 @@ service_pages:
     - type: "related"
       value:
         pages:
+        - "net-zero-and-sbti-roadmaps"
         - "life-cycle-assessment"
-        - "sustainability-reporting-and-disclosure"
-        - "esg-assurance-and-verification"
+        - "ghg-data-verification"
     - type: "qa"
       value:
-        questions: []
+        questions:
+        - question: "Which data do we need?"
+          answer: "<p>Fuel and electricity records, refrigerant top-ups, process data, purchase and logistics data, travel and waste. We start with what you have and record the assumptions.</p>"
+        - question: "Is Scope 3 compulsory?"
+          answer: "<p>It depends on the framework, customer or target you are working to. A screening is a sensible first step in every case.</p>"
     - type: "contact"
       value:
-        action_label: "Request a quote"
-        heading: "Tell us what you need"
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  net-zero-and-sbti-roadmaps:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Science-based targets and transition plans."
+    card_caption: "Net-zero"
+    intro: "Science-based targets and transition roadmaps grounded in your operations and investment cycle."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "A target you can explain, a plan you can deliver"
+        text: "<p>A net-zero announcement without a costed pathway invites questions. We help you set near-term and long-term targets, model the levers available and sequence them against budgets, asset replacement and supplier readiness.</p><p><b>What we deliver</b></p><ul><li>Baseline review and target boundary definition.</li><li>Science-based target options aligned with the applicable SBTi criteria.</li><li>Abatement pathway: efficiency, renewable electricity, fuel switching, process change and supplier engagement.</li><li>Marginal abatement cost view to rank actions.</li><li>Transition plan with milestones, owners and climate-related risk considerations.</li><li>Submission preparation for SBTi, where you choose to apply.</li></ul><p>Target validation is carried out by SBTi's own validation process, not by TIC.</p>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Baseline"
+          text: "Confirm inventory"
+          typical: ""
+        - title: "Model"
+          text: "Scenarios and levers"
+          typical: ""
+        - title: "Set"
+          text: "Targets"
+          typical: ""
+        - title: "Plan"
+          text: "Roadmap and investment"
+          typical: ""
+        - title: "Track"
+          text: "Annual review"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Target options paper, pathway model, transition roadmap and submission pack."
+    - type: "standards"
+      value:
+        heading: "Standards and frameworks"
+        standards:
+        - number: "SBTi"
+          name: "SBTi standards and sector guidance"
+        - number: "GHG Protocol"
+          name: "Corporate Standard"
+        - number: "ISO 14064-1"
+          name: "Organizational GHG inventories"
+        - number: "IFRS S2"
+          name: "Climate-related disclosures"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "ghg-accounting-and-carbon-footprinting"
+        - "resource-efficiency-and-circularity"
+        - "sustainability-reporting-and-disclosure"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Can smaller companies set science-based targets?"
+          answer: "<p>Yes. SBTi offers a simplified route for eligible small and medium enterprises.</p>"
+        - question: "Do offsets count?"
+          answer: "<p>Science-based pathways put deep reduction first. Carbon credits do not replace the reductions a target requires.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
         schema: "quote"
     - type: "reviewed"
       value:
         owner: ""
   life-cycle-assessment:
-    # T63 (D107): India team ESG brochure, page 7 (Mikin, Dec 17, 2026).
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
     source:
-    - "ESG brochures.zip, page 7"
+    - "Sustainability website content v2.docx"
     brochure: true  # rewrites a page the seed made with older text (D107)
     talk_label: "Talk to our sustainability team"
-    summary: "The environmental impacts of products, services and processes across the whole life cycle."
-    card_caption: "Life cycle assessment"
-    intro: "Understand, improve, create impact. We help organizations assess the environmental impacts of their products, services and processes across the entire life cycle, for data-driven decisions, product innovation and a more sustainable value chain."
+    summary: "Impacts from raw material to end of life."
+    card_caption: "LCA and EPD"
+    intro: "Life cycle assessment for better product decisions, and preparation support for Environmental Product Declarations."
     parts:
     - type: "what_it_is"
       value:
-        heading: "Our key services"
-        text: "<ul><li><b>Product LCA studies.</b> Cradle-to-grave LCA for products and services as per ISO 14040/44.</li><li><b>Process and operational LCA.</b> Assessment of the environmental impacts of processes and operations.</li><li><b>Comparative LCA.</b> Comparison of alternative materials, technologies or scenarios to support decisions.</li><li><b>LCA for sustainability reporting.</b> LCA support for ESG reporting, product disclosures and regulatory requirements.</li><li><b>LCA advisory and interpretation.</b> Insights and recommendations to reduce environmental impacts and improve sustainability performance.</li><li><b>Sector-specific LCA.</b> Tailored LCA support for manufacturing, chemicals, automotive, packaging, food and beverage, consumer goods and more.</li></ul>"
+        heading: "Understand. Improve. Create impact."
+        text: "<p>LCA shows where a product's environmental impact really sits, from raw materials through manufacturing, distribution and use to end of life. We use it to compare design choices and to prepare the documentation an EPD requires. EPD verification and registration are carried out by verifiers and program operators approved for that purpose, not by TIC.</p><p><b>What we deliver</b></p><ul><li>Product, process and comparative LCA to ISO 14040 and ISO 14044.</li><li>Data collection from your sites and key suppliers.</li><li>Product Category Rules (PCR) selection and gap review.</li><li>EPD preparation: LCA report and draft declaration following ISO 14025 (and EN 15804 for construction products).</li><li>Liaison with your chosen program operator and verifier.</li><li>Eco-design recommendations.</li></ul>"
     - type: "who_needs_it"
       value:
-        heading: ""
-        items: []
+        heading: "Sectors"
+        items:
+        - "Manufacturing, chemicals, construction materials, automotive, packaging, food and beverage and consumer goods."
     - type: "how_it_works"
       value:
-        heading: "Our approach"
+        heading: "How we work"
         steps:
         - title: "Define"
-          text: "Goal, scope and system boundaries."
+          text: "Goal, scope, functional unit"
           typical: ""
         - title: "Collect"
-          text: "Gather and validate data."
+          text: "Inventory data"
           typical: ""
-        - title: "Analyse"
-          text: "Model and assess environmental impacts."
+        - title: "Analyze"
+          text: "Model impacts"
           typical: ""
         - title: "Interpret"
-          text: "Identify hotspots and improvement opportunities."
+          text: "Hotspots and options"
           typical: ""
         - title: "Report"
-          text: "Clear insights and actionable recommendations."
+          text: "LCA and EPD draft"
           typical: ""
     - type: "documents"
       value:
@@ -1388,31 +1279,22 @@ service_pages:
         items: []
     - type: "what_you_get"
       value:
-        heading: "Value we create"
+        heading: "What you receive"
+        sample_caption: ""
         items:
-        - "Data-driven sustainability decisions"
-        - "Reduced environmental impacts"
-        - "Support for innovation and eco-design"
-        - "Regulatory readiness and market access"
-        - "Stronger brand reputation and customer trust"
+        - "LCA report, hotspot analysis, improvement options and, where in scope, a verification-ready EPD draft."
     - type: "standards"
       value:
-        heading: "Standards and frameworks"
+        heading: "Standards"
         standards:
         - number: "ISO 14040"
-          name: "Principles and framework for LCA"
+          name: "LCA principles and framework"
         - number: "ISO 14044"
-          name: "Requirements and guidelines for LCA"
-        - number: "ISO 14067"
-          name: "Product carbon footprint"
+          name: "LCA requirements and guidelines"
         - number: "ISO 14025"
-          name: "Environmental Product Declarations (methodology)"
-        - number: "PEF / OEF"
-          name: "Product and Organisation Environmental Footprint (EU)"
-        - number: "GHG Protocol"
-          name: "Product-level carbon footprint studies"
-        - number: "UN SDGs"
-          name: "Sustainable Development Goals"
+          name: "Environmental declarations"
+        - number: "EN 15804"
+          name: "EPDs for construction products"
     - type: "where"
       value:
         heading: ""
@@ -1421,55 +1303,59 @@ service_pages:
       value:
         pages:
         - "ghg-accounting-and-carbon-footprinting"
-        - "integrated-sustainability-solutions"
-        - "sustainability-advisory"
+        - "carbon-footprint-and-claims-review"
+        - "resource-efficiency-and-circularity"
     - type: "qa"
       value:
-        questions: []
+        questions:
+        - question: "Is an LCA the same as an EPD?"
+          answer: "<p>No. The LCA is the study. An EPD is a standardized, independently verified declaration based on it.</p>"
+        - question: "How long does it take?"
+          answer: "<p>It depends mainly on data availability and the number of products. We confirm a schedule after a data readiness check.</p>"
     - type: "contact"
       value:
-        action_label: "Request a quote"
-        heading: "Tell us what you need"
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
         schema: "quote"
     - type: "reviewed"
       value:
         owner: ""
-  iso-26000-due-diligence:
-    # T63 (D107): India team ESG brochure, page 8 (Mikin, Dec 17, 2026).
+  sustainability-reporting-and-disclosure:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
     source:
-    - "ESG brochures.zip, page 8"
+    - "Sustainability website content v2.docx"
     brochure: true  # rewrites a page the seed made with older text (D107)
     talk_label: "Talk to our sustainability team"
-    summary: "Independent due diligence of alignment with the ISO 26000 social responsibility principles."
-    card_caption: "ISO 26000"
-    intro: "Assess, understand, strengthen. Independent due diligence to assess alignment with the ISO 26000 social responsibility principles and to strengthen your sustainability practices, governance and stakeholder value. ISO 26000 is guidance: it is not a certification standard, and this service gives no certificate."
+    summary: "BRSR, GRI, ISSB and CDP."
+    card_caption: "Reporting"
+    intro: "Clear, consistent reports for regulators, investors and customers: BRSR, GRI, ISSB and CDP."
     parts:
     - type: "what_it_is"
       value:
-        heading: "Our key services"
-        text: "<ul><li><b>Gap assessment.</b> Assess current practices against the ISO 26000 core subjects and principles.</li><li><b>Independent due diligence.</b> Objective review of policies, systems, processes and evidence.</li><li><b>Stakeholder engagement review.</b> Assess stakeholder identification, engagement approaches and material issues.</li><li><b>Social responsibility integration.</b> Evaluate how social responsibility is part of strategy, governance and operations.</li><li><b>Risk and opportunity assessment.</b> Identify key social, environmental and governance risks and opportunities.</li><li><b>Improvement roadmap.</b> Practical recommendations to strengthen alignment with ISO 26000.</li><li><b>Capacity building.</b> Training and workshops on ISO 26000 principles and implementation.</li></ul>"
+        heading: "From data to decisions"
+        text: "<p>Good reporting is mostly good data management. We help you identify what you must disclose, set up collection and controls, and write a report that says what you did, what you have not yet done and what comes next.</p><p><b>BRSR in brief.</b> BRSR is SEBI's sustainability reporting format for the top 1,000 listed entities by market capitalization. BRSR Core is a subset of KPIs across nine attributes: GHG footprint, water, energy, circularity, employee wellbeing and safety, gender diversity, inclusive development, fairness with customers and suppliers, and openness of business. Value chain disclosure is voluntary for the top 250 from FY 2025-26.</p><p><b>What we deliver</b></p><ul><li>BRSR support, Comprehensive and Core.</li><li>GRI-based sustainability reports.</li><li>ISSB / IFRS S1 and S2 readiness gap assessment.</li><li>CDP questionnaire support.</li><li>ESG data management and internal controls.</li><li>Benchmarking and stakeholder communication.</li></ul>"
     - type: "who_needs_it"
       value:
         heading: ""
         items: []
     - type: "how_it_works"
       value:
-        heading: "Our approach"
+        heading: "How we work"
         steps:
-        - title: "Plan"
-          text: "Understand scope, context and stakeholders."
-          typical: ""
         - title: "Assess"
-          text: "Review policies, practices and evidence."
+          text: "Requirements"
           typical: ""
-        - title: "Analyse"
-          text: "Identify gaps, risks and opportunities."
+        - title: "Collect"
+          text: "And validate data"
           typical: ""
-        - title: "Recommend"
-          text: "Provide a practical improvement plan."
+        - title: "Develop"
+          text: "Disclosures"
           typical: ""
-        - title: "Support"
-          text: "Capacity building and ongoing guidance."
+        - title: "Review"
+          text: "Quality and consistency"
+          typical: ""
+        - title: "Deliver"
+          text: "Report and management briefing"
           typical: ""
     - type: "documents"
       value:
@@ -1477,19 +1363,938 @@ service_pages:
         items: []
     - type: "what_you_get"
       value:
-        heading: "Value we create"
+        heading: "What you receive"
+        sample_caption: ""
         items:
-        - "Stronger ESG governance and performance"
-        - "Better stakeholder trust and social licence to operate"
-        - "Alignment with global best practices"
-        - "Reduced social and reputational risks"
-        - "Long-term sustainable value for business and society"
+        - "Disclosure gap matrix, data templates, draft report or questionnaire responses and a data-control action list."
     - type: "standards"
       value:
-        heading: "Standards and frameworks"
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "sustainability-advisory"
+        - "ghg-accounting-and-carbon-footprinting"
+        - "esg-assurance-and-verification"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Can you also assure our report?"
+          answer: "<p>Not if we helped prepare it. For BRSR Core, SEBI expects the assessment or assurance provider to be free of conflicts, including from advisory services to the same entity.</p>"
+        - question: "We are unlisted. Why report?"
+          answer: "<p>Customers, lenders and investors often ask for the same information. A voluntary report answers many requests at once.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  ecovadis-advisory-and-readiness:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Policies, actions and evidence."
+    card_caption: "EcoVadis"
+    intro: "Prepare for your EcoVadis assessment with real improvements and well-organized evidence."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Strengthen performance. Build resilience."
+        text: "<p>EcoVadis assesses companies on four themes: Environment, Labour and Human Rights, Ethics, and Sustainable Procurement. Scores rest on documented policies, actions and results. We help you see what is missing and build it properly. TIC is an independent adviser, not part of EcoVadis, and cannot guarantee a score or medal.</p><p><b>What we deliver</b></p><ul><li>Gap assessment against the EcoVadis methodology.</li><li>Prioritized action plan.</li><li>Policy and procedure development.</li><li>Evidence library and KPI data preparation.</li><li>Mock assessment before submission.</li><li>Scorecard review and re-assessment plan.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Understand"
+          text: "Your questionnaire profile"
+          typical: ""
+        - title: "Assess"
+          text: "Gaps"
+          typical: ""
+        - title: "Develop"
+          text: "Actions and documents"
+          typical: ""
+        - title: "Implement"
+          text: "With your teams"
+          typical: ""
+        - title: "Review"
+          text: "Results and next cycle"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Gap report, action tracker, document templates, evidence index and training for process owners."
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "responsible-supply-chain"
+        - "iso-20400-sustainable-procurement"
+        - "sustainability-advisory"
+    - type: "qa"
+      value:
+        questions:
+        - question: "When should we start?"
+          answer: "<p>Several months before submission where possible, because actions and results need time to produce evidence.</p>"
+        - question: "We already have a score. Can you help?"
+          answer: "<p>Yes. We work from your scorecard's strengths and improvement areas.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  responsible-supply-chain:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Supplier risk, engagement and due diligence."
+    card_caption: "Supply chain"
+    intro: "Build supplier sustainability programs covering human rights, labour, environment and ethics."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Know your suppliers. Reduce your risk."
+        text: "<p>Much of a company's environmental and social risk sits with suppliers. We help you map that exposure, set expectations, engage suppliers fairly and respond to customer due diligence requirements.</p><p><b>What we deliver</b></p><ul><li>Supply chain mapping and risk segmentation.</li><li>Supplier code of conduct.</li><li>Self-assessment questionnaires and scoring.</li><li>Human rights and environmental due diligence process design.</li><li>Corrective action and supplier development plans.</li><li>Supplier workshops.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Map"
+          text: "Spend and risk"
+          typical: ""
+        - title: "Set"
+          text: "Expectations"
+          typical: ""
+        - title: "Engage"
+          text: "Suppliers"
+          typical: ""
+        - title: "Assess"
+          text: "Performance"
+          typical: ""
+        - title: "Improve"
+          text: "Corrective actions"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Risk heat map, supplier code, assessment toolkit, due diligence procedure and dashboard template."
+    - type: "standards"
+      value:
+        heading: "References"
         standards:
+        - number: "OECD"
+          name: "Due Diligence Guidance for Responsible Business Conduct"
+        - number: "UNGPs"
+          name: "UN Guiding Principles on Business and Human Rights"
+        - number: "ILO"
+          name: "ILO core conventions"
         - number: "ISO 26000"
-          name: "Guidance on social responsibility: seven core subjects"
+          name: "Guidance on social responsibility"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "iso-20400-sustainable-procurement"
+        - "social-and-ethical-audits"
+        - "ecovadis-advisory-and-readiness"
+    - type: "qa"
+      value:
+        questions:
+        - question: "How is this different from a supplier audit?"
+          answer: "<p>Advisory designs the program. Audits check individual suppliers against agreed criteria.</p>"
+        - question: "How many suppliers should we start with?"
+          answer: "<p>Start with those that combine high spend, business criticality and high risk.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  iso-20400-sustainable-procurement:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Embed sustainability in how you buy."
+    card_caption: "ISO 20400"
+    intro: "Implementation support for ISO 20400, the international guidance standard on sustainable procurement."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Make every purchase support your strategy"
+        text: "<p>ISO 20400 shows how to integrate sustainability into procurement policy, organization and the buying process. It is a guidance standard, so it is not used for certification. We help you apply it and measure your alignment.</p><p><b>Benefits.</b> Lower supply risk, consistent supplier expectations, better whole-life value and stronger evidence for EcoVadis and customer questionnaires.</p><p><b>What we deliver</b></p><ul><li>Procurement maturity and gap assessment.</li><li>Sustainable procurement policy and strategy.</li><li>Category risk and opportunity prioritization.</li><li>Sustainability criteria for specifications, tenders, evaluation and contracts, including whole-life cost.</li><li>Supplier performance KPIs and review routines.</li><li>Buyer training.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Understand"
+          text: "Spend and drivers"
+          typical: ""
+        - title: "Assess"
+          text: "Current practice"
+          typical: ""
+        - title: "Design"
+          text: "Policy and criteria"
+          typical: ""
+        - title: "Integrate"
+          text: "Into sourcing steps"
+          typical: ""
+        - title: "Review"
+          text: "Results"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Alignment assessment, policy, category priority matrix, tender criteria library and KPI scorecard."
+    - type: "standards"
+      value:
+        heading: "Standards"
+        standards:
+        - number: "ISO 20400"
+          name: "Sustainable procurement, guidance"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "responsible-supply-chain"
+        - "ecovadis-advisory-and-readiness"
+        - "sustainability-advisory"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Can we be certified to ISO 20400?"
+          answer: "<p>No. We can provide a documented assessment of alignment, which is not a certificate.</p>"
+        - question: "Does it raise purchase costs?"
+          answer: "<p>Not necessarily. Whole-life costing often shows savings from energy, durability and waste.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  cbam-readiness:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Emissions data for EU-bound goods."
+    card_caption: "CBAM"
+    intro: "Installation-level monitoring and calculation support for exporters affected by the EU Carbon Border Adjustment Mechanism."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Get your emissions data ready for your EU buyer"
+        text: "<p>CBAM covers cement, iron and steel, aluminum, fertilizers, hydrogen and electricity, including certain downstream goods listed in the regulation. The definitive period began on 1 January 2026. Where actual embedded emissions are declared, they must be verified by a verifier accredited by an EU or EEA national accreditation body. TIC is not an accredited CBAM verifier. We prepare you for that verification.</p><p><b>What we deliver</b></p><ul><li>Applicability check by product (CN code).</li><li>Monitoring plan development.</li><li>Embedded emissions calculation, including precursors.</li><li>Data and evidence pack with traceable records.</li><li>Readiness review to find gaps before the accredited verifier arrives.</li><li>Training for plant, finance and export teams.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Screen"
+          text: "Products and processes"
+          typical: ""
+        - title: "Plan"
+          text: "Monitoring"
+          typical: ""
+        - title: "Calculate"
+          text: "Emissions"
+          typical: ""
+        - title: "Test"
+          text: "Readiness"
+          typical: ""
+        - title: "Hand over"
+          text: "To your accredited verifier"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Applicability note, monitoring plan, calculation workbook, evidence index and gap log."
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "ghg-accounting-and-carbon-footprinting"
+        - "life-cycle-assessment"
+        - "responsible-supply-chain"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Can TIC issue a CBAM verification report?"
+          answer: "<p>No. That must come from an accredited CBAM verifier.</p>"
+        - question: "Why act now?"
+          answer: "<p>The first annual declaration for 2026 imports is due by 30 September 2027, and your buyer will need your data well before that.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  resource-efficiency-and-circularity:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Energy, water, waste and materials."
+    card_caption: "Resource efficiency"
+    intro: "Energy, water, waste and materials programs that cut environmental impact and operating cost."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Use less, waste less, recover more"
+        text: "<p>Efficiency is often the quickest route from sustainability ambition to financial result. We review how resources flow through your sites, find losses and rank practical measures by benefit, cost and effort.</p><p><b>What we deliver</b></p><ul><li>Energy, water and waste assessments.</li><li>Material flow mapping.</li><li>Circularity opportunities: reduce, reuse, recycle and recover.</li><li>Savings estimates and business cases.</li><li>Monitoring KPIs.</li><li>Extended Producer Responsibility data readiness, where applicable.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Baseline"
+          text: "Consumption data"
+          typical: ""
+        - title: "Survey"
+          text: "Site walk-through"
+          typical: ""
+        - title: "Identify"
+          text: "Measures"
+          typical: ""
+        - title: "Prioritize"
+          text: "By return"
+          typical: ""
+        - title: "Monitor"
+          text: "Savings"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Resource baseline, opportunity register, action plan and monitoring template."
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "ghg-accounting-and-carbon-footprinting"
+        - "net-zero-and-sbti-roadmaps"
+        - "edge-green-building-advisory"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Is this a statutory energy audit?"
+          answer: "<p>Not unless expressly agreed. Where law requires a certified or accredited energy auditor, that requirement applies separately.</p>"
+        - question: "What savings can we expect?"
+          answer: "<p>That depends on your site and starting point. We estimate only after reviewing your data.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  edge-green-building-advisory:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Resource-efficient building design."
+    card_caption: "EDGE"
+    intro: "Advisory support for owners, developers and project teams considering EDGE certification."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Design buildings that use less from day one"
+        text: "<p>EDGE (Excellence in Design for Greater Efficiencies) is a green building system developed by IFC, a member of the World Bank Group. The EDGE App compares a design with a local baseline for energy, water and embodied energy in materials. Certification is awarded through EDGE certification providers; TIC's role here is advisory.</p><p><b>EDGE levels</b></p><ul><li>EDGE Certified: at least 20% projected savings in energy, water and embodied energy in materials.</li><li>EDGE Advanced: certified requirements plus at least 40% energy savings.</li><li>EDGE Zero Carbon: builds on Advanced with qualifying renewables or offsets under the applicable rules.</li></ul><p><b>What we deliver</b></p><ul><li>Suitability and gap assessment.</li><li>Preliminary EDGE App modeling.</li><li>Design optimization recommendations.</li><li>Documentation tracker and evidence checklist.</li><li>Coordination through design and construction.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: "Who it is for"
+        items:
+        - "Residential, offices, retail, hotels, hospitals, schools and other building types covered by the EDGE rules."
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Screen"
+          text: "Building type and stage"
+          typical: ""
+        - title: "Model"
+          text: "Baseline and options"
+          typical: ""
+        - title: "Optimize"
+          text: "Measures"
+          typical: ""
+        - title: "Document"
+          text: "Evidence"
+          typical: ""
+        - title: "Support"
+          text: "Audit and final review"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: ""
+        sample_caption: ""
+        items: []
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "resource-efficiency-and-circularity"
+        - "life-cycle-assessment"
+        - "net-zero-and-sbti-roadmaps"
+    - type: "qa"
+      value:
+        questions:
+        - question: "When should we involve you?"
+          answer: "<p>At concept or early design, when changes cost least.</p>"
+        - question: "What do you need from us?"
+          answer: "<p>Drawings, location, occupancy, HVAC, lighting, water fixture and material details, and the project schedule.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  ppwr-advisory:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "EU packaging compliance readiness."
+    card_caption: "PPWR"
+    intro: "Readiness support for the EU Packaging and Packaging Waste Regulation, Regulation (EU) 2025/40."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Is your packaging ready for the EU market?"
+        text: "<p>PPWR has applied since 12 August 2026 to packaging placed on the EU market, including packaging around imported goods. Indian and Gulf exporters can expect EU customers to ask for material data, test evidence and conformity documents. We help you find the gaps and assemble the file.</p><p><b>Requirements to check now</b></p><ul><li>Heavy metals: lead, cadmium, mercury and hexavalent chromium together must not exceed 100 mg/kg.</li><li>PFAS in food-contact packaging: limits of 25 ppb for any targeted PFAS, 250 ppb for the sum of targeted PFAS and 50 ppm including polymeric PFAS.</li><li>Technical documentation and EU declaration of conformity, drawn up by the manufacturer and kept for 5 years (10 for reusable packaging).</li></ul><p><b>What we deliver</b></p><ul><li>Role and applicability mapping: manufacturer, supplier, importer or producer.</li><li>Packaging inventory and supplier data collection.</li><li>Gap assessment and test plan for restricted substances.</li><li>Technical file preparation and draft declaration for your signature.</li><li>Recyclability, recycled content and minimization roadmap for later deadlines.</li><li>EPR data readiness for the Member States where you sell.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Map"
+          text: "Products and roles"
+          typical: ""
+        - title: "Collect"
+          text: "Packaging data"
+          typical: ""
+        - title: "Test"
+          text: "Plan and evidence"
+          typical: ""
+        - title: "Document"
+          text: "Technical file"
+          typical: ""
+        - title: "Plan"
+          text: "Future obligations"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Applicability note, packaging data register, gap log, technical file index and action plan."
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "life-cycle-assessment"
+        - "resource-efficiency-and-circularity"
+        - "responsible-supply-chain"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Does TIC sign the declaration of conformity?"
+          answer: "<p>No. The manufacturer draws it up and takes responsibility for it.</p>"
+        - question: "We are not in the EU. Are we affected?"
+          answer: "<p>Very likely if your packaged goods are sold there, because your EU customer needs your data to show compliance.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  eudr-readiness:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Deforestation-free due diligence."
+    card_caption: "EUDR"
+    intro: "Readiness support for the EU Deforestation Regulation for producers, exporters and their EU customers."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Show that your commodities are deforestation-free"
+        text: "<p>EUDR covers cattle, cocoa, coffee, oil palm, rubber, soya and wood, and listed derived products. It applies from 30 December 2026 for large and medium operators, and from 30 June 2027 for most micro and small operators. Products must be deforestation-free after 31 December 2020 and legally produced.</p><p><b>What we deliver</b></p><ul><li>Product scope screening by customs code.</li><li>Supply chain mapping to plot of production.</li><li>Geolocation and legality data collection.</li><li>Risk assessment and mitigation procedure.</li><li>Due diligence information pack for your EU operator.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Screen"
+          text: "Products"
+          typical: ""
+        - title: "Map"
+          text: "Suppliers and plots"
+          typical: ""
+        - title: "Collect"
+          text: "Evidence"
+          typical: ""
+        - title: "Assess"
+          text: "Risk"
+          typical: ""
+        - title: "Maintain"
+          text: "Updates"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Scope note, supplier data templates, risk assessment and due diligence procedure."
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "responsible-supply-chain"
+        - "ppwr-advisory"
+        - "social-and-ethical-audits"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Do you certify products as deforestation-free?"
+          answer: "<p>No. We help you build the evidence. Legal responsibility stays with the operator.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  climate-risk-and-ifrs-s2:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Risks, scenarios and disclosure."
+    card_caption: "Climate risk"
+    intro: "Physical and transition risk assessment, scenario analysis and disclosure readiness."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Understand what climate change means for your business"
+        text: "<p>Heat, flooding, water stress, carbon pricing and changing customer demand can affect assets, supply and revenue. We help you identify material risks and opportunities and describe them in line with IFRS S2, which builds on the TCFD recommendations.</p><p><b>What we deliver</b></p><ul><li>Risk and opportunity register.</li><li>Site-level physical risk screening.</li><li>Scenario analysis.</li><li>Financial effect estimation with your finance team.</li><li>Adaptation and transition actions.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Identify"
+          text: "Risks"
+          typical: ""
+        - title: "Screen"
+          text: "Sites and value chain"
+          typical: ""
+        - title: "Analyze"
+          text: "Scenarios"
+          typical: ""
+        - title: "Integrate"
+          text: "Risk management"
+          typical: ""
+        - title: "Disclose"
+          text: "Readiness"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Risk register, scenario paper, action plan and disclosure gap matrix."
+    - type: "standards"
+      value:
+        heading: "Standards"
+        standards:
+        - number: "IFRS S2"
+          name: "Climate-related disclosures"
+        - number: "TCFD"
+          name: "Task Force on Climate-related Financial Disclosures recommendations"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "net-zero-and-sbti-roadmaps"
+        - "sustainability-reporting-and-disclosure"
+        - "sustainability-advisory"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Is scenario analysis only for large companies?"
+          answer: "<p>No. The depth can be matched to your size and exposure.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  water-stewardship:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Water balance, footprint and risk."
+    card_caption: "Water"
+    intro: "Water footprint, water balance and stewardship planning for sites and supply chains."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Manage water as a business risk"
+        text: "<p>Water stress can interrupt production and strain community relations. We help you measure where water comes from and goes, and act where it matters most.</p><p><b>What we deliver</b></p><ul><li>Site water balance.</li><li>Water footprint with reference to ISO 14046.</li><li>Water risk screening.</li><li>Reduction, reuse and recharge options.</li><li>Targets and monitoring.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Measure"
+          text: "Flows"
+          typical: ""
+        - title: "Assess"
+          text: "Risk and impact"
+          typical: ""
+        - title: "Identify"
+          text: "Options"
+          typical: ""
+        - title: "Plan"
+          text: "Targets"
+          typical: ""
+        - title: "Track"
+          text: "Performance"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Water balance, footprint summary and stewardship plan."
+    - type: "standards"
+      value:
+        heading: "Standards"
+        standards:
+        - number: "ISO 14046"
+          name: "Water footprint"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "resource-efficiency-and-circularity"
+        - "life-cycle-assessment"
+        - "environmental-data-verification"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Which sectors benefit most?"
+          answer: "<p>Food and beverage, agriculture, textiles, chemicals and metals are common starting points.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  epr-and-carbon-market:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "India compliance readiness."
+    card_caption: "EPR and CCTS"
+    intro: "Data and compliance readiness for Extended Producer Responsibility and the Carbon Credit Trading Scheme (CCTS)."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Stay ready for India's environmental market rules"
+        text: "<p>Producers, importers and brand owners can have EPR duties for plastic packaging and other waste streams. Certain industrial sectors have obligations under CCTS. We help you confirm what applies and organize the data. TIC is not an accredited carbon verification agency under CCTS.</p><p><b>What we deliver</b></p><ul><li>Applicability review.</li><li>Obligation and data gap assessment.</li><li>EPR data and documentation support.</li><li>CCTS emissions data and monitoring readiness.</li><li>Compliance calendar.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How we work"
+        steps:
+        - title: "Screen"
+          text: "Obligations"
+          typical: ""
+        - title: "Assess"
+          text: "Data"
+          typical: ""
+        - title: "Prepare"
+          text: "Records"
+          typical: ""
+        - title: "Submit"
+          text: "Support"
+          typical: ""
+        - title: "Review"
+          text: "Annually"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Applicability note, data templates, compliance calendar and action plan."
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "ghg-accounting-and-carbon-footprinting"
+        - "ppwr-advisory"
+        - "resource-efficiency-and-circularity"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Do you issue EPR or carbon credit certificates?"
+          answer: "<p>No. These are issued through the official schemes.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  aa1000-sustainability-assurance:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "AccountAbility-licensed assurance."
+    card_caption: "AA1000"
+    intro: "Assurance under the AA1000 Assurance Standard (AA1000AS v3) by an AccountAbility-licensed AA1000 Assurance Provider."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "AA1000 assurance for reports stakeholders can trust"
+        text: "<p>TIC Quality Control Pvt Ltd (India) is an AccountAbility-licensed AA1000 Assurance Provider, licence 001-229.</p><p>AA1000AS looks beyond the numbers. It evaluates how far an organization follows the AA1000 AccountAbility Principles and, where agreed, how reliable its sustainability performance information is.</p><p><b>The four principles</b></p><ul><li>Inclusivity: people have a say in decisions that affect them.</li><li>Materiality: decision-makers identify and focus on the topics that matter.</li><li>Responsiveness: the organization acts transparently on material topics.</li><li>Impact: actions and their effects are monitored, measured and accounted for.</li></ul><p><b>Choose your engagement</b></p><ul><li>Type 1: adherence to the four principles.</li><li>Type 2: adherence to the principles, plus the reliability and quality of specified performance information.</li><li>Level of assurance: moderate or high, agreed before work begins.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How an engagement runs"
+        steps:
+        - title: "Accept"
+          text: "Independence and scope"
+          typical: ""
+        - title: "Plan"
+          text: "Type, level and materiality"
+          typical: ""
+        - title: "Assess"
+          text: "Principles and data"
+          typical: ""
+        - title: "Conclude"
+          text: "Findings"
+          typical: ""
+        - title: "Report"
+          text: "Assurance statement"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "AA1000AS assurance statement with conclusions and recommendations, and a management report."
+    - type: "standards"
+      value:
+        heading: "Standards"
+        standards:
+        - number: "AA1000AS v3"
+          name: "AA1000 Assurance Standard"
+        - number: "AA1000AP"
+          name: "AA1000 AccountAbility Principles"
     - type: "where"
       value:
         heading: ""
@@ -1498,75 +2303,82 @@ service_pages:
       value:
         pages:
         - "esg-assurance-and-verification"
-        - "ecovadis-advisory-and-readiness"
-        - "sustainability-advisory"
+        - "sustainability-reporting-and-disclosure"
+        - "ghg-data-verification"
     - type: "qa"
       value:
-        questions: []
+        questions:
+        - question: "Can it be combined with other standards?"
+          answer: "<p>Yes. It can complement GRI reporting and, where agreed, other assurance standards.</p>"
+        - question: "Can you assure a report you helped write?"
+          answer: "<p>No. We keep advisory and assurance separate.</p>"
     - type: "contact"
       value:
-        action_label: "Request a quote"
-        heading: "Tell us what you need"
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
         schema: "quote"
     - type: "reviewed"
       value:
         owner: ""
-  ecovadis-advisory-and-readiness:
-    # T63 (D107): India team ESG brochure, page 9 (Mikin, Dec 17, 2026).
+  ghg-data-verification:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
     source:
-    - "ESG brochures.zip, page 9"
+    - "Sustainability website content v2.docx"
     brochure: true  # rewrites a page the seed made with older text (D107)
     talk_label: "Talk to our sustainability team"
-    summary: "Understand EcoVadis requirements, assess current performance and prepare for the EcoVadis assessment."
-    card_caption: "EcoVadis readiness"
-    intro: "Strengthen performance, build resilience. We support organizations in understanding EcoVadis requirements, assessing current performance and implementing improvements to enhance sustainability practices and readiness for the EcoVadis assessment. TIC is not EcoVadis and does not give an EcoVadis rating."
+    summary: "Organizational emissions statements."
+    card_caption: "GHG verification"
+    intro: "Independent, non-accredited verification of organizational GHG statements with reference to ISO 14064-3."
     parts:
     - type: "what_it_is"
       value:
-        heading: "Our key services"
-        text: "<ul><li><b>Gap assessment.</b> Assess current practices against the EcoVadis methodology and requirements.</li><li><b>Action plan development.</b> Define priority actions to address gaps and strengthen performance.</li><li><b>Policy and documentation support.</b> Develop and enhance policies, processes and supporting evidence.</li><li><b>ESG data management.</b> Support in data collection, validation and system readiness.</li><li><b>Supplier sustainability support.</b> Guidance for supplier engagement and data management.</li><li><b>Mock assessment and review.</b> Internal review to evaluate readiness and identify improvement areas.</li><li><b>Capacity building.</b> Training and workshops for teams on EcoVadis requirements and best practices.</li></ul>"
+        heading: "Emissions figures others can rely on"
+        text: "<p>We test whether your GHG statement is complete, consistent and supported by evidence. This helps before publication, for customer requests and for internal or board confidence. It is not an accredited verification; where a scheme requires one, you will need an accredited body.</p><p><b>What we examine</b></p><ul><li>Boundaries and completeness of sources.</li><li>Methods and emission factors.</li><li>Activity data traced to invoices, meters and logs.</li><li>Calculations and consolidation.</li><li>Data controls and uncertainty.</li></ul>"
     - type: "who_needs_it"
       value:
         heading: ""
         items: []
     - type: "how_it_works"
       value:
-        heading: "Our approach"
+        heading: "How an engagement runs"
         steps:
-        - title: "Understand"
-          text: "Review requirements and the current state."
+        - title: "Plan"
+          text: "Scope, criteria, assurance level, materiality"
           typical: ""
         - title: "Assess"
-          text: "Identify gaps and improvement opportunities."
+          text: "Risks and systems"
           typical: ""
-        - title: "Develop"
-          text: "Create the action plan and strengthen documentation."
+        - title: "Verify"
+          text: "Sampling and site checks"
           typical: ""
-        - title: "Implement"
-          text: "Support execution and capacity building."
+        - title: "Conclude"
+          text: "Findings and corrections"
           typical: ""
-        - title: "Review"
-          text: "Monitor progress and continuous improvement."
+        - title: "Report"
+          text: "Verification statement"
           typical: ""
     - type: "documents"
       value:
-        heading: ""
-        items: []
+        heading: "What we need from you"
+        items:
+        - "GHG inventory report."
+        - "Calculation files."
+        - "Source records."
+        - "Organization chart."
+        - "Site list."
+        - "Any previous verification."
     - type: "what_you_get"
       value:
-        heading: "Value we create"
+        heading: "What you receive"
+        sample_caption: ""
         items:
-        - "Better ESG performance and disclosure"
-        - "Improved readiness for the EcoVadis assessment"
-        - "Stronger supplier engagement"
-        - "Better risk management and business resilience"
-        - "Long-term value for stakeholders and business growth"
+        - "Findings log, verification statement stating scope, criteria, level of assurance and non-accredited status, and a management letter with improvements."
     - type: "standards"
       value:
-        heading: "Standards and frameworks"
+        heading: "Standards"
         standards:
-        - number: "EcoVadis"
-          name: "Environment; labour and human rights; ethics; sustainable procurement"
+        - number: "ISO 14064-3"
+          name: "Verification and validation of GHG statements"
     - type: "where"
       value:
         heading: ""
@@ -1574,56 +2386,60 @@ service_pages:
     - type: "related"
       value:
         pages:
-        - "iso-26000-due-diligence"
-        - "sustainability-advisory"
-        - "integrated-sustainability-solutions"
+        - "ghg-accounting-and-carbon-footprinting"
+        - "environmental-data-verification"
+        - "esg-assurance-and-verification"
     - type: "qa"
       value:
-        questions: []
+        questions:
+        - question: "Limited or reasonable assurance?"
+          answer: "<p>Reasonable assurance involves more testing and gives a higher level of confidence. We agree the level before we start.</p>"
+        - question: "Can you verify an inventory you prepared?"
+          answer: "<p>No. Another organization must verify it.</p>"
     - type: "contact"
       value:
-        action_label: "Request a quote"
-        heading: "Tell us what you need"
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
         schema: "quote"
     - type: "reviewed"
       value:
         owner: ""
-  integrated-sustainability-solutions:
-    # T63 (D107): India team ESG brochure, page 10 (Mikin, Dec 17, 2026).
+  esg-assurance-and-verification:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
     source:
-    - "ESG brochures.zip, page 10"
+    - "Sustainability website content v2.docx"
     brochure: true  # rewrites a page the seed made with older text (D107)
     talk_label: "Talk to our sustainability team"
-    summary: "CBAM, product footprints, EPDs, responsible sourcing and sustainable operations, from compliance to competitiveness."
-    card_caption: "Integrated solutions"
-    intro: "From compliance to competitiveness. An integrated set of sustainability solutions to help organizations manage regulatory requirements, strengthen supply chain resilience and create long-term value."
+    summary: "Sustainability disclosures and KPIs."
+    card_caption: "BRSR Core assurance"
+    intro: "Independent assessment or assurance of sustainability reports, BRSR Core KPIs and selected ESG indicators."
     parts:
     - type: "what_it_is"
       value:
-        heading: "Our key services"
-        text: "<ul><li><b>CBAM advisory and support.</b> Assessment of CBAM applicability, emissions data management and reporting readiness for EU compliance.</li><li><b>Product carbon footprint (PCF).</b> Cradle-to-gate and cradle-to-grave assessment to support product sustainability and market access.</li><li><b>Environmental Product Declaration (EPD).</b> Support in LCA studies and the preparation of EPDs as per ISO 14025.</li><li><b>Supplier sustainability and responsible sourcing.</b> Assessment of supplier ESG practices, capacity building and supply chain transparency.</li><li><b>Sustainable operations advisory.</b> Resource efficiency, energy and water management, waste management and circular economy solutions.</li><li><b>ESG data management and reporting.</b> Data collection, validation and reporting support aligned with global frameworks and regulatory requirements.</li><li><b>Capacity building and training.</b> Sector-specific training and workshops for internal teams and supply chain partners.</li></ul>"
+        heading: "Disclosures that stand up to questions"
+        text: "<p>Investors, boards and customers need to know how far they can rely on reported ESG information. We examine the systems and evidence behind your disclosures and state clearly what was covered and what was not.</p><p><b>BRSR Core timeline.</b> Assessment or assurance applies to the top 150 listed entities from FY 2023-24, top 250 from FY 2024-25, top 500 from FY 2025-26 and top 1,000 from FY 2026-27.</p><p><b>Scope options</b></p><ul><li>BRSR Core nine attributes.</li><li>Sustainability reports prepared with reference to GRI or other criteria.</li><li>Selected KPIs requested by customers or lenders.</li><li>Value chain data, where requested.</li></ul><p>Engagement criteria are agreed in writing, including AA1000AS v3, and drawing on other applicable standards such as ISSA 5000 or the SEBI-recognized assessment standard.</p>"
     - type: "who_needs_it"
       value:
         heading: ""
         items: []
     - type: "how_it_works"
       value:
-        heading: "Our approach"
+        heading: "How an engagement runs"
         steps:
-        - title: "Assess"
-          text: "Understand requirements and the current state."
+        - title: "Accept"
+          text: "Independence screening"
           typical: ""
-        - title: "Develop"
-          text: "Design solutions tailored to your business."
+        - title: "Plan"
+          text: "Scope and materiality"
           typical: ""
-        - title: "Implement"
-          text: "Support execution and capacity building."
+        - title: "Test"
+          text: "Controls and data"
           typical: ""
-        - title: "Monitor"
-          text: "Track progress and ensure compliance."
+        - title: "Conclude"
+          text: "Findings"
           typical: ""
-        - title: "Improve"
-          text: "Identify new opportunities and enhance performance."
+        - title: "Report"
+          text: "Assurance or assessment statement"
           typical: ""
     - type: "documents"
       value:
@@ -1631,33 +2447,100 @@ service_pages:
         items: []
     - type: "what_you_get"
       value:
-        heading: "Value we create"
+        heading: "What you receive"
+        sample_caption: ""
         items:
-        - "Regulatory readiness and compliance"
-        - "Stronger and more transparent supply chains"
-        - "Better operational efficiency and cost savings"
-        - "Better market access and customer confidence"
-        - "Long-term competitiveness and sustainable growth"
+        - "Assurance or assessment statement, findings log and management letter."
     - type: "standards"
       value:
-        heading: "Standards and frameworks"
+        heading: "Standards"
         standards:
-        - number: "EU CBAM"
-          name: "Carbon Border Adjustment Mechanism"
-        - number: "ISO 14025"
-          name: "Environmental Product Declarations (EPD)"
+        - number: "AA1000AS v3"
+          name: "AA1000 Assurance Standard"
+        - number: "ISSA 5000"
+          name: "Where agreed"
+        - number: "SEBI"
+          name: "The SEBI-recognized assessment standard for BRSR Core"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "sustainability-reporting-and-disclosure"
+        - "ghg-data-verification"
+        - "environmental-data-verification"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Can you assure us if you advise us?"
+          answer: "<p>No. We will not provide both on BRSR Core or the same subject for one organization.</p>"
+        - question: "When should we appoint a provider?"
+          answer: "<p>Early in the reporting year, so that controls can be reviewed before year-end.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  carbon-footprint-and-claims-review:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Product data and environmental claims."
+    card_caption: "Claims review"
+    intro: "Independent critical review of product carbon footprint studies and environmental claims."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Check the claim before the customer does"
+        text: "<p>Claims such as \"lower carbon\" or \"recycled content\" need evidence. We review the underlying study and data against agreed criteria. This is not EPD verification or program registration, which require approved verifiers and program operators.</p><p><b>What we examine</b></p><ul><li>Functional unit and system boundary.</li><li>Data quality and allocation choices.</li><li>Calculation accuracy.</li><li>Wording of claims against ISO 14021 principles and applicable greenwashing rules.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How an engagement runs"
+        steps:
+        - title: "Scope"
+          text: "Product and claim"
+          typical: ""
+        - title: "Review"
+          text: "Study and method"
+          typical: ""
+        - title: "Test"
+          text: "Sample data"
+          typical: ""
+        - title: "Feedback"
+          text: "Corrections"
+          typical: ""
+        - title: "Report"
+          text: "Review statement"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Review comments, data findings and a review statement with its limitations."
+    - type: "standards"
+      value:
+        heading: "Standards"
+        standards:
         - number: "ISO 14067"
-          name: "Product carbon footprint"
-        - number: "GHG Protocol"
-          name: "Product and Supply Chain Accounting"
-        - number: "GPP"
-          name: "Green Public Procurement: sustainable procurement criteria"
-        - number: "SBTi"
-          name: "Science Based Targets initiative: value chain emissions"
-        - number: "Responsible supply chain standards"
-          name: "Supplier ESG expectations"
-        - number: "UN SDGs"
-          name: "Sustainable Development Goals"
+          name: "Carbon footprint of products"
+        - number: "ISO 14021"
+          name: "Self-declared environmental claims"
     - type: "where"
       value:
         heading: ""
@@ -1667,14 +2550,248 @@ service_pages:
         pages:
         - "life-cycle-assessment"
         - "ghg-accounting-and-carbon-footprinting"
-        - "esg-assurance-and-verification"
+        - "environmental-data-verification"
     - type: "qa"
       value:
-        questions: []
+        questions:
+        - question: "Can we use your statement as an EPD?"
+          answer: "<p>No. A review statement is not an EPD.</p>"
+        - question: "Which standard applies to footprints?"
+          answer: "<p>ISO 14067 for product carbon footprints, with any relevant product category rules.</p>"
     - type: "contact"
       value:
-        action_label: "Request a quote"
-        heading: "Tell us what you need"
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  environmental-data-verification:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Energy, water, waste and more."
+    card_caption: "Environmental data"
+    intro: "Independent checks of environmental performance data used in reports, contracts and internal targets."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Confidence in energy, water and waste numbers"
+        text: "<p>Environmental figures often come from many sites, meters and vendors. We test them at source and show where errors enter.</p><p><b>What we examine</b></p><ul><li>Energy consumption and renewable share.</li><li>Water withdrawal, discharge and consumption.</li><li>Waste quantities and disposal routes.</li><li>Other indicators such as air emissions or recycled input.</li><li>Intensity ratios and baselines.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How an engagement runs"
+        steps:
+        - title: "Define"
+          text: "Indicators and criteria"
+          typical: ""
+        - title: "Map"
+          text: "Data flows"
+          typical: ""
+        - title: "Sample"
+          text: "Records and sites"
+          typical: ""
+        - title: "Reconcile"
+          text: "Differences"
+          typical: ""
+        - title: "Report"
+          text: "Verification statement"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Verification statement, exceptions list and data-control recommendations."
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "ghg-data-verification"
+        - "esg-assurance-and-verification"
+        - "resource-efficiency-and-circularity"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Can you verify a single KPI?"
+          answer: "<p>Yes. The statement will be limited to that KPI, period and boundary.</p>"
+        - question: "Are site visits needed?"
+          answer: "<p>It depends on risk, scale and assurance level. We agree this in the plan.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  social-and-ethical-audits:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Labour, ethics and site practices."
+    card_caption: "Social audits"
+    intro: "Second-party audits of suppliers against your code of conduct and applicable legal requirements."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "See what happens on site"
+        text: "<p>Our auditors visit sites, review records and speak with workers, then report findings with evidence and agreed corrective actions. Audits under proprietary schemes are offered only where TIC holds that scheme's approval.</p><p><b>What we examine</b></p><ul><li>Working hours, wages and benefits.</li><li>Child and forced labour indicators.</li><li>Health and safety.</li><li>Non-discrimination and grievance handling.</li><li>Environmental permits and practices.</li><li>Business ethics.</li></ul>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How an engagement runs"
+        steps:
+        - title: "Plan"
+          text: "Criteria and site profile"
+          typical: ""
+        - title: "Open"
+          text: "Meeting and tour"
+          typical: ""
+        - title: "Verify"
+          text: "Records and confidential interviews"
+          typical: ""
+        - title: "Close"
+          text: "Findings"
+          typical: ""
+        - title: "Follow up"
+          text: "Corrective actions"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Audit report with graded findings, corrective action plan and, across suppliers, a risk summary."
+    - type: "standards"
+      value:
+        heading: ""
+        standards: []
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "responsible-supply-chain"
+        - "iso-20400-sustainable-procurement"
+        - "iso-26000-due-diligence"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Announced or unannounced?"
+          answer: "<p>Either, as agreed with you and permitted by your supplier terms.</p>"
+        - question: "Is this a certification?"
+          answer: "<p>No. It is an audit report for the commissioning client.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
+        schema: "quote"
+    - type: "reviewed"
+      value:
+        owner: ""
+  iso-26000-due-diligence:
+    # T64: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
+    summary: "Social responsibility alignment."
+    card_caption: "ISO 26000"
+    intro: "An objective assessment of how your practices align with ISO 26000 guidance on social responsibility."
+    parts:
+    - type: "what_it_is"
+      value:
+        heading: "Assess. Understand. Strengthen."
+        text: "<p>ISO 26000 is a guidance standard and is not intended for certification. Our due diligence gives leadership, buyers or investors an evidence-based view of alignment and gaps.</p><p><b>The seven core subjects</b></p><ul><li>Organizational governance.</li><li>Human rights.</li><li>Labour practices.</li><li>The environment.</li><li>Fair operating practices.</li><li>Consumer issues.</li><li>Community involvement and development.</li></ul><p><b>What we examine.</b> Policies, systems, stakeholder engagement, operating evidence, risks and the way social responsibility is built into decisions.</p>"
+    - type: "who_needs_it"
+      value:
+        heading: ""
+        items: []
+    - type: "how_it_works"
+      value:
+        heading: "How an engagement runs"
+        steps:
+        - title: "Plan"
+          text: "Scope and stakeholders"
+          typical: ""
+        - title: "Review"
+          text: "Documents"
+          typical: ""
+        - title: "Verify"
+          text: "Interviews and site evidence"
+          typical: ""
+        - title: "Analyze"
+          text: "Gaps and risks"
+          typical: ""
+        - title: "Report"
+          text: "Conclusions"
+          typical: ""
+    - type: "documents"
+      value:
+        heading: ""
+        items: []
+    - type: "what_you_get"
+      value:
+        heading: "What you receive"
+        sample_caption: ""
+        items:
+        - "Due diligence report, alignment rating by core subject using agreed criteria and priority observations."
+    - type: "standards"
+      value:
+        heading: "Standards"
+        standards:
+        - number: "ISO 26000"
+          name: "Guidance on social responsibility"
+    - type: "where"
+      value:
+        heading: ""
+        text: ""
+    - type: "related"
+      value:
+        pages:
+        - "sustainability-advisory"
+        - "social-and-ethical-audits"
+        - "responsible-supply-chain"
+    - type: "qa"
+      value:
+        questions:
+        - question: "Will we get a certificate?"
+          answer: "<p>No. ISO 26000 certification does not exist. You receive a report.</p>"
+        - question: "Can you help close the gaps?"
+          answer: "<p>To protect independence, implementation help must come from a different provider when we have done the due diligence.</p>"
+    - type: "contact"
+      value:
+        action_label: "Request a proposal"
+        heading: "Ready to discuss your requirement?"
         schema: "quote"
     - type: "reviewed"
       value:

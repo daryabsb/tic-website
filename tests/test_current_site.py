@@ -62,9 +62,10 @@ def test_the_moved_text_has_no_placeholder(name):
 def test_every_moved_page_names_its_source_and_has_its_main_text():
     pages = _load("service-pages.yaml")["service_pages"]
 
-    assert len(pages) == 22  # T63 (D107): six more from the India team's ESG brochures
+    # T63 (D107) and T64: 23 pages of the India team's sustainability content (Mikin)
+    assert len(pages) == 37
     for slug, page in pages.items():
-        sources = ("https://ticqc.ae/", "ESG brochures.zip")
+        sources = ("https://ticqc.ae/", "Sustainability website content v2.docx")
         assert page["source"] and all(s.startswith(sources) for s in page["source"])
         assert [part["type"] for part in page["parts"]][0] == "what_it_is", slug
         assert len(TAG.sub("", page["parts"][0]["value"]["text"])) >= 200, slug

@@ -3132,3 +3132,49 @@ msgstr "التقييم (وسام)"
 
 msgid "Globe (trade)"
 msgstr "الكرة الأرضية (تجارة)"
+
+#: apps/services/models.py T64 icons of the Sustainability tiles
+msgid "Target (net-zero)"
+msgstr "الهدف (صافي الصفر)"
+
+msgid "Chain (supply chain)"
+msgstr "السلسلة (سلسلة التوريد)"
+
+msgid "Cart (procurement)"
+msgstr "العربة (المشتريات)"
+
+msgid "Factory (CBAM)"
+msgstr "المصنع (CBAM)"
+
+msgid "Recycle (circularity)"
+msgstr "إعادة التدوير (الاقتصاد الدائري)"
+
+msgid "Building (green building)"
+msgstr "المبنى (المباني الخضراء)"
+
+msgid "Box (packaging)"
+msgstr "الصندوق (التغليف)"
+
+msgid "Tree (deforestation)"
+msgstr "الشجرة (إزالة الغابات)"
+
+msgid "Thermometer (climate risk)"
+msgstr "مقياس الحرارة (مخاطر المناخ)"
+
+msgid "Drop (water)"
+msgstr "القطرة (المياه)"
+
+msgid "Magnifier (verification)"
+msgstr "العدسة المكبرة (التحقق)"
+
+msgid "Checked document (report assurance)"
+msgstr "مستند مدقق (تأكيد التقارير)"
+
+msgid "Tag (claims)"
+msgstr "البطاقة (الادعاءات)"
+
+msgid "Gauge (environmental data)"
+msgstr "المقياس (البيانات البيئية)"
+
+msgid "Clipboard (audit)"
+msgstr "الحافظة (التدقيق)"
