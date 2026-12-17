@@ -69,7 +69,7 @@ def test_every_moved_page_names_its_source_and_has_its_main_text():
         assert page["source"] and all(s.startswith(sources) for s in page["source"])
         assert [part["type"] for part in page["parts"]][0] == "what_it_is", slug
         assert len(TAG.sub("", page["parts"][0]["value"]["text"])) >= 200, slug
-    assert len(_load("courses.yaml")["courses"]) == 10
+    assert len(_load("courses.yaml")["courses"]) == 19  # T65: nine sustainability courses
     assert [p["slug"] for p in _load("program-pages.yaml")["program_pages"]] == [
         "egypt-certificate-of-conformity",
         "botswana-certificate-of-conformity",

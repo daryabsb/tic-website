@@ -206,9 +206,10 @@ def test_the_ten_courses_are_live_with_the_current_sites_text(client, seeded):
     index = TrainingIndexPage.objects.get(locale__language_code="en")
     assert index.url == "/en/training/"
     courses = CoursePage.objects.child_of(index)
-    assert courses.count() == 10 and courses.live().count() == 10
+    # T65: the nine sustainability courses of the India team (Mikin, Dec 17, 2026)
+    assert courses.count() == 19 and courses.live().count() == 19
     html = client.get(index.url).content.decode()
-    assert html.count('class="course"') == 10 and "being confirmed" not in html
+    assert html.count('class="course"') == 19 and "being confirmed" not in html
     assert "<dt>Price</dt><dd>On request</dd>" in html
     course = courses.get(slug="iso-9001-internal-auditor")
     page = client.get(course.url).content.decode()
@@ -275,3 +276,15 @@ def test_a_course_registration_goes_to_the_training_owner(
         response = send(client, course, seats="2")
     assert response.status_code == 303
     assert Submission.objects.get().routed_to == "Head office, Dubai (training)"
+
+
+def test_the_sustainability_courses_show_duration_audience_and_certificate(client, seeded):
+    """T65: duration, who should attend, what it covers and the certificate line; no
+    price or date in the source, so "On request"; not an accredited qualification."""
+    slug = "ghg-accounting-and-iso-14064-1"
+    course = CoursePage.objects.get(slug=slug, locale__language_code="en")
+    assert course.live and course.duration == "2 days" and course.course_format == "both"
+    page = client.get(course.url).content.decode()
+    assert "Sustainability, EHS and finance teams" in page
+    assert "not an accredited lead auditor or lead verifier qualification" in page
+    assert "On request" in page

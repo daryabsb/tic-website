@@ -190,3 +190,156 @@ courses:
       - Recent graduates and college students with a background in science or other fields.
       - Managers and key team members tasked with establishing, implementing, maintaining, auditing, and enhancing Hazard Analysis and Critical Control Points (HACCP) in food safety-certified companies are encouraged to participate.
       - This course is also suitable for professionals involved in the implementation of HACCP within their organizations.
+  esg-fundamentals-for-leaders:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For boards and senior managers. You will cover: ESG drivers, oversight duties, materiality, targets and greenwashing risk."
+    duration: "Half day"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      Boards and senior managers
+
+      You will cover
+      ESG drivers, oversight duties, materiality, targets and greenwashing risk.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.
+  brsr-and-brsr-core-practitioner:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For listed companies and their suppliers. You will cover: format, nine Core attributes, data controls and assurance readiness."
+    duration: "1 day"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      Listed companies and their suppliers
+
+      You will cover
+      Format, nine Core attributes, data controls and assurance readiness.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.
+  ghg-accounting-and-iso-14064-1:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For sustainability, EHS and finance teams. You will cover: boundaries, Scope 1 to 3, factors, calculation exercise and reporting."
+    duration: "2 days"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      Sustainability, EHS and finance teams
+
+      You will cover
+      Boundaries, Scope 1 to 3, factors, calculation exercise and reporting.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.
+  product-carbon-footprint-and-lca:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For R&D, quality and product teams. You will cover: ISO 14040/44, ISO 14067, data collection and interpretation."
+    duration: "2 days"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      R&D, quality and product teams
+
+      You will cover
+      ISO 14040/44, ISO 14067, data collection and interpretation.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.
+  cbam-readiness-for-exporters:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For plant, finance and export teams. You will cover: covered goods, monitoring plans, embedded emissions and verifier preparation."
+    duration: "1 day"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      Plant, finance and export teams
+
+      You will cover
+      Covered goods, monitoring plans, embedded emissions and verifier preparation.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.
+  iso-20400-sustainable-procurement-course:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For procurement and supply chain teams. You will cover: policy, category prioritization, tender criteria and supplier KPIs."
+    duration: "1 day"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      Procurement and supply chain teams
+
+      You will cover
+      Policy, category prioritization, tender criteria and supplier KPIs.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.
+  ecovadis-readiness-workshop:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For process owners. You will cover: four themes, evidence quality and action planning."
+    duration: "1 day"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      Process owners
+
+      You will cover
+      Four themes, evidence quality and action planning.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.
+  social-compliance-and-iso-26000-awareness:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For HR, operations and suppliers. You will cover: core subjects, labour and human rights risks and site practices."
+    duration: "1 day"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      HR, operations and suppliers
+
+      You will cover
+      Core subjects, labour and human rights risks and site practices.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.
+  ppwr-and-eudr-for-exporters:
+    # T65: Sustainability website content v2.docx (Mikin Shah, Dec 17, 2026).
+    source:
+    - "Sustainability website content v2.docx"
+    summary: "For export, packaging, procurement and quality teams. You will cover: scope, data needed from suppliers, packaging limits and due diligence files."
+    duration: "1 day"
+    course_format: "both"
+    certificate_text: "TIC certificate of attendance or completion; not an accredited lead auditor or lead verifier qualification"
+    body: |
+      Who should attend
+      Export, packaging, procurement and quality teams
+
+      You will cover
+      Scope, data needed from suppliers, packaging limits and due diligence files.
+
+      Format
+      Classroom, live online or on your site. Dates are confirmed on enquiry. Courses are tailored to your sector and use your own examples where possible.

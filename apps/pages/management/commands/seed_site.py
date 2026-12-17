@@ -1149,7 +1149,15 @@ class Command(BaseCommand):
         "privacy_note",
     )
     TRAINING_FIELDS = ("intro", "empty_text", "note")
-    COURSE_FIELDS = ("summary", "level", "duration", "course_format", "prerequisites", "body")
+    COURSE_FIELDS = (
+        "summary",
+        "level",
+        "duration",
+        "course_format",
+        "prerequisites",
+        "body",
+        "certificate_text",
+    )
 
     def seed_form_pages(self, locale: Locale, data: dict) -> None:
         """Complaints and Careers under About. Careers gets the roles of the seed while
