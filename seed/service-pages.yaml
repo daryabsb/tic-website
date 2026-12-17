@@ -1063,6 +1063,8 @@ service_pages:
           answer: "<p>Not necessarily. Clear owners in operations, HR, procurement and finance, with one coordinator, is often enough to begin.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1145,6 +1147,8 @@ service_pages:
           answer: "<p>It depends on the framework, customer or target you are working to. A screening is a sensible first step in every case.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1229,6 +1233,8 @@ service_pages:
           answer: "<p>Science-based pathways put deep reduction first. Carbon credits do not replace the reductions a target requires.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1314,6 +1320,8 @@ service_pages:
           answer: "<p>It depends mainly on data availability and the number of products. We confirm a schedule after a data readiness check.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1390,6 +1398,8 @@ service_pages:
           answer: "<p>Customers, lenders and investors often ask for the same information. A voluntary report answers many requests at once.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1466,6 +1476,8 @@ service_pages:
           answer: "<p>Yes. We work from your scorecard's strengths and improvement areas.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1550,6 +1562,8 @@ service_pages:
           answer: "<p>Start with those that combine high spend, business criticality and high risk.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1628,6 +1642,8 @@ service_pages:
           answer: "<p>Not necessarily. Whole-life costing often shows savings from energy, durability and waste.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1704,6 +1720,8 @@ service_pages:
           answer: "<p>The first annual declaration for 2026 imports is due by 30 September 2027, and your buyer will need your data well before that.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1780,6 +1798,8 @@ service_pages:
           answer: "<p>That depends on your site and starting point. We estimate only after reviewing your data.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1856,6 +1876,8 @@ service_pages:
           answer: "<p>Drawings, location, occupancy, HVAC, lighting, water fixture and material details, and the project schedule.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -1932,6 +1954,8 @@ service_pages:
           answer: "<p>Very likely if your packaged goods are sold there, because your EU customer needs your data to show compliance.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2006,6 +2030,8 @@ service_pages:
           answer: "<p>No. We help you build the evidence. Legal responsibility stays with the operator.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2084,6 +2110,8 @@ service_pages:
           answer: "<p>No. The depth can be matched to your size and exposure.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2160,6 +2188,8 @@ service_pages:
           answer: "<p>Food and beverage, agriculture, textiles, chemicals and metals are common starting points.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2234,6 +2264,8 @@ service_pages:
           answer: "<p>No. These are issued through the official schemes.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2314,6 +2346,8 @@ service_pages:
           answer: "<p>No. We keep advisory and assurance separate.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2398,6 +2432,8 @@ service_pages:
           answer: "<p>No. Another organization must verify it.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2480,6 +2516,8 @@ service_pages:
           answer: "<p>Early in the reporting year, so that controls can be reviewed before year-end.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2560,6 +2598,8 @@ service_pages:
           answer: "<p>ISO 14067 for product carbon footprints, with any relevant product category rules.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2636,6 +2676,8 @@ service_pages:
           answer: "<p>It depends on risk, scale and assurance level. We agree this in the plan.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2712,6 +2754,8 @@ service_pages:
           answer: "<p>No. It is an audit report for the commissioning client.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"
@@ -2790,6 +2834,8 @@ service_pages:
           answer: "<p>To protect independence, implementation help must come from a different provider when we have done the due diligence.</p>"
     - type: "contact"
       value:
+        # T67: the India sustainability team serves all of TIC (Mikin, Dec 17, 2026).
+        person: {title: "Sustainability team", office: "noida", phone: "+91 926 660 6587", email: "info@ticqc.in"}
         action_label: "Request a proposal"
         heading: "Ready to discuss your requirement?"
         schema: "quote"

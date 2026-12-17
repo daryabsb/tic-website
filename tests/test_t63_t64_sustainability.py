@@ -80,7 +80,7 @@ def test_the_pages_are_live_with_the_v2_text(client, seeded_home):
 
 def test_the_accreditation_wording_is_exact(client, seeded_home):
     """AA1000 is the one licence; everything else says independent, non-accredited. The
-    mock's India phone and email and its "22 countries" are not used; house words."""
+    mock's "22 countries" is not used; house words."""
     pages = [client.get("/en/sustainability/").content.decode()]
     pages += [
         client.get(ServicePage.objects.get(slug=s, locale__language_code="en").url).content.decode()
@@ -94,7 +94,6 @@ def test_the_accreditation_wording_is_exact(client, seeded_home):
     assert "non-accredited" in pages[1 + SLUGS.index("ghg-data-verification")]
     assert "not an accredited CBAM verifier" in pages[1 + SLUGS.index("cbam-readiness")]
     for html in pages:
-        assert "926 660 6587" not in html and "info@ticqc.in" not in html
         assert "22 countries" not in html
         assert "TICQC" not in html and "TIC QC" not in html and "programme" not in html
 
@@ -154,3 +153,27 @@ def test_an_editors_text_is_kept(seeded_home, admin_user):
     run_seed()
     assert ServicePage.objects.get(pk=page.pk).intro == "An editor's own text"
     assert SustainabilityPage.objects.get(pk=hub.pk).intro == "An editor's hub text"
+
+
+def test_the_india_sustainability_team_is_the_contact(client, seeded_home):
+    """T67: Darya, Dec 17, 2026 (option A); the India team serves all of TIC (Mikin)."""
+    for slug in SLUGS:
+        page = ServicePage.objects.get(slug=slug, locale__language_code="en")
+        html = client.get(page.url).content.decode()
+        assert "Sustainability team" in html and "+91 926 660 6587" in html, slug
+        assert "mailto:info@ticqc.in" in html and "[Named contact]" not in html, slug
+
+
+def test_a_blank_contact_gets_the_team_once(seeded_home):
+    page = ServicePage.objects.get(slug="cbam-readiness", locale__language_code="en")
+    parts = list(page.parts.raw_data)
+    for block in parts:
+        if block["type"] == "contact":
+            block["value"]["person"] = None
+    page.parts = parts
+    page.save_revision().publish()
+    run_seed()
+    page = ServicePage.objects.get(pk=page.pk)
+    contact = next(b for b in page.parts if b.block_type == "contact")
+    assert contact.value["person"].title == "Sustainability team"
+    assert run_seed().changes == 0

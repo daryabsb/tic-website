@@ -93,6 +93,7 @@ Destination: ticqc.com live on the new stack, five gates passed. Open, unblocked
 | 64 | ✅ (Dec 17, D108) **Sustainability v2: 23 service pages** (Mikin, Dec 17) — his content in our layout: 16 advisory and 7 assurance pages, the hub's two sections with an icon tile each, the AA1000 wording. Done when: gate green; staging shows 23 tiles and 23 live pages; old addresses work. | #161 |
 | 65 | ✅ (Dec 17, D110) **Sustainability courses** (Mikin, Dec 17) — the nine courses of his v2 docx on the Training page: duration, audience, what it covers, certificate of attendance or completion; price and dates "On request". Done when: gate green; staging shows the nine courses. | #165 |
 | 66 | ✅ (Dec 17, D109) **Unsplash photos for the Sustainability hub and its 23 pages** (Darya: not Mikin's photos) — one free Unsplash photo per page, chosen by sight, no repeats. Done when: gate green; photos on staging; head crop checked at 1440 and 390. | #163 |
+| 67 | ✅ (Dec 17, D111) **India sustainability contact** (Darya, option A; Mikin: the India team serves all of TIC) — "Sustainability team", +91 926 660 6587, info@ticqc.in in the contact box of the 23 pages. Done when: gate green; staging shows it. | #167 |
 
 ## Launch
 
