@@ -14,7 +14,7 @@
 ## Privacy (03 §11.2, §11.6)
 
 - Data collected: request forms (name, company, email, phone, country, message, files), complaint and application forms, certificate lookups (hashed), analytics after consent. A privacy policy (`ContentPage`, document code, version, effective date, owner = Legal) says what, why, how long, and how to ask for deletion.
-- Retention: requests kept as long as the office needs the enquiry and purged by a command on request; `Lookup` rows 90 days; applications 6 months after a role closes ([n] in the policy until Legal confirms); backups per the platform schedule.
+- Retention: requests kept as long as the office needs the enquiry and purged by a command on request; `Lookup` rows 90 days; applications 6 months (HR, Roopa Chaurasia, Dec 17, 2026, D105; shown on the Careers page); backups per the platform schedule.
 - Hosting region and any data-residency clauses in the Iraq, Egypt, Botswana, Libya or SFDA contracts are P-11; the plan assumes none forbids a global CDN with an origin in the UAE or Europe. If a future client area stores inspection data, the question is reopened (16).
 - Consent: the banner (11); form consent tick with the one-line notice; no marketing email without a separate opt-in (the updates subscription is opt-in by definition).
 

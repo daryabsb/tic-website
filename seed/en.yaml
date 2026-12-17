@@ -841,7 +841,7 @@ careers:
   title: "Careers"
   intro: "Real openings, the qualifications we look for, and an application form with CV upload. Inspectors are the company: most of our people are in ports, yards and factories, not in offices."
   header_caption: "Noida · Inspector training"
-  openings_note: "Openings are posted here and on LinkedIn by HR; an opening with no closing date is removed after [n] days."
+  openings_note: "Openings are posted here and on LinkedIn by HR; an opening with no closing date is removed after 3 months."
   no_openings_text: "No role is open at the moment. You can still send a general application: HR keeps it and contacts you when a role fits."
   # T59 (D103): HR (Roopa Chaurasia, Dec 10, 2026) asked for values that fit every
   # role, not an inspector list; each role gives its own skills. Claude's draft from
@@ -892,7 +892,7 @@ careers:
   photo_caption: "Our inspectors at work"
   apply_text: "Choose a role above, or send a general application. Add your CV as a PDF or Word file."
   button_label: "Send an application"
-  privacy_note: "Read by HR and the hiring office; kept for [n] months (privacy policy)."
+  privacy_note: "Read by HR and the hiring office; kept for 6 months (privacy policy)."
 
 training:
   slug: "training"

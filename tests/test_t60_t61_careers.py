@@ -1,4 +1,5 @@
-"""T60 (D104): the full job description of each open role (Roopa Chaurasia, Dec 17, 2026)."""
+"""T60 (D104): the full job description of each open role; T61 (D105): HR's two numbers
+(Roopa Chaurasia, Dec 17, 2026)."""
 
 from apps.careers.models import CareersPage
 from apps.pages.management.commands.seed_site import Command as SeedCommand
@@ -49,3 +50,21 @@ def test_the_seed_fills_an_empty_description_and_keeps_hrs_text(seeded):  # noqa
     command.seed_form_pages(page.locale, command.load("en.yaml"))
     value = CareersPage.objects.get(pk=page.pk).openings[0].value
     assert value["description"].source == "<p>HR's own text</p>"
+
+
+def test_hrs_two_numbers_replace_the_placeholders(client, seeded):  # noqa: F811
+    """T61 (D105): Roopa Chaurasia, Dec 17, 2026: a CV is kept 6 months, a role with no
+    closing date comes off after 3 months; a page with the old seed text gets them."""
+    page = careers()
+    page.openings_note = (
+        "Openings are posted here and on LinkedIn by HR; an opening with no closing date "
+        "is removed after [n] days."
+    )
+    page.privacy_note = "Read by HR and the hiring office; kept for [n] months (privacy policy)."
+    page.save_revision().publish()
+    command = SeedCommand()
+    command.reset, command.changes = False, 0
+    command.seed_replaced()
+    html = client.get(PATH).content.decode()
+    assert "removed after 3 months" in html and "kept for 6 months" in html
+    assert "[n]" not in html
