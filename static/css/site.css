@@ -750,6 +750,12 @@ a.chan:hover { border-color: var(--tic-ink); }
 .job span { flex: 0 0 160px; font-size: 14px; color: var(--tic-charcoal); }
 .job .tri { flex: 0 0 auto; min-height: 0; }
 .job .job__sum { flex: 1 1 100%; max-width: 72ch; color: var(--tic-charcoal); line-height: 1.6; } /* T59: the role's summary, full width under its row */
+.job__more { padding: 0 0 20px; } /* T60: the role's full job description, opened under its row */
+.job__more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--tic-ink); }
+.job__more summary::-webkit-details-marker { display: none; }
+.job__more summary::after { content: "+"; color: var(--tic-red); font-size: 20px; }
+.job__more[open] summary::after { content: "–"; }
+.job__more .rich { padding-top: 8px; }
 .look-for { gap: 10px; padding: 0; margin: 0; color: var(--tic-charcoal); }
 .careers__photo { min-height: 220px; }
 .courses-wrap { gap: 28px; padding-block: 40px 72px; }

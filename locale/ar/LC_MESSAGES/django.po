@@ -3103,3 +3103,7 @@ msgstr "الوظائف"
 #: apps/careers/roles.py
 msgid "General application"
 msgstr "طلب عام"
+
+#: templates/careers/careers_page.html
+msgid "Full job description"
+msgstr "الوصف الوظيفي الكامل"
