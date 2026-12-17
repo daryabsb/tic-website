@@ -62,6 +62,12 @@ class PendingProgramBlock(blocks.StructBlock):
 
 
 class ProgramIndexPage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: DJ008 (Page gives __str__)
+    menu_title = models.CharField(
+        _("menu title"),
+        max_length=40,
+        blank=True,
+        help_text=_("A short name for the top menu (T62); the page keeps its full title."),
+    )
     heading = models.CharField(_("cards heading"), max_length=80, default="Programs we run")
     pending = StreamField(
         [("pending", PendingProgramBlock())],
@@ -88,6 +94,7 @@ class ProgramIndexPage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: 
     template = "programs/program_index.html"
 
     override_translatable_fields = _translatable(
+        "menu_title",
         "intro",
         "header_image_alt",
         "header_caption",
@@ -103,6 +110,7 @@ class ProgramIndexPage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: 
 
     content_panels = [
         *Page.content_panels,
+        FieldPanel("menu_title"),
         FieldPanel("intro"),
         _header_panel(),
         FieldPanel("heading"),

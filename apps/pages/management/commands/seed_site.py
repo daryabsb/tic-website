@@ -621,6 +621,7 @@ class Command(BaseCommand):
     # -- programs and news (T18, D44) -------------------------------------------------
 
     PROGRAM_INDEX_FIELDS = (
+        "menu_title",
         "intro",
         "header_caption",
         "heading",
