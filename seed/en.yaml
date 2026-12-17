@@ -293,6 +293,7 @@ industries:
 programs:
   slug: "programs"
   title: "Certificate of Conformity (CoC) Programs"
+  menu_title: "CoC Programs"  # T62: the top menu only; the page keeps its full title
   intro: "The Certificates of Conformity and Inspection that importing countries require before customs clearance. Each program page sets out the regulator and our appointment, who must comply, the route, the steps, the documents, the fees, the questions exporters ask and the office that answers."
   header_caption: "Baghdad · Customs"
   heading: "Programs we run"
