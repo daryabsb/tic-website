@@ -372,6 +372,22 @@ ESG_ICONS = [
     ("people", _("People (social)")),
     ("rating", _("Rating (medal)")),
     ("globe", _("Globe (trade)")),
+    # T64: the services of the v2 content (Mikin, Dec 17, 2026).
+    ("target", _("Target (net-zero)")),
+    ("chain", _("Chain (supply chain)")),
+    ("cart", _("Cart (procurement)")),
+    ("factory", _("Factory (CBAM)")),
+    ("recycle", _("Recycle (circularity)")),
+    ("building", _("Building (green building)")),
+    ("box", _("Box (packaging)")),
+    ("tree", _("Tree (deforestation)")),
+    ("thermometer", _("Thermometer (climate risk)")),
+    ("drop", _("Drop (water)")),
+    ("magnifier", _("Magnifier (verification)")),
+    ("doccheck", _("Checked document (report assurance)")),
+    ("tag", _("Tag (claims)")),
+    ("gauge", _("Gauge (environmental data)")),
+    ("clipboard", _("Clipboard (audit)")),
 ]
 
 
@@ -413,7 +429,7 @@ class SustainabilityPage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa
     sections = StreamField([("section", EsgSectionBlock())], blank=True, verbose_name=_("sections"))
     separation_note = models.CharField(
         _("separation note"),
-        max_length=300,
+        max_length=600,
         blank=True,
         help_text=_("Under the tiles: advisory and assurance are kept apart (proposal 01)."),
     )

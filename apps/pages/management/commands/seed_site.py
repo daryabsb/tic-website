@@ -527,6 +527,13 @@ class Command(BaseCommand):
                 self.seed_service_page(home, emptied, item)
             elif self.may_fill(page):
                 self.seed_service_page(home, page, item)
+        for slug in moved_file.get("retired") or []:
+            # T64: a page the seed made that the new content has no place for goes
+            # offline (its address redirects); a page a person saved stays.
+            page = ServicePage.objects.descendant_of(index).filter(slug=slug, live=True).first()
+            if page is not None and self.seed_made(page) and not page.has_unpublished_changes:
+                page.unpublish()
+                self.changes += 1
         self.stdout.write(f"{locale.language_code}: services checked")
 
     SERVICE_PAGE_FIELDS = ("summary", "card_caption", "intro", "header_caption", "talk_label")
@@ -748,6 +755,15 @@ class Command(BaseCommand):
         hub, touch = self.child(
             home, SustainabilityPage, data["slug"], data["title"], live=True, show_in_menus=True
         )
+        if touch and self.seed_made(hub) and hub.sections.raw_data and hub.intro != data["intro"]:
+            # T64: a hub with only an older seed text (T63) takes the new one; a hub a
+            # person saved keeps its text.
+            for name in ("intro", "separation_note", "why_heading"):
+                setattr(hub, name, "")
+            hub.sections = []
+            hub.why_points = []
+            hub.save_revision()
+            self.changes += 1
         if touch:
             found = services.get_descendants().type(ServicePage)
             by_slug = {p.slug: p.pk for p in found}

@@ -64,14 +64,14 @@ def test_seed_builds_the_hub_seven_groups_and_the_psi_page(seeded_home):
 
 
 def test_a_service_with_no_text_on_the_current_site_stays_a_draft(seeded_home):
-    """T43: 16 services have the current site's text and are live; four have none."""
+    """T43: 16 services have the current site's text and are live; four had none. T64:
+    social and ethical audits has the India team's text now."""
     drafts = ServicePage.objects.filter(live=False, locale__language_code="en")
 
     assert sorted(drafts.values_list("slug", flat=True)) == [
         "gafta-superintendence",
         "management-system-certification",
         "non-destructive-testing",
-        "social-and-ethical-audits",
     ]
 
 
