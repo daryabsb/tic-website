@@ -983,6 +983,7 @@ service_pages:
     source:
     - "ESG brochures.zip, page 3"
     brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
     summary: "ESG strategy, measurement and improvement: practical strategies, data-driven insights and implementation support."
     card_caption: "ESG advisory"
     intro: "Strategy, measurement and improvement. We support your sustainability journey with practical strategies, data-driven insights and implementation support to improve environmental, social and governance performance."
@@ -1068,6 +1069,7 @@ service_pages:
     source:
     - "ESG brochures.zip, page 4"
     brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
     summary: "Independent review of sustainability data, disclosures and claims, within the applicable engagement requirements."
     card_caption: "ESG assurance"
     intro: "Evidence for trust. Our independent assurance and verification support enhances the credibility, transparency and reliability of your sustainability data, disclosures and claims, within the applicable engagement requirements and our scope of competence. Our assurance team never reviews data that our advisory team prepared."
@@ -1162,6 +1164,7 @@ service_pages:
     source:
     - "ESG brochures.zip, page 5"
     brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
     summary: "Sustainability reports and disclosures that meet regulatory requirements and stakeholder expectations."
     card_caption: "Reporting and disclosure"
     intro: "From data to decisions. We help organizations prepare high-quality sustainability reports and disclosures that meet regulatory requirements, respond to stakeholder expectations and communicate their impact with clarity and credibility."
@@ -1254,6 +1257,7 @@ service_pages:
     source:
     - "ESG brochures.zip, page 6"
     brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
     summary: "Measure and manage greenhouse gas emissions across operations, value chains and products."
     card_caption: "GHG accounting"
     intro: "Measure today, enable a low-carbon tomorrow. We help organizations measure, analyse and manage their greenhouse gas emissions across operations, value chains and products, for informed decisions and a credible transition to a low-carbon future."
@@ -1346,6 +1350,7 @@ service_pages:
     source:
     - "ESG brochures.zip, page 7"
     brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
     summary: "The environmental impacts of products, services and processes across the whole life cycle."
     card_caption: "Life cycle assessment"
     intro: "Understand, improve, create impact. We help organizations assess the environmental impacts of their products, services and processes across the entire life cycle, for data-driven decisions, product innovation and a more sustainable value chain."
@@ -1434,6 +1439,7 @@ service_pages:
     source:
     - "ESG brochures.zip, page 8"
     brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
     summary: "Independent due diligence of alignment with the ISO 26000 social responsibility principles."
     card_caption: "ISO 26000"
     intro: "Assess, understand, strengthen. Independent due diligence to assess alignment with the ISO 26000 social responsibility principles and to strengthen your sustainability practices, governance and stakeholder value. ISO 26000 is guidance: it is not a certification standard, and this service gives no certificate."
@@ -1510,6 +1516,7 @@ service_pages:
     source:
     - "ESG brochures.zip, page 9"
     brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
     summary: "Understand EcoVadis requirements, assess current performance and prepare for the EcoVadis assessment."
     card_caption: "EcoVadis readiness"
     intro: "Strengthen performance, build resilience. We support organizations in understanding EcoVadis requirements, assessing current performance and implementing improvements to enhance sustainability practices and readiness for the EcoVadis assessment. TIC is not EcoVadis and does not give an EcoVadis rating."
@@ -1586,6 +1593,7 @@ service_pages:
     source:
     - "ESG brochures.zip, page 10"
     brochure: true  # rewrites a page the seed made with older text (D107)
+    talk_label: "Talk to our sustainability team"
     summary: "CBAM, product footprints, EPDs, responsible sourcing and sustainable operations, from compliance to competitiveness."
     card_caption: "Integrated solutions"
     intro: "From compliance to competitiveness. An integrated set of sustainability solutions to help organizations manage regulatory requirements, strengthen supply chain resilience and create long-term value."

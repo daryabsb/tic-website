@@ -56,6 +56,7 @@ def test_the_eight_pages_are_live_with_the_brochure_text(client, seeded_home):
         html = client.get(page.url).content.decode()
         assert "Our key services" in html and "Our approach" in html, slug
         assert "Value we create" in html and "Standards and frameworks" in html, slug
+        assert "Talk to our sustainability team" in html and "Talk to an inspector" not in html
 
 
 def test_nothing_waits_for_mikin_and_cion_is_shown(client, seeded_home):
@@ -76,6 +77,8 @@ def test_nothing_waits_for_mikin_and_cion_is_shown(client, seeded_home):
 
 
 def test_the_services_card_and_the_old_address_go_to_the_hub(client, seeded_home):
+    group_title = ServiceGroupPage.objects.get(group="sustainability", locale__language_code="en")
+    assert group_title.title == "Sustainability"  # the breadcrumb of the eight pages
     hub = SustainabilityPage.objects.get(locale__language_code="en")
     group = ServiceGroupPage.objects.get(group="sustainability", locale__language_code="en")
     assert group.see_also_id == hub.pk

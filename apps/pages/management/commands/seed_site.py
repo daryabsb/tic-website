@@ -529,14 +529,15 @@ class Command(BaseCommand):
                 self.seed_service_page(home, page, item)
         self.stdout.write(f"{locale.language_code}: services checked")
 
-    SERVICE_PAGE_FIELDS = ("summary", "card_caption", "intro", "header_caption")
+    SERVICE_PAGE_FIELDS = ("summary", "card_caption", "intro", "header_caption", "talk_label")
 
     def rewrite_seed_page(self, page, item: dict, title: str | None):
-        """T63 (D107): a page the seed made with an older text (T43) takes the brochure
-        text: its fields and parts are emptied, then filled as a new page. Only while no
+        """T63 (D107): a page the seed made with an older text (T43), or a new seed draft,
+        takes the brochure text: its fields (the default button label too) and parts are
+        emptied, then filled as a new page. Only while no
         person has saved it and its intro is not yet the brochure's, so a second run and
         an editor's text are left alone. The emptied page, or None."""
-        if not self.seed_made(page) or page.has_unpublished_changes:
+        if not self.seed_made(page) or not self.may_fill(page):
             return None
         if page.intro == item.get("intro"):
             return None

@@ -148,7 +148,7 @@ services:
       summary: "Awareness and internal-auditor courses, classroom and online, with dates, prices and the certificate you receive. Training is general knowledge and has no bearing on any TIC inspection or certification decision."
       link_label: "Course catalogue"
     - slug: "sustainability"
-      title: "Sustainability advisory · ESG assurance"
+      title: "Sustainability"
       group: "sustainability"
       summary: "Advisory helps you prepare; assurance reviews — never on data our advisory team prepared. Eight services, each on its own page."
       link_label: "All sustainability services"
