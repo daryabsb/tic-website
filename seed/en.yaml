@@ -129,7 +129,7 @@ services:
         - {slug: "product-conformity-certification", title: "Product conformity certification"}
         - {slug: "management-system-certification", title: "Management system certification [to be confirmed]"}
         - {slug: "halal-certification", title: "Halal certification"}
-        - {slug: "csuas-drone-certification", title: "CSUAS drone certification, India [approval pending]"}
+        - {slug: "csuas-drone-certification", title: "CSUAS drone certification, India (approval pending)"}
     - slug: "programs"
       title: "Certificate of Conformity (CoC) Programs"
       group: "programs"

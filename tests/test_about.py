@@ -56,7 +56,8 @@ def test_group_shows_three_companies_and_the_supplied_logo(client, about):
     for name in ("TIC Quality Control", "Seacorr", "LOX"):
         assert name in html
     assert "img/logo/tic-logo-480" in html  # the logo file, never redrawn
-    assert "[Seacorr logo]" in html
+    # No logo file: the name in the plate, never a "[ ]" placeholder (T68, D112).
+    assert '<span class="company__lp">Seacorr</span>' in html
     assert "TIC remains responsible for the result" in html
 
 

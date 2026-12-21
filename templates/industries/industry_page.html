@@ -8,7 +8,7 @@
 <div class="wrap thin{% if two_columns %} thin--two{% endif %}">
   {% if cards %}<section class="thin__sec" aria-labelledby="ind-services">
     <div><h2 class="h2" id="ind-services">{{ page.services_heading|default:_("Services for this industry") }}</h2><div class="rule"></div></div>
-    <div class="thin__list">{% for target, eyebrow, title, text in cards %}<a class="tcard tcard--sm" href="{% pageurl target %}">{% if eyebrow %}<span class="eyebrow">{{ eyebrow }}</span>{% endif %}<b>{{ title }}</b>{% if text %}<span>{{ text }}</span>{% endif %}</a>{% endfor %}</div>
+    <div class="thin__list">{% for target, eyebrow, title, text in cards %}<a class="tcard tcard--sm" href="{% pageurl target %}">{% if eyebrow %}<span class="eyebrow">{{ eyebrow }}</span>{% endif %}<b>{{ title }}</b>{% gapunit %}{% if text %}<span>{{ text }}</span>{% endif %}{% endgapunit %}</a>{% endfor %}</div>
   </section>{% endif %}
   {% if body_offices %}<section class="thin__sec" aria-labelledby="ind-offices">
     <div><h2 class="h2" id="ind-offices">{% if all_offices %}{% translate "Our offices" %}{% else %}{% translate "Offices" %}{% endif %}</h2><div class="rule"></div></div>
@@ -27,7 +27,7 @@
 {% if page.why_text or shown_figures %}
 <section class="band"><div class="wrap row band__row">
   <div class="stack band__text">{% if page.why_heading %}<div><h2 class="h2 h2--w">{{ page.why_heading }}</h2><div class="rule"></div></div>{% endif %}{% if page.why_text %}<p>{{ page.why_text }}</p>{% endif %}</div>
-  {% if shown_figures %}<div class="figs band__figs">{% for fig in shown_figures %}<div class="fig"><b{% if fig.highlight %} class="fig--red"{% endif %}>{{ fig.value }}</b><span>{{ fig.label }}</span></div>{% endfor %}</div>{% endif %}
+  {% if shown_figures %}<div class="figs band__figs">{% for fig in shown_figures %}{% gapunit %}<div class="fig"><b{% if fig.highlight %} class="fig--red"{% endif %}>{{ fig.value }}</b><span>{{ fig.label }}</span></div>{% endgapunit %}{% endfor %}</div>{% endif %}
 </div></section>
 {% endif %}
 {% if page.where_points %}

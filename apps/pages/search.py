@@ -90,6 +90,10 @@ def search(request):
 
 
 def _snippet(text) -> str:
+    from apps.pages.gaps import has_gap, hiding
+
+    if hiding() and has_gap(text):
+        return ""
     return Truncator(strip_tags(str(text or ""))).chars(220)
 
 

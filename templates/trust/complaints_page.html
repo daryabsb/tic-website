@@ -4,21 +4,21 @@
 {% block content %}
 {% request_url page as req_url %}{% translate "Make a complaint" as complaint_label %}{% include "includes/page_head.html" with intro=page.intro primary_label=complaint_label primary_href=req_url %}
 {% if page.complaint_title or page.appeal_title %}<div class="wrap row defs">
-  {% if page.complaint_title %}<div class="box"><span class="eyebrow">{% translate "Complaint" %}</span><b>{{ page.complaint_title }}</b><p>{{ page.complaint_text }}</p></div>{% endif %}
-  {% if page.appeal_title %}<div class="box"><span class="eyebrow">{% translate "Appeal" %}</span><b>{{ page.appeal_title }}</b><p>{{ page.appeal_text }}</p></div>{% endif %}
+  {% if page.complaint_title %}<div class="box"><span class="eyebrow">{% translate "Complaint" %}</span><b>{{ page.complaint_title }}</b>{% gapunit %}<p>{{ page.complaint_text }}</p>{% endgapunit %}</div>{% endif %}
+  {% if page.appeal_title %}<div class="box"><span class="eyebrow">{% translate "Appeal" %}</span><b>{{ page.appeal_title }}</b>{% gapunit %}<p>{{ page.appeal_text }}</p>{% endgapunit %}</div>{% endif %}
 </div>{% endif %}
 <div class="wrap row form-split">
   <div class="stack form-split__main">
     <div><h2 class="h2">{{ page.steps_heading }}</h2><div class="rule"></div></div>
     <ol class="stack steps">{% for block in page.steps %}
-      <li class="step"><div class="step__n" aria-hidden="true">{{ forloop.counter }}</div><div><b>{{ block.value.title }}</b><span>{{ block.value.text }}</span>{% if block.value.timing %}<em>{{ block.value.timing }}</em>{% endif %}</div></li>{% endfor %}
+      <li class="step"><div class="step__n" aria-hidden="true">{{ forloop.counter }}</div><div><b>{{ block.value.title }}</b>{% gapunit %}<span>{{ block.value.text }}</span>{% endgapunit %}{% if block.value.timing %}{% gapunit %}<em>{{ block.value.timing }}</em>{% endgapunit %}{% endif %}</div></li>{% endfor %}
     </ol>
-    {% if page.steps_note %}<p class="note">{{ page.steps_note }}</p>{% endif %}
+    {% if page.steps_note %}{% gapunit %}<p class="note">{{ page.steps_note }}</p>{% endgapunit %}{% endif %}
   </div>
   <div id="form" class="stack form-split__side">
     <div><h2 class="h2">{{ page.form_heading }}</h2><div class="rule"></div></div>
-    {% if page.form_text %}<p>{{ page.form_text }}</p>{% endif %}
-    <div class="row part-actions"><a class="btn" href="{{ req_url }}">{{ page.button_label }}</a>{% if page.other_ways %}<span class="meta">{{ page.other_ways }}</span>{% endif %}</div>
+    {% if page.form_text %}{% gapunit %}<p>{{ page.form_text }}</p>{% endgapunit %}{% endif %}
+    <div class="row part-actions"><a class="btn" href="{{ req_url }}">{{ page.button_label }}</a>{% if page.other_ways %}{% gapunit %}<span class="meta">{{ page.other_ways }}</span>{% endgapunit %}{% endif %}</div>
   </div>
 </div>
 {% endblock %}

@@ -11,7 +11,7 @@
   {% with photos=services|all_photos:"header_image" %}{% for service in services %}{% if photos %}<a class="svc svc--sm" href="{% pageurl service %}">
     <div class="photo">{% image service.header_image fill-720x340 as img %}<img src="{{ img.url }}" alt="" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">{% if service.card_caption %}<div class="cap">{{ service.card_caption }}</div>{% endif %}</div>
     <div class="svc__body"><b class="svc__title">{{ service.title }}</b>{% if service.summary %}<span class="svc__text">{{ service.summary }}</span>{% endif %}</div>
-  </a>{% else %}<a class="tcard" href="{% pageurl service %}"><b>{{ service.title }}</b>{% if service.summary %}<span>{{ service.summary }}</span>{% endif %}<span class="tri more">{% translate "View" %}</span></a>{% endif %}{% endfor %}{% endwith %}
+  </a>{% else %}<a class="tcard" href="{% pageurl service %}"><b>{{ service.title }}</b>{% gapunit %}{% if service.summary %}<span>{{ service.summary }}</span>{% endif %}{% endgapunit %}<span class="tri more">{% translate "View" %}</span></a>{% endif %}{% endfor %}{% endwith %}
   </div>
 </div>
 {% endif %}

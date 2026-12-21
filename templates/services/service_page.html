@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load i18n wagtailcore_tags zeneon tic %}
 {% comment %}A service page (design B-Service-PSI.dc.html; proposal 01 §6): the photo head with two buttons, then "On this page" and the named contact on the side, the eleven parts in the main column. The side list is built from the parts present. No CTA band: the request part is the page's action.{% endcomment %}
 {% block body_class %}page-service{% endblock %}
-{% block content %}
+{% block content %}{% visible_parts parts as parts %}{% toc_of toc parts as toc %}
 {% include "includes/page_head.html" with image=page.header_image image_alt=page.header_image_alt caption=page.header_caption intro=page.intro primary_label=contact.action_label primary_href="#form" secondary_label=page.talk_label secondary_href=contact_href %}
 <div class="wrap two-col svc-body">
   <aside class="two-col__side">

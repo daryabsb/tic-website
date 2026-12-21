@@ -10,7 +10,7 @@
   {% with photos=industries|all_photos:"header_image" %}{% for industry in industries %}{% if photos %}<a class="svc svc--sm" id="{{ industry.slug }}" href="{% pageurl industry %}">
     <div class="photo">{% image industry.header_image fill-720x340 as img %}<img src="{{ img.url }}" alt="" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">{% if industry.card_caption %}<div class="cap">{{ industry.card_caption }}</div>{% endif %}</div>
     <div class="svc__body"><b class="svc__title">{{ industry.title }}</b>{% if industry.summary %}<span class="svc__text">{{ industry.summary }}</span>{% endif %}</div>
-  </a>{% else %}<a class="tcard" id="{{ industry.slug }}" href="{% pageurl industry %}"><b>{{ industry.title }}</b>{% if industry.summary %}<span>{{ industry.summary }}</span>{% endif %}<span class="tri more">{% translate "View" %}</span></a>{% endif %}{% endfor %}{% endwith %}
+  </a>{% else %}<a class="tcard" id="{{ industry.slug }}" href="{% pageurl industry %}"><b>{{ industry.title }}</b>{% gapunit %}{% if industry.summary %}<span>{{ industry.summary }}</span>{% endif %}{% endgapunit %}<span class="tri more">{% translate "View" %}</span></a>{% endif %}{% endfor %}{% endwith %}
   </div>
 </div>
 {% endif %}

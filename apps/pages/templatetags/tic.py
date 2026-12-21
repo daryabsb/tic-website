@@ -285,3 +285,167 @@ def qr_svg(url: str) -> SafeString:
     code = segno.make(url, error="m")
     svg = code.svg_inline(svgclass="share__qr", dark="#000", light="#fff", title=url, omitsize=True)
     return mark_safe(svg)  # noqa: S308 (segno's own SVG; the URL is escaped in <title>)
+
+
+# -- gaps: "[ ]" placeholders left out of the live site (T68, D112) -------------------
+
+_GAP_GROUP = "_tic_gap_group"
+
+
+def _hiding(context) -> bool:
+    from apps.pages.gaps import hiding
+
+    return hiding(context.get("request"))
+
+
+def _count(context, kept: bool) -> None:
+    group = context.get(_GAP_GROUP)
+    if group is not None:
+        group[0] += 1
+        group[1] += int(kept)
+
+
+class GapUnitNode(template.Node):
+    """``{% gapunit %}…{% endgapunit %}``: the content, or nothing when it holds a
+    placeholder and gaps are hidden."""
+
+    def __init__(self, nodelist):
+        self.nodelist = nodelist
+
+    def render(self, context):
+        from apps.pages.gaps import has_gap
+
+        html = self.nodelist.render(context)
+        hide = _hiding(context) and has_gap(html)
+        _count(context, kept=not hide)
+        return "" if hide else html
+
+
+class GapBlocksNode(template.Node):
+    """``{% gapblocks %}{{ value|richtext }}{% endgapblocks %}``: rich text without the
+    paragraphs, list items and headings that hold a placeholder; nothing when no text is
+    left."""
+
+    def __init__(self, nodelist):
+        self.nodelist = nodelist
+
+    def render(self, context):
+        from apps.pages.gaps import has_gap, is_blank, strip_gap_blocks
+
+        html = self.nodelist.render(context)
+        if not _hiding(context) or not has_gap(html):
+            _count(context, kept=True)
+            return html
+        html = strip_gap_blocks(html)
+        kept = not is_blank(html) and not has_gap(html)
+        _count(context, kept=kept)
+        return mark_safe(html) if kept else ""  # noqa: S308 (the rendered template, less some blocks)
+
+
+class GapGroupNode(template.Node):
+    """``{% gapgroup %}…{% endgapgroup %}``: nothing when it holds units and every unit
+    in it was left out (a part with only gaps is not drawn). A group counts as one unit
+    in the group around it."""
+
+    def __init__(self, nodelist):
+        self.nodelist = nodelist
+
+    def render(self, context):
+        group = [0, 0]
+        with context.push(**{_GAP_GROUP: group}):
+            html = self.nodelist.render(context)
+        if group[0] and not group[1]:
+            _count(context, kept=False)
+            return ""
+        if group[0]:
+            _count(context, kept=True)
+        return html
+
+
+def _gap_tag(node_class, end):
+    def compile_tag(parser, token):
+        nodelist = parser.parse((end,))
+        parser.delete_first_token()
+        return node_class(nodelist)
+
+    return compile_tag
+
+
+register.tag("gapunit", _gap_tag(GapUnitNode, "endgapunit"))
+register.tag("gapblocks", _gap_tag(GapBlocksNode, "endgapblocks"))
+register.tag("gapgroup", _gap_tag(GapGroupNode, "endgapgroup"))
+
+
+@register.simple_tag(takes_context=True)
+def gap_free(context, items, attr="value"):
+    """``{% gap_free facts as facts %}``: the items whose ``attr`` holds no placeholder
+    (all of them when gaps are shown)."""
+    from apps.pages.gaps import has_gap
+
+    items = list(items or ())
+    if not _hiding(context):
+        return items
+    return [item for item in items if not has_gap(getattr(item, attr, item))]
+
+
+@register.simple_tag(takes_context=True)
+def visible_parts(context, parts):
+    """``{% visible_parts parts as parts %}``: the stream parts that draw something.
+    A part whose units are all gaps renders nothing (``gapgroup``), so it is not drawn,
+    not numbered and not in "On this page"."""
+    if not _hiding(context):
+        return list(parts or ())
+    from apps.pages.gaps import is_blank
+
+    shown = []
+    for block in parts or ():
+        with context.push(num="00", first=not shown):
+            html = block.block.render(block.value, context=context.flatten())
+        if not is_blank(html):
+            shown.append(block)
+    return shown
+
+
+@register.simple_tag
+def toc_of(toc, parts):
+    """The "On this page" rows of the parts that are drawn."""
+    names = {block.block_type for block in parts or ()}
+    return [row for row in toc or () if row[0] in names]
+
+
+@register.simple_tag(takes_context=True)
+def ungapped(context, value, fallback=""):
+    """``{% ungapped row.examples "—" %}``: the value, or the fallback when it is empty
+    or is a placeholder and gaps are hidden."""
+    from apps.pages.gaps import has_gap
+
+    if not value or (_hiding(context) and has_gap(value)):
+        return fallback
+    return value
+
+
+@register.simple_tag(takes_context=True)
+def filled_columns(context, rows, *names):
+    """``{% filled_columns rows "examples" "standard" as cols %}``: the column names that
+    have at least one filled cell (a column of placeholders only is not drawn)."""
+    from apps.pages.gaps import has_gap
+
+    hide = _hiding(context)
+    shown = []
+    for name in names:
+        for row in rows or ():
+            value = row.get(name) if hasattr(row, "get") else getattr(row, name, "")
+            if value and not (hide and has_gap(value)):
+                shown.append(name)
+                break
+    return shown
+
+
+@register.simple_tag(takes_context=True)
+def without_gap_parts(context, value):
+    """``{% without_gap_parts office.address as address %}``: the text without its
+    comma-separated parts and lines that are only a placeholder ("Maharagama, [postal
+    code]" is "Maharagama") while gaps are hidden."""
+    from apps.pages.gaps import without_gaps
+
+    return without_gaps(value) if _hiding(context) else str(value or "")
