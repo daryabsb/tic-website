@@ -64,3 +64,8 @@ Delete an old version only when no page uses it. The document page shows **Usage
 The public **Downloads library** lists rows of the **Downloads** snippet, not the
 document library itself. A content manager adds a row: title, type, the document or a
 link, the program or service, version, date, owner and languages.
+
+The **program or service** page also shows the row. On a service page, the rows show
+under **Policies, procedures and forms**, after the standards. The **Policies and
+procedures** page under About shows the rows that have it as their page. To remove a
+file from a page, clear the page on its row, or delete the row.
