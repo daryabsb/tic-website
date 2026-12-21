@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n wagtailcore_tags %}
+{% comment %}Policies and procedures (T69, D115): the page head, then the Download rows whose program or service is this page, one line each, and a link to the full library.{% endcomment %}
+{% block body_class %}page-policies{% endblock %}
+{% block content %}
+{% include "includes/page_head.html" with intro=page.intro %}
+<div class="wrap stack policies">
+  {% if rows %}{% include "resources/download_list.html" with rows=rows %}{% endif %}
+  {% if library %}<p><a class="tri" href="{% pageurl library %}">{% translate "All downloads in the library" %}</a></p>{% endif %}
+</div>
+{% include "includes/cta_band.html" %}
+{% endblock %}

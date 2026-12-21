@@ -1,6 +1,6 @@
 """Trust pages (master plan 03; T22, T23, T44): the ``Accreditation`` snippet, the
 Accreditations page, ``ContentPage`` for the policy pages (Impartiality, Subcontracting,
-Certificate and logo use, Privacy, Terms) and ``ComplaintsPage``.
+Certificate and logo use, Privacy, Terms), ``PoliciesPage`` (T69) and ``ComplaintsPage``.
 
 The rule of proposal 01 §5.6: a mark appears only with its number and a link to the
 register that issued it. The table shows every ``is_public`` row; the footer and the
@@ -257,6 +257,34 @@ class AccreditationsPage(DescribedPage, ScriptNormalisationMixin, Page):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         context["rows"] = Accreditation.objects.public().select_related("certificate_file")
+        return context
+
+
+class PoliciesPage(DescribedPage, ScriptNormalisationMixin, Page):
+    """Policies and procedures (T69, D115; Darya's 1A of Dec 21, 2026): next to
+    Impartiality under About, the Download rows whose program or service is this page
+    (the India entity's policies and procedures from Cion Karra). Not in the menus
+    (D113): About, the Client area and the library link to it."""
+
+    intro = models.TextField(_("intro"), max_length=600, blank=True)
+
+    parent_page_types = ["pages.AboutPage"]
+    subpage_types = []
+    max_count_per_parent = 1
+
+    override_translatable_fields = _translatable("intro")
+    content_panels = [*Page.content_panels, FieldPanel("intro")]
+    search_fields = [*Page.search_fields, index.SearchField("intro")]
+
+    class Meta:
+        verbose_name = _("policies and procedures page")
+
+    def get_context(self, request, *args, **kwargs):
+        from apps.resources.models import Download, DownloadsPage
+
+        context = super().get_context(request, *args, **kwargs)
+        context["rows"] = Download.for_page(self)
+        context["library"] = DownloadsPage.objects.live().filter(locale=self.locale).first()
         return context
 
 

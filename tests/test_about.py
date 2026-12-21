@@ -56,9 +56,22 @@ def test_group_shows_three_companies_and_the_supplied_logo(client, about):
     for name in ("TIC Quality Control", "Seacorr", "LOX"):
         assert name in html
     assert "img/logo/tic-logo-480" in html  # the logo file, never redrawn
-    # No logo file: the name in the plate, never a "[ ]" placeholder (T68, D112).
-    assert '<span class="company__lp">Seacorr</span>' in html
+    # The Seacorr and LOX logo files from the seed (T69, D114).
+    assert 'alt="Seacorr"' in html and 'alt="LOX"' in html
     assert "TIC remains responsible for the result" in html
+
+
+def test_a_company_with_no_logo_file_shows_its_name(client, about):
+    """No logo file: the name in the plate, never a "[ ]" placeholder (T68, D112)."""
+    group = GroupPage.objects.get(slug="group")
+    raw = list(group.companies.raw_data)
+    for block in raw:
+        if block["value"]["name"] == "Seacorr":
+            block["value"]["logo"] = None
+    group.companies = raw
+    group.save_revision().publish()
+    html = client.get("/en/about/group/").content.decode()
+    assert '<span class="company__lp">Seacorr</span>' in html
 
 
 def test_group_page_needs_the_independence_sentence(about):

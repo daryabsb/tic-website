@@ -26,7 +26,9 @@ from zeneon_cms.core.text import ScriptNormalisationMixin
 from apps.pages.describe import DescribedPage
 from apps.pages.facts import fact_cell, facts_panel, note_field, value_field
 from apps.pages.models import _image, _translatable
-from apps.services.blocks import PART_BLOCK_COUNTS, PART_TITLES, SERVICE_PARTS
+from apps.resources.models import Download
+from apps.resources.parts import DownloadsPart
+from apps.services.blocks import PART_BLOCK_COUNTS, PART_NAMES, PART_TITLES, SERVICE_PARTS
 from apps.services.rules import part_has_content, service_page_problems
 
 
@@ -332,10 +334,17 @@ class ServicePage(ScriptNormalisationMixin, _HeaderFields, Page):  # noqa: DJ008
         context["parts"] = parts = [
             block for block in self.parts if part_has_content(block.block_type, block.value)
         ]
+        # T69 (D115): the Download rows of this page, drawn after the standards.
+        rows = Download.for_page(self)
+        if rows:
+            last = PART_NAMES.index("standards")
+            at = sum(1 for b in parts if PART_NAMES.index(b.block_type) <= last)
+            parts.insert(at, DownloadsPart(rows))
+        titles = {**PART_TITLES, "downloads": _("Policies, procedures and forms")}
         context["toc"] = [
-            (block.block_type, PART_TITLES[block.block_type])
+            (block.block_type, titles[block.block_type])
             for block in parts
-            if block.block_type in PART_TITLES
+            if block.block_type in titles
         ]
         context["contact"] = next(
             (block.value for block in self.parts if block.block_type == "contact"), None

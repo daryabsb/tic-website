@@ -7,7 +7,8 @@ the home page (/news/, /downloads/, /training/, /questions/), and share a tab st
 
 - ``Download``: a snippet, one current file or link with its type, program or service,
   version, date, owner and languages (master plan 09: "there is only ever one current
-  copy"). A row needs a document or a link.
+  copy"). A row needs a document or a link. A row whose program or service is a page
+  is also listed on that page (T69, D115).
 - ``DownloadsPage``: the library, filtered by words, type, program or service, language.
 - ``QAPage``: every question of the live program and service pages of its language,
   grouped by page with its owner (``apps.resources.qa``), filtered by words.
@@ -29,6 +30,7 @@ DOWNLOAD_KINDS = [
     ("product_list", _("Product list")),
     ("fee_structure", _("Fee structure")),
     ("policy", _("Policy")),
+    ("procedure", _("Procedure")),  # T69 (D115)
     ("brochure", _("Brochure")),
     ("certificate", _("Certificate or letter")),
     ("register", _("Register entry")),
@@ -100,6 +102,14 @@ class Download(index.Indexed, models.Model):
 
     def __str__(self):
         return self.title
+
+    @classmethod
+    def for_page(cls, page) -> list:
+        """The rows whose program or service is this page (T69, D115): a service page
+        and the Policies and procedures page list them. Matched by translation key, so
+        the same page in another language lists the same rows."""
+        rows = cls.objects.filter(topic__translation_key=page.translation_key)
+        return list(rows.select_related("document"))
 
     def clean(self):
         super().clean()

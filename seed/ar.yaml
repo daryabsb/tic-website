@@ -362,6 +362,11 @@ strings:
     ar: "عندما نتعاقد من الباطن نخبرك، ونبقى مسؤولين."
   - en: "How we protect decisions from commercial pressure."
     ar: "كيف نحمي القرارات من الضغوط التجارية."
+  # T69 (D115): the Policies and procedures link on About.
+  - en: "Policies and procedures"
+    ar: "السياسات والإجراءات"
+  - en: "Our certification policies and procedures, each as a PDF."
+    ar: "سياسات وإجراءات الشهادات لدينا، كل منها ملف PDF."
   - en: "Complaints and appeals"
     ar: "الشكاوى والاستئنافات"
   - en: "How to disagree with us, and what happens next."

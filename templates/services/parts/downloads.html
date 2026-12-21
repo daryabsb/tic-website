@@ -1,0 +1,4 @@
+{% load i18n %}{% if value %}<section id="downloads" class="sec{% if first %} sec--first{% endif %}">
+  <span class="num">{{ num }} · {% translate "Policies, procedures and forms" %}</span>
+  {% include "resources/download_list.html" with rows=value %}
+</section>{% endif %}

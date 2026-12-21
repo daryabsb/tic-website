@@ -3178,3 +3178,16 @@ msgstr "المقياس (البيانات البيئية)"
 
 msgid "Clipboard (audit)"
 msgstr "الحافظة (التدقيق)"
+
+# T69 (D115): the downloads of a page, a standard's own PDF.
+msgid "Procedure"
+msgstr "إجراء"
+
+msgid "Policies, procedures and forms"
+msgstr "السياسات والإجراءات والنماذج"
+
+msgid "Read it (PDF)"
+msgstr "اقرأه (PDF)"
+
+msgid "All downloads in the library"
+msgstr "كل الملفات في مكتبة التنزيلات"

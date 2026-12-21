@@ -112,7 +112,7 @@ def test_the_contents_list_shows_an_ampersand_as_text(client, seeded):
 
 
 def test_the_downloads_library_lists_the_seed_rows_and_filters_them(client, seeded):
-    assert Download.objects.count() == 6
+    assert Download.objects.count() == 26  # T69: twenty more rows
     page = html(client, "/en/downloads/")
     assert "ANAB accreditation certificate and scope" in page and "AI-3314" in page
     assert "Impartiality policy" in page and ">PDF<" in page and ">LINK<" in page
