@@ -20,6 +20,7 @@ import csv
 import datetime
 import json
 import re
+import uuid
 from pathlib import Path
 
 import yaml
@@ -65,6 +66,7 @@ from apps.trust.models import (
     AccreditationsPage,
     ComplaintsPage,
     ContentPage,
+    PoliciesPage,
 )
 from apps.verify.models import VerifyPage
 
@@ -528,6 +530,7 @@ class Command(BaseCommand):
             elif self.may_fill(page):
                 self.seed_service_page(home, page, item)
             self.fill_contact_person(page, item)
+            self.fill_standard_documents(page, item)
         for slug in moved_file.get("retired") or []:
             # T64: a page the seed made that the new content has no place for goes
             # offline (its address redirects); a page a person saved stays.
@@ -583,6 +586,51 @@ class Command(BaseCommand):
                 self.changes += 1
                 return
 
+    def standard_row(self, row: dict) -> dict:
+        """A Standards row with its ``document`` (a seed PDF) as the document's id (T69)."""
+        row = dict(row)
+        if isinstance(row.get("document"), dict):
+            row["document"] = self.document(row["document"]).pk
+        return row
+
+    def fill_standard_documents(self, page, item: dict) -> None:
+        """T69 (D115): a Standards row with no PDF gets the seed's PDF (matched by its
+        number), on a page no person has saved; an editor's choice stays."""
+        if page is None or not self.seed_made(page) or not self.may_fill(page):
+            return
+        files = {
+            row.get("number"): row["document"]
+            for part in item.get("parts", [])
+            if part["type"] == "standards"
+            for row in (part.get("value") or {}).get("standards") or []
+            if isinstance(row.get("document"), dict)
+        }
+        if not files:
+            return
+        page = ServicePage.objects.get(pk=page.pk)
+        parts = list(page.parts.raw_data)
+        changed = False
+        for index, block in enumerate(parts):
+            if block.get("type") != "standards":
+                continue
+            value = dict(block.get("value") or {})
+            rows = []
+            for entry in value.get("standards") or []:
+                wrapped = entry.get("type") == "item" and "value" in entry  # ListBlock item
+                row = dict(entry["value"] if wrapped else entry)
+                if not row.get("document") and row.get("number") in files:
+                    row["document"] = self.document(files[row["number"]]).pk
+                    changed = True
+                rows.append({**entry, "value": row} if wrapped else row)
+            value["standards"] = rows
+            parts[index] = {**block, "value": value}
+        if changed:
+            page.parts = parts
+            revision = page.save_revision()
+            if page.live:
+                revision.publish()
+            self.changes += 1
+
     def seed_service_page(self, home, page, data: dict) -> None:
         """A service page with the current site's text (T43, D82): its parts hold what
         ticqc.ae says; a part the current site has no text for is empty and not drawn.
@@ -597,6 +645,9 @@ class Command(BaseCommand):
             if part["type"] == "contact" and isinstance(value.get("person"), dict):
                 # The named contact (T51): a Person found or made by title.
                 value["person"] = self.person(page.locale, value["person"]).pk
+            if part["type"] == "standards":
+                rows = value.get("standards") or []
+                value["standards"] = [self.standard_row(row) for row in rows]
             parts.append({"type": part["type"], "value": value})
         self.fill_and_publish(page, data, self.SERVICE_PAGE_FIELDS, streams=[("parts", parts)])
 
@@ -956,7 +1007,10 @@ class Command(BaseCommand):
                 independence=grp["independence"],
             )
             if touch:
-                companies = [{"type": "company", "value": row} for row in grp.get("companies", [])]
+                companies = [
+                    {"type": "company", "value": self.company_row(row)}
+                    for row in grp.get("companies", [])
+                ]
                 self.fill_page(page, grp, self.GROUP_FIELDS, streams=[("companies", companies)])
 
         if trust:  # before the sections: their cards link to the trust pages (T22)
@@ -968,7 +1022,51 @@ class Command(BaseCommand):
                 sections = self.link_pages(home, sections)
             self.fill_page(about, data, self.ABOUT_FIELDS, streams=[("sections", sections)])
             self.seed_statements(about, data.get("sections") or [])
+            self.seed_about_links(home, about, data.get("sections") or [])
         self.stdout.write(f"{locale.language_code}: about checked")
+
+    NEW_ABOUT_LINKS = ("about/policies-and-procedures",)  # T69 (D115)
+
+    def seed_about_links(self, home, about, sections) -> None:
+        """T69 (D115): a link added to the seed after About was filled goes into the
+        story links and the "In this section" links, after the link before it in the
+        seed, once. A page a person has saved is left alone."""
+        if not self.seed_made(about) or about.has_unpublished_changes:
+            return
+
+        def page_of(entry):
+            return (entry["value"] if entry.get("type") == "item" else entry).get("page")
+
+        raw = list(about.sections.raw_data)
+        changed = False
+        for n, block in enumerate(raw):
+            new = next((s for s in sections if s["type"] == block["type"]), None)
+            value = dict(block.get("value") or {})
+            if new is None or "links" not in value:
+                continue
+            seed_links = new["value"].get("links") or []
+            links = list(value["links"] or [])
+            for k, link in enumerate(seed_links):
+                if link.get("page") not in self.NEW_ABOUT_LINKS:
+                    continue
+                row = self.link_pages(home, link)
+                if "page" not in row or row["page"] in [page_of(e) for e in links]:
+                    continue
+                before = self.link_pages(home, seed_links[k - 1]).get("page") if k else None
+                at = next(
+                    (i + 1 for i, e in enumerate(links) if before and page_of(e) == before),
+                    len(links),
+                )
+                wrapped = bool(links) and links[0].get("type") == "item"
+                entry = {"type": "item", "value": row, "id": str(uuid.uuid4())}
+                links.insert(at, entry if wrapped else row)
+                changed = True
+            value["links"] = links
+            raw[n] = {**block, "value": value}
+        if changed:
+            about.sections = raw
+            about.save_revision().publish()
+            self.changes += 1
 
     def seed_statements(self, about, sections) -> None:
         """Mission, vision and values (T43, D85) on an About page the seed filled before
@@ -1015,6 +1113,14 @@ class Command(BaseCommand):
 
         for item in data.get("policies", []):
             self.policy(home, about, item, owner)
+
+        page_data = data.get("policies_page")  # T69 (D115): not in the menus (D113)
+        if page_data:
+            page, touch = self.child(
+                about, PoliciesPage, page_data["slug"], page_data["title"], live=True
+            )
+            if touch:
+                self.fill_page(page, page_data, ("intro",))
         self.stdout.write(f"{locale.language_code}: trust pages checked")
 
     def policy(self, home, about, item: dict, owner) -> None:
@@ -1093,6 +1199,14 @@ class Command(BaseCommand):
         if any(changed):
             item.full_clean()
             item.save()
+
+    def company_row(self, row: dict) -> dict:
+        """A company card with its ``logo`` (a file in ``seed/marks/``, the company's own
+        logo as staging holds it; D114) as the image's id."""
+        row = dict(row)
+        if isinstance(row.get("logo"), dict):
+            row["logo"] = self.mark_image(row["logo"]).pk
+        return row
 
     def mark_image(self, row: dict):
         """The seed symbol ``seed/marks/<file>`` as a Wagtail image, made once."""
@@ -1285,9 +1399,18 @@ class Command(BaseCommand):
             for order, row in enumerate((data.get("downloads") or {}).get("rows", [])):
                 row = dict(row)
                 title = row.pop("document", "")
-                document = Document.objects.filter(title=title).first() if title else None
+                if isinstance(title, dict):  # T69: a seed PDF of its own, made here
+                    document = self.document(title)
+                else:
+                    document = Document.objects.filter(title=title).first() if title else None
                 if title and document is None:
+                    self.stderr.write(f"download: no document {title}")
                     continue  # the PDF is seeded by its own page first
+                path = row.pop("topic", "")
+                if path:  # T69: the page that lists the row (D115)
+                    row["topic"] = Page.objects.filter(
+                        url_path=f"{home.url_path}{path.strip('/')}/"
+                    ).first()
                 values = {**row, "document": document, "sort_order": (order + 1) * 10}
                 if values.get("date"):
                     values["date"] = datetime.date.fromisoformat(values["date"])

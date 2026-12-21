@@ -750,6 +750,7 @@ service_pages:
           name: "Certification backed by ISO/IEC 17065 standards"
         - number: "ICAS-Halal v1 rev1.1"
           name: "ICAS-Halal for Meat & Meat Products (Exports): standard compliance prerequisites for international export markets"
+          document: {file: "QCI-i-CAS-Halal-Meat-and-Meat-Products-for-Exports-v1-rev1.1.pdf", title: "QCI i-CAS Halal Meat and Meat Products for Exports, Version 1 Revision 1.1"}  # T69
     - type: "where"
       value:
         heading: ""
@@ -842,8 +843,10 @@ service_pages:
         standards:
         - number: "Drone Rules, 2021"
           name: "Comprehensive legal framework, operating requirements, and statutory boundaries for unmanned aircraft systems"
+          document: {file: "Drone-Rules-2021.pdf", title: "Drone Rules, 2021 (Gazette of India, 25 August 2021)"}  # T69
         - number: "CSUAS Scheme"
           name: "Official rules and structure governing the Certification Scheme for Unmanned Aircraft Systems"
+          document: {file: "CSUAS-Certification-Scheme-for-Unmanned-Aircraft-Systems-2022.pdf", title: "Certification Scheme for Unmanned Aircraft Systems (Gazette of India, 26 January 2022)"}  # T69
     - type: "where"
       value:
         heading: "Where"

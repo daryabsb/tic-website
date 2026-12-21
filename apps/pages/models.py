@@ -164,6 +164,7 @@ class AboutPage(DescribedPage, ScriptNormalisationMixin, Page):
         "pages.GroupPage",
         "trust.AccreditationsPage",
         "trust.ContentPage",
+        "trust.PoliciesPage",
         "trust.ComplaintsPage",
         "careers.CareersPage",
     ]
@@ -405,7 +406,9 @@ class ClientAreaPage(DescribedPage, ScriptNormalisationMixin, Page):
         from apps.industries.models import IndustryIndexPage
         from apps.offices.models import ContactPage, OfficeIndexPage, OfficePage
         from apps.programs.models import ProgramIndexPage
+        from apps.resources.models import DownloadsPage
         from apps.services.models import ServiceIndexPage
+        from apps.trust.models import PoliciesPage
         from apps.verify.models import VerifyPage
 
         context = super().get_context(request, *args, **kwargs)
@@ -423,6 +426,8 @@ class ClientAreaPage(DescribedPage, ScriptNormalisationMixin, Page):
                 first(OfficeIndexPage),
                 first(ContactPage),
                 first(CareersPage),  # T59 (D103)
+                first(PoliciesPage),  # T69 (D115)
+                first(DownloadsPage),  # T69 (D115)
             )
             if page is not None
         ]

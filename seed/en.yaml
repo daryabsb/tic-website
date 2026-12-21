@@ -599,6 +599,7 @@ about:
         links:
           - {label: "Accreditations and approvals", page: "about/accreditations"}
           - {label: "Impartiality", page: "about/impartiality"}
+          - {label: "Policies and procedures", page: "about/policies-and-procedures"}  # T69 (D115)
           - {label: "Our group", page: "about/group"}
         timeline:
           heading: "A short, dated timeline"
@@ -634,6 +635,7 @@ about:
           - {title: "Accreditations and approvals", page: "about/accreditations", text: "What each mark means, with its number, scope, status and register link."}
           - {title: "Subcontracting and partner laboratories", page: "about/subcontracting", text: "When we subcontract, we tell you, and we stay responsible."}
           - {title: "Impartiality", page: "about/impartiality", text: "How we protect decisions from commercial pressure."}
+          - {title: "Policies and procedures", page: "about/policies-and-procedures", text: "Our certification policies and procedures, each as a PDF."}  # T69 (D115)
           - {title: "Complaints and appeals", text: "How to disagree with us, and what happens next."}
           - {title: "Certificate and logo use", page: "about/certificate-and-logo-use", text: "What a client may and may not do with a TIC certificate."}
           - {title: "Careers", text: "Open roles and how we hire inspectors."}
@@ -671,12 +673,12 @@ about:
       - {name: "TIC Quality Control", is_tic: true, legal_name: "TIC Quality Control L.L.C., Dubai", founded: "2021", does: "Testing, inspection, certification; Certificate of Conformity (CoC) Programs", accreditation: "ISO/IEC 17020 Type A, ANAB AI-3314", link_label: "This site"}
       # Seacorr facts from seacorr.com (about-us; ANAB news post of 1 Nov 2024), Nov 13, 2026.
       # Seacorr approvals from its "Certificates" slide (seacorr.com deck; Darya, Nov 29, 2026, T45).
-      - {name: "Seacorr", legal_name: "[to be supplied]", founded: "2007", does: "Inspection and testing services, Dubai: non-destructive testing and technical inspection", accreditation: "ISO/IEC 17020; ISO 9001, 14001 and 45001; DNV, ABS and Indian Register approvals; TIC Council member", link_label: "seacorr.com", link_url: "https://seacorr.com/"}
+      - {name: "Seacorr", logo: {file: "seacorr-logo.png", title: "Seacorr Non-Destructive Testing"}, legal_name: "[to be supplied]", founded: "2007", does: "Inspection and testing services, Dubai: non-destructive testing and technical inspection", accreditation: "ISO/IEC 17020; ISO 9001, 14001 and 45001; DNV, ABS and Indian Register approvals; TIC Council member", link_label: "seacorr.com", link_url: "https://seacorr.com/"}
       # LOX facts from the LOX catalogue V008 (4 Nov 2025), pages 2-3 (Darya, Nov 13, 2026).
       # LOX bodies from the LOX letterhead V13 (26 Jan 2021): IQAS 17020, EGAC 17021-1 and 17021-3, ISO 9001:2015,
       # TIC Council (Darya, Nov 29, 2026, T45). The catalogue adds 17025 and 17065 with no body named.
       # loxqc.com is offline for repair: add link_url "https://loxqc.com/" when it is back.
-      - {name: "LOX", legal_name: "Lox for Quality Control & Certification, Ltd, Slemani", founded: "2017", does: "Third-party testing, inspection and certification in Iraq; partner in the Iraq Certificate of Conformity appointment with COSQC", accreditation: "ISO/IEC 17020, 17021-1, 17021-3, 17025 and 17065; ISO 9001; TIC Council member", link_label: "loxqc.com"}
+      - {name: "LOX", logo: {file: "lox-logo.png", title: "Lox Company for Quality control"}, legal_name: "Lox for Quality Control & Certification, Ltd, Slemani", founded: "2017", does: "Third-party testing, inspection and certification in Iraq; partner in the Iraq Certificate of Conformity appointment with COSQC", accreditation: "ISO/IEC 17020, 17021-1, 17021-3, 17025 and 17065; ISO 9001; TIC Council member", link_label: "loxqc.com"}
     independence_heading: "Independence, in one sentence"
     independence: "Shared ownership does not influence any inspection or certification decision. When TIC engages a group company for part of an inspection, we tell the client in advance, and TIC remains responsible for the result."
 
@@ -811,6 +813,12 @@ trust:
       certificate: {file: "TIC-ISO-45001-KAOH202409083.pdf", title: "ISO 45001 certificate KAOH202409083"}
       certificate_label: "Certificate PDF"
       about: "ISO 45001 is the international standard for occupational health and safety management systems. KVQA Assessment audits our Dubai company against it every year, for the same services as ISO 9001."
+  # T69 (D115; Darya's 1A, Dec 21, 2026): next to Impartiality, not in the menus. It lists
+  # the Download rows whose topic is this page (resources.downloads.rows below).
+  policies_page:
+    slug: "policies-and-procedures"
+    title: "Policies and procedures"
+    intro: "The policies and procedures of TIC Quality Control Pvt. Ltd., India, for its certification work: quality, impartiality, integrity and conduct, confidentiality, audits, suspension and withdrawal of certification, and the information we make public. Each file shows its document number and date."
   accreditations_page:
     slug: "accreditations"
     title: "Accreditations and approvals"
@@ -1014,9 +1022,32 @@ resources:
       - {title: "ANAB accreditation certificate and scope", kind: "certificate", link: "https://search.anab.org/public/organization_files/TIC-Quality-Control-LLC-Cert-and-Scope-File-10-16-2026_1792169068.pdf", topic_name: "Inspection", version: "AI-3314", date: "2026-10-16", owner: "Quality Manager", languages: "en"}
       - {title: "GOEIC register entry", kind: "register", link: "https://www.goeic.gov.eg/en/company-guide/registered-inspection-and-audit-companies/73", topic_name: "Egypt CoI", version: "Record 73", date: "2025-06-30", owner: "Cairo", languages: "ar"}
       - {title: "Impartiality policy", kind: "policy", document: "TIC-IMS-IMP-A-25-10 Impartiality Policy", version: "TIC-IMS-IMP-A-25-10", owner: "Quality Manager", languages: "en"}
-      - {title: "Impartiality, confidentiality and conflict of interest policy (India)", kind: "policy", document: "TIC-PY-02 Impartiality, Confidentiality and Conflict of Interest Policy", version: "TIC-PY-02", owner: "Quality Manager", languages: "en"}
+      - {title: "Impartiality, confidentiality and conflict of interest policy (India)", kind: "policy", document: "TIC-PY-02 Impartiality, Confidentiality and Conflict of Interest Policy", version: "TIC-PY-02", owner: "Quality Manager", topic: "about/policies-and-procedures", topic_name: "Policies and procedures", languages: "en"}
       - {title: "Control of the use of the certification mark", kind: "policy", document: "TIC-UCM-01 Control the Use of Certification Mark", version: "TIC-UCM-01", owner: "Quality Manager", languages: "en"}
-      - {title: "Approved subcontractors (inspection and testing)", kind: "policy", document: "Approved Subcontractors (inspection and testing)", owner: "Quality Manager", languages: "en"}
+      - {title: "Approved subcontractors (inspection and testing)", kind: "policy", document: "Approved Subcontractors (inspection and testing)", owner: "Quality Manager", topic: "services/certification/halal-certification", topic_name: "Halal", languages: "en"}
+      # T69 (D115): Cion Karra's files of Dec 21, 2026 (TIC Quality Control Pvt. Ltd., India).
+      # Version is the document number, date the latest issue or revision date on page 1;
+      # a file that shows neither leaves them empty. The page of the topic lists the row.
+      - {title: "Halal audit procedure", kind: "procedure", document: {file: "TIC-HAL-SOP-03-Halal-Audit-Procedure.pdf", title: "TIC-HAL-SOP-03 Audit Procedure - Halal"}, topic: "services/certification/halal-certification", topic_name: "Halal", version: "TIC-HAL-SOP-03", date: "2026-04-01", languages: "en"}
+      - {title: "Control of the use of the TIC QC mark and the Halal mark", kind: "procedure", document: {file: "TIC-HAL-SOP-06-Control-the-Use-of-TIC-QC-Mark-and-Halal.pdf", title: "TIC-HAL-SOP-06 Control the Use of TIC QC Mark and Halal"}, topic: "services/certification/halal-certification", topic_name: "Halal", version: "TIC-HAL-SOP-06", date: "2026-04-01", languages: "en"}
+      - {title: "i-CAS Halal certification: the steps for exporters", kind: "procedure", document: {file: "i-CAS-Halal-Client-Support.pdf", title: "i-CAS Halal Certification - Client Support"}, topic: "services/certification/halal-certification", topic_name: "Halal", languages: "en"}
+      - {title: "i-CAS Halal certification fee structure", kind: "fee_structure", document: {file: "TIC-HAL-FS-01-i-CAS-Halal-Fee-Structure.pdf", title: "TIC-HAL-FS-01 i-CAS Halal Certification Fee Structure"}, topic: "services/certification/halal-certification", topic_name: "Halal", version: "TIC-HAL-FS-01", date: "2026-04-01", languages: "en"}
+      - {title: "i-CAS Halal application form", kind: "form", document: {file: "TIC-HAL-F01-i-CAS-Halal-Application-Form.pdf", title: "TIC-HAL-F01 Application Form i-CAS Halal"}, topic: "services/certification/halal-certification", topic_name: "Halal", version: "TIC-HAL-F01", date: "2026-10-12", languages: "en"}
+      - {title: "CSUAS certification criteria", kind: "procedure", document: {file: "TIC-DR-F04-CSUAS-Certification-Criteria.pdf", title: "TIC-DR-F04 CSUAS Certification Criteria"}, topic: "services/certification/csuas-drone-certification", topic_name: "CSUAS", version: "TIC-DR-F04", date: "2026-04-11", languages: "en"}
+      - {title: "CSUAS certification process", kind: "procedure", document: {file: "TIC-DR-CP-01-CSUAS-Certification-Process.pdf", title: "TIC-DR/CP-01 CSUAS Certification Process"}, topic: "services/certification/csuas-drone-certification", topic_name: "CSUAS", version: "TIC-DR/CP-01", date: "2026-06-23", languages: "en"}
+      - {title: "CSUAS certification agreement", kind: "form", document: {file: "TIC-DR-AG-02-CSUAS-Certification-Agreement.pdf", title: "TIC-DR-AG-02 CSUAS Certification Agreement"}, topic: "services/certification/csuas-drone-certification", topic_name: "CSUAS", version: "TIC-DR-AG-02", date: "2026-06-23", languages: "en"}
+      - {title: "CSUAS rules for use of the certification mark", kind: "policy", document: {file: "TIC-DR-SOP-02-CSUAS-Rules-for-Use-of-Certification-Mark.pdf", title: "TIC-DR-SOP-02 CSUAS Rules for Use of Certification Mark"}, topic: "services/certification/csuas-drone-certification", topic_name: "CSUAS", version: "TIC-DR-SOP-02", date: "2026-06-23", languages: "en"}
+      - {title: "CSUAS fee structure", kind: "fee_structure", document: {file: "TIC-DR-FS-01-CSUAS-Fee-Structure.pdf", title: "TIC-DR-FS-01 CSUAS Fee Structure"}, topic: "services/certification/csuas-drone-certification", topic_name: "CSUAS", version: "TIC-DR-FS-01", date: "2026-04-11", languages: "en"}
+      - {title: "Form D-1: application for type certificate (Drone Rules 2021)", kind: "form", document: {file: "Drone-Rules-2021-Form-D-1.pdf", title: "Form D-1 Application for Type Certificate (Drone Rules 2021)"}, topic: "services/certification/csuas-drone-certification", topic_name: "CSUAS", languages: "en"}
+      - {title: "CSUAS application and agreement for use of the certification mark", kind: "form", document: {file: "TIC-DR-AG-03-CSUAS-Application-and-Agreement-for-Use-of-Certification-Mark.pdf", title: "TIC-DR-AG-03 CSUAS Application and Agreement for Use of Certification Mark"}, topic: "services/certification/csuas-drone-certification", topic_name: "CSUAS", version: "TIC-DR-AG-03", date: "2026-06-23", languages: "en"}
+      - {title: "CSUAS Annexure E", kind: "form", document: {file: "TIC-DR-F12-CSUAS-Annexure-E.pdf", title: "TIC-DR-F12 CSUAS Annexure E"}, topic: "services/certification/csuas-drone-certification", topic_name: "CSUAS", version: "TIC-DR-F12", date: "2026-04-11", languages: "en"}
+      - {title: "Quality policy", kind: "policy", document: {file: "TIC-PY-01-Quality-Policy.pdf", title: "TIC-PY-01 Quality Policy"}, topic: "about/policies-and-procedures", topic_name: "Policies and procedures", version: "TIC-PY-01", date: "2025-12-01", languages: "en"}
+      - {title: "Code of integrity and conduct policy", kind: "policy", document: {file: "TIC-PY-03-Code-of-Integrity-and-Conduct-Policy.pdf", title: "TIC-PY-03 Code of Integrity and Conduct Policy"}, topic: "about/policies-and-procedures", topic_name: "Policies and procedures", version: "TIC-PY-03", date: "2026-07-15", languages: "en"}
+      - {title: "Confidentiality and ethical conduct", kind: "policy", document: {file: "TIC-CE-01-Confidentiality-and-Ethical-Conduct.pdf", title: "TIC-CE-01 Confidentiality and Ethical Conduct"}, topic: "about/policies-and-procedures", topic_name: "Policies and procedures", version: "TIC-CE-01", date: "2025-12-01", languages: "en"}
+      - {title: "Audit procedure and implementation", kind: "procedure", document: {file: "TIC-API-01-Audit-Procedure-and-Implementation.pdf", title: "TIC-API-01 Audit Procedure and Implementation"}, topic: "about/policies-and-procedures", topic_name: "Policies and procedures", version: "TIC-API-01", date: "2025-12-01", languages: "en"}
+      - {title: "Termination, reduction, suspension or withdrawal of certification", kind: "procedure", document: {file: "TIC-TSW-01-Termination-Reduction-Suspension-or-Withdrawal-of-Certification.pdf", title: "TIC-TSW-01 Termination, Reduction, Suspension or Withdrawal of Certification"}, topic: "about/policies-and-procedures", topic_name: "Policies and procedures", version: "TIC-TSW-01", date: "2025-12-01", languages: "en"}
+      - {title: "Publicly available information", kind: "procedure", document: {file: "TIC-PAI-01-Publicly-Available-Information.pdf", title: "TIC-PAI-01 Publicly Available Information"}, topic: "about/policies-and-procedures", topic_name: "Policies and procedures", version: "TIC-PAI-01", date: "2026-06-04", languages: "en"}
+      - {title: "Access to non-confidential information", kind: "policy", document: {file: "Access-to-Non-Confidential-Information.pdf", title: "Access to Non-Confidential Information"}, topic: "about/policies-and-procedures", topic_name: "Policies and procedures", languages: "en"}
   qa:
     slug: "questions"
     title: "Questions and answers"

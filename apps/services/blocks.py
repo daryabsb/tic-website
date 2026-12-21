@@ -10,6 +10,7 @@ The page's left column ("On this page") is built from the parts present.
 
 from django.utils.translation import gettext_lazy as _
 from wagtail import blocks
+from wagtail.documents.blocks import DocumentChooserBlock
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.snippets.blocks import SnippetChooserBlock
 
@@ -108,6 +109,11 @@ class StandardBlock(blocks.StructBlock):
         label=_("number"), max_length=60, required=False, help_text=_("e.g. ISO 2859-1")
     )
     name = blocks.CharBlock(label=_("what it is"), max_length=120, required=False)
+    document = DocumentChooserBlock(
+        label=_("PDF"),
+        required=False,
+        help_text=_("The standard or scheme itself, where we may share it (T69)."),
+    )
 
 
 class StandardsBlock(blocks.StructBlock):

@@ -1,0 +1,4 @@
+{% load i18n %}{% comment %}The Download rows of one page (T69, D115): a service page's "Policies, procedures and forms" part and the Policies and procedures page. One line each: the title as the link, then type, version and date, then the file type.{% endcomment %}<ul class="doc-list">{% for row in rows %}<li class="doc dl-row">
+  <span class="dl-row__text"><a class="dl-row__title" href="{{ row.url }}">{{ row.title }}</a><span class="meta">{{ row.get_kind_display }}{% if row.version %} · {{ row.version }}{% endif %}{% if row.date %} · {{ row.date|date:"j M Y" }}{% endif %}</span></span>
+  <a class="ft" href="{{ row.url }}" aria-label="{{ row.title }} ({{ row.file_type }})">{{ row.file_type }}</a>
+</li>{% endfor %}</ul>
