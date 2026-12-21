@@ -12,7 +12,8 @@ import pytest
 from django.template import Context, Template
 from django.test import override_settings
 
-from apps.pages.gaps import GAP_RE, has_gap, hiding, strip_gap_blocks
+from apps.pages.gaps import has_gap, hiding, strip_gap_blocks
+from scripts.gap_check import EXTRA_PATHS, find_gaps
 
 pytestmark = pytest.mark.django_db
 
@@ -26,7 +27,8 @@ def _render(source, request=None, **values):
 def test_has_gap_finds_placeholders_only():
     assert has_gap("Last updated: [date] · Baghdad office")
     assert has_gap("[Two sentences.]") and has_gap("Within [n] working days")
-    assert not has_gap('["a", "b"]') and not has_gap("[]") and not has_gap("[1]")
+    assert has_gap("Founded in [2020]")
+    assert not has_gap('["a", "b"]') and not has_gap("[]") and not has_gap("[ ]")
     assert not has_gap("{% if x %}[{{ y }}]{% endif %}") and not has_gap("")
 
 
@@ -77,17 +79,17 @@ def _live_english_urls():
 
 @hide
 def test_no_live_english_page_shows_a_placeholder(client, seeded_home):
-    """Every live English page, its head, its attributes and its JSON-LD included."""
-    urls = _live_english_urls() + ["/en/search/?q=inspection", "/en/search/?q=certificate"]
+    """Every live English page, its head, its attributes and its JSON-LD included, by
+    the launch-day check (``scripts/gap_check.py``), not by the site's own rule."""
+    urls = _live_english_urls() + EXTRA_PATHS + ["/en/search/?q=certificate", "/sitemap.xml"]
     assert len(urls) > 40
     found = {}
     for url in urls:
         response = client.get(url)
         assert response.status_code == 200, url
-        html = response.content.decode()
-        for match in GAP_RE.finditer(html):
-            context = html[max(0, match.start() - 120) : match.end() + 20]
-            found.setdefault(url, []).append(re.sub(r"\s+", " ", context))
+        lines = find_gaps(response.content.decode())
+        if lines:
+            found[url] = lines
     if found:
         pytest.fail("\n".join(f"{url}: {line}" for url, lines in found.items() for line in lines))
 
@@ -118,7 +120,7 @@ def test_iraq_table_has_no_column_of_placeholders(client, seeded_home):
 @hide
 def test_leadership_shows_no_unnamed_person(client, seeded_home):
     html = client.get("/en/about/leadership/").content.decode()
-    assert not GAP_RE.search(html)
+    assert not find_gaps(html)
 
 
 def test_preview_shows_the_placeholders(client, seeded_home):
@@ -131,3 +133,19 @@ def test_preview_shows_the_placeholders(client, seeded_home):
         preview = response.render().content.decode()
     assert "[Named contact]" not in live
     assert "[Named contact]" in preview
+
+
+@hide
+def test_a_filled_review_date_stays_when_the_owner_is_open(client, seeded_home):
+    import datetime
+
+    from apps.services.models import ServicePage
+
+    page = ServicePage.objects.get(slug="pre-shipment-inspection", locale__language_code="en")
+    for block in page.parts:
+        if block.block_type == "reviewed":
+            block.value["date"] = datetime.date(2026, 11, 11)
+    page.save_revision().publish()
+    html = client.get(page.url).content.decode()
+    line = html.split('class="meta reviewed">')[1].split("</p>")[0]
+    assert "Last reviewed 11 Nov 2026" in line and "Owned by" not in line

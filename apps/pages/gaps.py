@@ -24,9 +24,9 @@ import re
 from django.conf import settings
 from django.utils.html import strip_tags
 
-# A placeholder: a letter inside square brackets, no tag, quote or brace in it. JSON
-# arrays (quotes) and template syntax (braces) are not placeholders.
-GAP_RE = re.compile(r"\[[^\[\]<>{}\"\n]{0,200}?[^\W\d_][^\[\]<>{}\"\n]{0,200}?\]")
+# A placeholder: a letter or a digit inside square brackets ("[date]", "[2020]"), no tag,
+# quote or brace in it. JSON arrays (quotes) and template syntax (braces) are not.
+GAP_RE = re.compile(r"\[[^\[\]<>{}\"\n]{0,200}?[^\W_][^\[\]<>{}\"\n]{0,200}?\]")
 
 BLOCK_RE = re.compile(
     r"<(p|li|h[1-6]|blockquote|dt|dd|tr)\b[^>]*>(?:(?!<\1\b).)*?</\1>", re.S | re.I

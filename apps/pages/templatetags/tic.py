@@ -315,7 +315,9 @@ class GapUnitNode(template.Node):
     def render(self, context):
         from apps.pages.gaps import has_gap
 
-        html = self.nodelist.render(context)
+        # A unit inside this one is not counted in the group around it: this unit is.
+        with context.push(**{_GAP_GROUP: None}):
+            html = self.nodelist.render(context)
         hide = _hiding(context) and has_gap(html)
         _count(context, kept=not hide)
         return "" if hide else html
