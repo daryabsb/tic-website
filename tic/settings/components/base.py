@@ -18,6 +18,12 @@ ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="", cast=Csv())
 # noindex everywhere until the production host is live (master plan 10, P-1).
 SITE_INDEXABLE = config("SITE_INDEXABLE", default=False, cast=bool)
 
+# A "[ ]" placeholder that nobody has filled is not shown on the site (T68, D112): the
+# smallest whole unit that holds it (a cell, a line, a card, a question) is left out,
+# and a part left with nothing is not drawn. The admin and the Wagtail preview still
+# show it. False shows every placeholder, for a review of what is open.
+SITE_HIDE_GAPS = config("SITE_HIDE_GAPS", default=True, cast=bool)
+
 # Site apps first (their templates win), then the zeneon-cms core, Wagtail, Django, axes.
 # The core is the admin and the plumbing only (requests, notify, seo, security,
 # translation, review, caching, admin skin). Every TIC page type is a TIC app, as

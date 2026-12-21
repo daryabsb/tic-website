@@ -216,6 +216,6 @@ class QAPage(_ResourcePage):
 
         context = super().get_context(request, *args, **kwargs)
         words = request.GET.get("q", "").strip()[:80]
-        groups = question_groups(self.locale, words)
+        groups = question_groups(self.locale, words, request)
         context.update(q=words, groups=groups, total=sum(len(g.questions) for g in groups))
         return context

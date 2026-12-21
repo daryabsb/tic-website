@@ -3,6 +3,8 @@
 ``question_groups(locale, words)`` gives one group per page with a ``qa`` part that has
 questions: the page, its owner (the program's office, the service's group) and its
 questions, programs first. With words, only the questions that hold every word stay.
+A question whose text or answer still holds a "[ ]" placeholder is left out while gaps
+are hidden (T68, D112).
 Site search uses ``page_questions`` too.
 """
 
@@ -59,8 +61,11 @@ def owner_of(page) -> str:
     return parent.title if parent else ""
 
 
-def question_groups(locale, words: str = "") -> list[Group]:
+def question_groups(locale, words: str = "", request=None) -> list[Group]:
+    from apps.pages.gaps import has_gap, hiding
+
     terms = words.lower().split()
+    hide = hiding(request)
     groups = []
     for model in question_sources():
         for page in model.objects.live().public().filter(locale=locale).order_by("path"):
@@ -68,6 +73,7 @@ def question_groups(locale, words: str = "") -> list[Group]:
                 q
                 for q in page_questions(page)
                 if all(term in f"{q.question} {q.text}".lower() for term in terms)
+                and not (hide and has_gap(f"{q.question} {q.text}"))
             ]
             if questions:
                 groups.append(Group(page, owner_of(page), questions))

@@ -18,3 +18,8 @@ WHITENOISE_USE_FINDERS = True
 WAGTAILSEARCH_BACKENDS = {
     "default": {"BACKEND": "wagtail.search.backends.database", "AUTO_UPDATE": False},
 }
+
+# The tests of each page type check the "[ ]" placeholders as editors see them (the
+# preview, D77). tests/test_t68_gaps.py turns hiding on and checks the live site
+# (T68, D112).
+SITE_HIDE_GAPS = False

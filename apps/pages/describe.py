@@ -23,7 +23,11 @@ def lead_text(page) -> str:
 class DescribedPage:
     @property
     def meta_description(self) -> str:
-        return self.search_description or lead_text(self) or self.fallback_description()
+        from apps.pages.gaps import hiding, without_gaps
+
+        text = self.search_description or lead_text(self) or self.fallback_description()
+        # No "[ ]" placeholder in a search result or a link preview (T68, D112).
+        return without_gaps(text) if hiding() else text
 
     def fallback_description(self) -> str:
         return ""
