@@ -1,0 +1,13 @@
+# Daily purge (T70, D116): requests past their period with their CVs and mail rows
+# (purge_requests), and Verify lookups older than 90 days (purge_lookups, D46).
+# Installed to /etc/systemd/system/ by scripts/deploy-staging-remote.sh on stms-data.
+[Unit]
+Description=TIC staging purge of old requests and Verify lookups
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=darya
+ExecStart=/usr/bin/docker exec tic-staging-web-1 python manage.py purge_requests
+ExecStart=/usr/bin/docker exec tic-staging-web-1 python manage.py purge_lookups

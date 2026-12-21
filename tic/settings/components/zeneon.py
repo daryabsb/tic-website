@@ -45,6 +45,19 @@ ZENEON_CMS = {
         ],
         "alert_from_email": config("REQUESTS_FROM_EMAIL", default=""),
         "client_reply_to": config("REPLY_TO_EMAIL", default=""),
+        # Retention (T70, D116; `purge_requests`, daily timer). Applications with a CV
+        # (the Careers page) are kept 6 months (HR, D105). Other requests are kept until
+        # the CEO gives the period: REQUEST_RETENTION_MONTHS (empty: kept). Complaints
+        # and appeals are quality records: never deleted by the timer (None).
+        "retention_months": config(
+            "REQUEST_RETENTION_MONTHS", default=None, cast=lambda v: int(v) if v else None
+        ),
+        "retention_months_by_page_type": {
+            "careers.CareersPage": 6,
+            "trust.ComplaintsPage": None,
+        },
+        # The request form's privacy line links the Privacy page while it is live.
+        "privacy_path": "about/privacy/",
     },
     # Email only for TIC (D11): the Telegram channel is left out.
     "notify": {

@@ -187,5 +187,5 @@ willow==1.12.0
     #   zeneon-cms
 wrapt==2.5.2
     # via deprecated
-zeneon-cms @ git+ssh://git@github.com/daryabsb/zeneon-cms.git@fac918d17b641477b030cbd6a5f63f71df6ca585
+zeneon-cms @ git+ssh://git@github.com/daryabsb/zeneon-cms.git@fc085c848448bdacec0476cd188977f4d581665f
     # via -r base.in
