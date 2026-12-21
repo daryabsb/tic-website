@@ -35,7 +35,7 @@ from wagtail.documents import get_document_model
 from wagtail.images import get_image_model
 from wagtail.models import Locale, Page
 from zeneon_cms.core.locales import ensure_locales, seed_page_translation
-from zeneon_cms.core.models import SiteSettings
+from zeneon_cms.core.models import SiteSettings, SiteText
 from zeneon_cms.requests.models import RequestSchema, RoutingCondition, RoutingRule
 
 from apps.backoffice.roles import ensure_roles
@@ -104,6 +104,7 @@ class Command(BaseCommand):
             self.translated = [code for code in codes if code != default]
             for code in self.translated:
                 self.seed_translation(code)
+            self.seed_site_text()
             self.seed_requests()
             self.seed_redirects()
             self.changes += ensure_roles()  # groups and workflows (T24, D54)
@@ -141,6 +142,26 @@ class Command(BaseCommand):
             row.save()
             self.stdout.write("site settings: updated")
         self.seed_site_host()
+
+    def seed_site_text(self) -> None:
+        """The core's SiteText row of each language (T70: the request form's privacy
+        line); blank fields are filled, an editor's text stays."""
+        for code, values in (self.load("site.yaml").get("site_text") or {}).items():
+            locale = Locale.objects.filter(language_code=code).first()
+            if locale is None:
+                continue
+            row = SiteText.objects.filter(locale=locale).first()
+            if row is None:  # a translation of the default language's row, if there is one
+                source = SiteText.objects.filter(locale=Locale.get_default()).first()
+                row = source.copy_for_translation(locale) if source else SiteText(locale=locale)
+                for name, value in values.items():
+                    setattr(row, name, value)
+                row.save()
+                self.changes += 1
+                continue
+            changed = [self.fill(row, name, value) for name, value in values.items()]
+            if any(changed):
+                row.save()
 
     def seed_site_host(self) -> None:
         """The default Wagtail site takes the host of ``WAGTAILADMIN_BASE_URL`` while it

@@ -61,6 +61,8 @@ cat <<EOF
   a. Fill $STACKS/prod/.env and backup.env (RESTIC_PASSWORD, B2 keys, HC_PING_URL).
   b. Platform timers:  cd $PLATFORM && git pull && sudo $PLATFORM/systemd/install
      then: systemctl list-timers 'backup@tic-*' 'task@tic-*'
+     The daily purge task must be there (T70, D116): task@tic-prod-purge runs
+     purge_requests and purge_lookups, as tic-staging-purge does on staging.
   c. Healthchecks URL for the retry task:
      sudo tee /etc/server-platform/healthchecks/task@tic-prod-retry.env <<<'HC_PING_URL=https://hc-ping.com/...'
   d. Image: built on this server from the checkout, as on staging (no registry, D61):

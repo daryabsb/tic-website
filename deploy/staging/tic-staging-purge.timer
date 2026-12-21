@@ -1,0 +1,11 @@
+# Daily 07:30 Dubai = 03:30 UTC (the VM runs UTC), before the review-by reminders.
+[Unit]
+Description=Daily TIC staging purge
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

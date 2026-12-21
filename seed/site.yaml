@@ -11,3 +11,11 @@ site_settings:
   main_email: "info@ticqc.com"
   whatsapp_number: ""          # P-7: head office WhatsApp line
   contact_recipient_email: "info@ticqc.com"
+# The request form's privacy line (T70, D116). The core links it to the Privacy page
+# (requests.privacy_path) while that page is live. No period is named: requests are kept
+# until the CEO gives the period (P-row), CVs 6 months (D105).
+site_text:
+  en:
+    form_privacy_line: "Your details are used only to answer you. How we keep and protect them: our privacy policy."
+  ar:
+    form_privacy_line: "تُستخدم بياناتك للرد عليك فقط. كيف نحفظها ونحميها: سياسة الخصوصية لدينا."
